@@ -27,20 +27,19 @@ if errorlevel 1 (
     )
 )
 
-echo [3/4] Checking trained model...
-if not exist "models\clf_classical.pkl" (
-    echo   No model found - training the classical model, one time only...
-    python -c "from src.config import set_seed, SPLITS_DIR, default_train_file; from src.io_utils import read_csv_rows; from src.classify import classical; set_seed(); classical.train_classical_classifiers(read_csv_rows(default_train_file()), read_csv_rows(SPLITS_DIR/'val.csv')); print('  Model trained.')"
+echo [3/4] Checking trained models...
+set NEED_SETUP=0
+for %%M in (clf_classical clf_transformer lid_coli lid_transformer ner_transformer) do (
+    if not exist "models\%%M.pkl" set NEED_SETUP=1
+)
+if "%NEED_SETUP%"=="1" (
+    echo   Building all models, one time only - this takes a few minutes...
+    python -m src.setup_models
     if errorlevel 1 (
-        echo   ERROR: training failed - see the message above.
+        echo   ERROR: model setup failed - see the message above.
         pause
         exit /b 1
     )
-)
-
-if not exist "models\lid_coli.pkl" (
-    echo   Building the Kannada-English language-ID model from data\coli_kanglish, one time only...
-    python -m src.eval_coli data/coli_kanglish
 )
 
 echo [4/4] Starting dashboard at http://127.0.0.1:8000

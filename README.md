@@ -32,8 +32,11 @@ pip install -r requirements.txt
 | Fine-tune mBERT (CPU, ~1 h) | `python -m src.classify.finetune` |
 | Tests | `python -m pytest -q` |
 
-`models/` is not in Git — train once after cloning: `python -m src.classify.train_eval --train-file train_aug.csv`
-(`start_project.bat` does this automatically if the model is missing).
+`models/` is not in Git — build every model once after cloning: **`python -m src.setup_models`**
+(`start_project.bat` does this automatically if any model is missing). A fresh clone then reproduces the
+shipped predictions exactly. The complaint-vs-discussion filter is trained on private posts, so its trained
+file is shipped in `data/shipped_models/` instead (pinned library versions in `requirements.txt` and a pinned
+MiniLM revision keep everything else identical).
 
 ### `predict.py` (hidden test set)
 - Auto-detects the text / id columns (`text_raw`, `text`, `tweet`, `complaint`…; override with `--text-col/--id-col`), reads UTF-8 / UTF-8-BOM / cp1252.

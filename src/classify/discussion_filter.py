@@ -12,7 +12,7 @@ Many real posts talk about civic topics without reporting a problem (opinions, n
 
     python -m src.classify.discussion_filter          # train on data/real/silver_* -> models/discussion_filter.pkl
 
-Without the model file (e.g. a fresh clone without data/real) the filter is inactive.
+A fresh clone (no data/real/) loads the shipped copy in data/shipped_models/, so outputs are identical.
 """
 
 from __future__ import annotations
@@ -33,6 +33,9 @@ from src.config import DATA_DIR, MODELS_DIR, SEED
 from src.normalise.kannada_translit import to_roman
 
 MODEL_PATH = MODELS_DIR / "discussion_filter.pkl"
+# Shipped copy (committed): clones cannot retrain the filter because its training posts are private,
+# so they load this exact file and get identical outputs. Rebuilt by main() whenever data/real/ exists.
+SHIPPED_PATH = DATA_DIR / "shipped_models" / "discussion_filter.pkl"
 THRESHOLD_MARGIN = 0.05      # extra strictness below the largest zero-loss CV threshold
 GRID = [round(0.05 + 0.01 * k, 2) for k in range(46)]   # 0.05 .. 0.50
 
@@ -62,9 +65,11 @@ def _load():
     global _MODEL, _LOADED
     if not _LOADED:
         _LOADED = True
-        if MODEL_PATH.exists():
-            with open(MODEL_PATH, "rb") as f:
-                _MODEL = pickle.load(f)
+        for path in (MODEL_PATH, SHIPPED_PATH):
+            if path.exists():
+                with open(path, "rb") as f:
+                    _MODEL = pickle.load(f)
+                break
     return _MODEL
 
 
@@ -117,9 +122,12 @@ def main() -> None:
 
     model = _pipe().fit(X, y)
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    with open(MODEL_PATH, "wb") as f:
-        pickle.dump({"model": model, "threshold": threshold, "cv_zero_loss_threshold": best}, f)
-    print(f"Wrote {MODEL_PATH}")
+    bundle = {"model": model, "threshold": threshold, "cv_zero_loss_threshold": best}
+    SHIPPED_PATH.parent.mkdir(parents=True, exist_ok=True)
+    for path in (MODEL_PATH, SHIPPED_PATH):
+        with open(path, "wb") as f:
+            pickle.dump(bundle, f)
+    print(f"Wrote {MODEL_PATH} and the shipped copy {SHIPPED_PATH}")
 
 
 if __name__ == "__main__":

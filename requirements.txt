@@ -1,16 +1,37 @@
-pandas>=2.0.0
-numpy>=1.24.0
-scikit-learn>=1.3.0
-nltk>=3.8.1
-spacy>=3.7.0
-transformers>=4.38.0
-datasets>=2.18.0
-sentence-transformers>=2.5.0
-torch>=2.1.0
-fastapi>=0.110.0
-uvicorn>=0.27.0
-matplotlib>=3.8.0
-seaborn>=0.13.0
-pytest>=8.0.0
-accelerate>=0.27.0
-seqeval>=1.2.2
+# Exact versions used to produce every number in README.md (Python 3.14.7, Windows 11, CPU).
+# Pinned so a fresh clone reproduces the shipped predictions byte-for-byte.
+
+# core pipeline
+numpy==2.5.3
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+PyYAML==6.0.3
+
+# transformer track (MiniLM via safetensors + NumPy; revision pinned in src/hf_numpy_backend.py)
+huggingface_hub==2.5.0
+safetensors==0.8.0
+tokenizers==0.23.3
+
+# dashboard / API
+fastapi==0.165.0
+starlette==1.10.0
+pydantic==2.14.1
+uvicorn==0.55.0
+httpx==0.28.1
+
+# evaluation figures, docs, labelling tools, tests
+matplotlib==3.11.2
+seaborn==0.13.2
+openpyxl==3.1.5
+python-docx==1.2.0
+python-pptx==1.0.2
+pytest==9.2.0
+
+# optional: end-to-end mBERT fine-tuning (src/classify/finetune.py) and the Colab notebook
+torch==2.14.1
+transformers==5.24.1
+datasets==5.2.0
+accelerate==1.16.0

@@ -147,7 +147,8 @@ def run_train_eval(small: bool = False, train_file: str = "train.csv") -> dict[s
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--small", action="store_true")
-    parser.add_argument("--train-file", default="train.csv",
-                        help="File in data/splits/ to train on, e.g. train_aug.csv")
+    parser.add_argument("--train-file", default=None,
+                        help="File in data/splits/ (or absolute path); default: src/config.py:default_train_file()")
     args = parser.parse_args()
-    run_train_eval(small=args.small, train_file=args.train_file)
+    from src.config import default_train_file
+    run_train_eval(small=args.small, train_file=args.train_file or str(default_train_file()))

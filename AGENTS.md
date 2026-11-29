@@ -60,4 +60,6 @@ This system scrubs PII, normalises code-mixed text (language ID, transliteration
 ## 8. Do-Not List
 - Do NOT create `CLAUDE.md`, `.claude/`, `.cursorrules`, or `GEMINI.md`.
 - Do NOT commit model checkpoints or raw downloaded datasets (`.gitignore` them).
+  - Documented exception: `data/shipped_models/discussion_filter.pkl` (650 KB) is committed because its training
+    posts are private (`data/real/`), so clones could not rebuild it; shipping it keeps outputs identical.
 - Do NOT change API contracts during the unslop design pass.

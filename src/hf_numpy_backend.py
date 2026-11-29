@@ -30,6 +30,11 @@ def _softmax(x: np.ndarray, axis: int = -1) -> np.ndarray:
     return e / np.sum(e, axis=axis, keepdims=True)
 
 
+PINNED_REVISIONS = {
+    "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+}
+
+
 class NumpyBertEncoder:
     """Loads a Hugging Face BERT/MiniLM safetensors checkpoint into NumPy."""
 
@@ -38,9 +43,11 @@ class NumpyBertEncoder:
         from safetensors.numpy import load_file
         from tokenizers import Tokenizer
 
-        cfg_path = hf_hub_download(repo_id=repo_id, filename="config.json")
-        tok_path = hf_hub_download(repo_id=repo_id, filename="tokenizer.json")
-        w_path = hf_hub_download(repo_id=repo_id, filename="model.safetensors")
+        # Pinned model revision so every clone downloads exactly the same weights (reproducibility).
+        rev = PINNED_REVISIONS.get(repo_id)
+        cfg_path = hf_hub_download(repo_id=repo_id, filename="config.json", revision=rev)
+        tok_path = hf_hub_download(repo_id=repo_id, filename="tokenizer.json", revision=rev)
+        w_path = hf_hub_download(repo_id=repo_id, filename="model.safetensors", revision=rev)
 
         with open(cfg_path, "r", encoding="utf-8") as f:
             self.config: dict[str, Any] = json.load(f)
