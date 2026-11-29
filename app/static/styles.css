@@ -267,3 +267,13 @@ textarea {
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .mp-more { text-align: center; font-size: 0.75rem; color: #7a8596; padding: 2px 0 4px; }
 .mp-foot { font-size: 0.7rem; color: #7a8596; padding: 6px 14px 9px; border-top: 1px solid #eef1f5; }
+
+
+/* Civic intelligence upgrades */
+.explanation-panel { margin-top: 14px; }
+.explanation-panel ul { margin: 8px 0; padding-left: 20px; }
+.explanation-panel li { margin: 5px 0; }
+.hotspot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.hotspot-item { border: 1px solid var(--border); border-radius: 9px; padding: 12px; display: flex; flex-direction: column; gap: 4px; background: var(--surface-subtle); }
+.hotspot-item span { font-size: .88rem; font-weight: 600; }
+.hotspot-item small { color: var(--muted); }

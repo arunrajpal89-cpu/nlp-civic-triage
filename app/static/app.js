@@ -77,6 +77,7 @@ document.getElementById("triage-submit").addEventListener("click", async () => {
     document.getElementById("out-loc").textContent = data.location || "(none)";
     document.getElementById("out-lm").textContent = data.landmark || "(none)";
     document.getElementById("out-issue").textContent = data.issue_type || "(none)";
+    renderExplanation(data.explanation);
     document.getElementById("out-cluster").textContent = data.cluster_id == null ? "-" : `#${data.cluster_id}`;
 
     document.getElementById("out-raw").textContent = data.text_raw;
@@ -218,6 +219,7 @@ async function loadMapData() {
     (unlocated.length ? ` · ${unlocated.length} without a known location (not plotted)` : "") +
     " · bubble size = number of complaints, colour = most urgent complaint there";
   document.getElementById("complaint-count").textContent = complaints.length;
+  await loadHotspots(params);
   const tbody = document.getElementById("map-table-body");
   tbody.innerHTML = "";
   complaints.slice(0, 60).forEach((r) => {
@@ -253,3 +255,49 @@ async function loadResults() {
     tbody.appendChild(tr);
   });
 }
+
+function renderExplanation(explanation) {
+  let panel = document.getElementById("explanation-panel");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "explanation-panel";
+    panel.className = "card full-width explanation-panel";
+    const output = document.getElementById("triage-output");
+    output.appendChild(panel);
+  }
+  if (!explanation) { panel.textContent = "No explanation available."; return; }
+  const evidence = (explanation.evidence || []).map((item) =>
+    `<li><strong>${esc(item.label)}:</strong> ${esc((item.matches || []).join(", "))}</li>`).join("");
+  const notes = (explanation.review_notes || []).map((n) => `<li>${esc(n)}</li>`).join("");
+  const score = explanation.department_model_score == null ? "Not exposed" : Number(explanation.department_model_score).toFixed(3);
+  panel.innerHTML = `<h3>Why did the system decide this?</h3>` +
+    `<p><strong>Department model score:</strong> ${esc(score)} <span class="hint">${esc(explanation.score_note || "")}</span></p>` +
+    `<ul>${evidence || "<li>No configured evidence phrase matched.</li>"}${notes}</ul>` +
+    `<p class="hint">${esc(explanation.explanation_scope || "")}</p>`;
+}
+
+async function loadHotspots(params) {
+  const host = document.getElementById("hotspot-summary");
+  if (!host) return;
+  try {
+    const res = await fetch(`/hotspots?${params.toString()}`);
+    const rows = await res.json();
+    host.innerHTML = rows.length ? rows.slice(0, 6).map((r) =>
+      `<div class="hotspot-item"><strong>${esc(r.location)}</strong>` +
+      `<span>${r.complaint_count} reports · ${r.high_count} high urgency</span>` +
+      `<small>${esc(r.top_department)} · ${esc(r.top_issue)}</small></div>`).join("") :
+      '<p class="hint">No locality-linked complaints in this filtered view.</p>';
+  } catch (e) { host.textContent = "Hotspot summary unavailable."; }
+}
+
+// Create a locality hotspot summary panel in the map view without changing the existing markup.
+(function addHotspotPanel() {
+  const mapView = document.getElementById("view-map");
+  const mapCard = mapView && mapView.querySelector(".card");
+  if (!mapCard || document.getElementById("hotspot-card")) return;
+  const card = document.createElement("div");
+  card.id = "hotspot-card";
+  card.className = "card";
+  card.innerHTML = '<div class="card-header"><h3>Locality Hotspots</h3><span class="hint">Counts in current test sample</span></div><div id="hotspot-summary" class="hotspot-grid"></div><p class="hint">These are observed report counts, not population-normalised risk estimates.</p>';
+  mapCard.insertAdjacentElement("afterend", card);
+})();

@@ -1,0 +1,16 @@
+case_id,variant,text,text_clean,department,urgency,location,issue_type,status,error,matches_original_department,matches_original_urgency,matches_original_location
+streetlight_01,0,"4th A main road nalli yeradu light work agtilla, 3 days aaytu",4th a main road there 2 light work agtilla 3 days happened,Electricity and streetlights,Medium,,,ok,,true,true,true
+streetlight_01,1,"4th A main road nalli eradu light work agtilla, 3 days aaytu",4th a main road there 2 light work agtilla 3 days happened,Electricity and streetlights,Medium,,,ok,,true,true,true
+streetlight_01,2,"4th A main road nalli 2 light work agtilla, 3 days aaytu",4th a main road there 2 light work agtilla 3 days happened,Electricity and streetlights,Medium,,,ok,,true,true,true
+streetlight_01,3,"4th A main road alli ಎರಡು light work ಆಗುತ್ತಿಲ್ಲ, 3 days ಆಯಿತು",4th a main road there light work 3 days,Roads,Medium,,,ok,,false,true,true
+streetlight_01,4,Two lights are not working on 4th A Main Road for 3 days,two lights are not working on 4th a main road for 3 days,Electricity and streetlights,Medium,,,ok,,true,true,true
+pothole_01,0,Silk Board hatra huge pothole ide,silk board near huge pothole is there,Roads,Low,Silk Board,pothole,ok,,true,true,true
+pothole_01,1,Silkboard hatra big pothol ide,silkboard near big pothole is there,Roads,Low,Silk Board,pothole,ok,,true,true,true
+pothole_01,2,Huge pothole near Silk Board,huge pothole near silk board,Roads,Low,Silk Board,pothole,ok,,true,true,true
+pothole_01,3,Silk Board ಹತ್ತಿರ ದೊಡ್ಡ pothole ಇದೆ,silk board pothole,Roads,Low,Silk Board,pothole,ok,,true,true,true
+pothole_01,4,Silk Board junction road has a large pothole,silk board junction road has a large pothole,Roads,Low,Silk Board,pothole,ok,,true,true,true
+water_01,0,Whitefield alli 5 days inda neeru barthilla,whitefield there 5 days since water not coming,Water supply,Medium,Whitefield,no water,ok,,true,true,true
+water_01,1,Whitefield alli 5 days inda neeru bartilla,whitefield there 5 days since water not coming,Water supply,Medium,Whitefield,,ok,,true,true,true
+water_01,2,White Field no water for five days,white field no water for five days,Water supply,Medium,Whitefield,no water,ok,,true,true,true
+water_01,3,Whitefield ನಲ್ಲಿ ಐದು ದಿನಗಳಿಂದ ನೀರು ಬರುತ್ತಿಲ್ಲ,whitefield,Parks,Low,Whitefield,,needs_review,,false,false,true
+water_01,4,No water supply in Whitefield for 5 days,no water supply in whitefield for 5 days,Water supply,Medium,Whitefield,no water,ok,,true,true,true

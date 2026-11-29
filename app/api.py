@@ -16,6 +16,7 @@ from src.dedupe import classical as cls_dedupe
 from src.dedupe import transformer as trn_dedupe
 from src.io_utils import read_csv_rows
 from src.pipeline import triage
+from src.explainability import explain
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
@@ -74,6 +75,7 @@ def index() -> FileResponse:
 def post_triage(req: TriageRequest) -> dict[str, Any]:
     state = _get_state()
     result = triage(req.text, track=req.track)
+    result["explanation"] = explain(req.text, result, track=req.track)
     existing: list[dict[str, Any]] = state["complaints"]
 
     # Not a complaint: no duplicate search, no cluster.
@@ -171,3 +173,40 @@ def get_results() -> list[dict[str, str]]:
         if path.exists():
             rows += read_csv_rows(path)
     return rows
+
+@app.get("/hotspots")
+def get_hotspots(
+    department: str | None = Query(default=None),
+    urgency: str | None = Query(default=None),
+) -> list[dict[str, Any]]:
+    """Aggregate model-predicted complaints by gazetteer locality.
+
+    Counts are report counts from the dashboard's held-out test sample, not population rates.
+    """
+    rows = get_complaints(department=department, urgency=urgency)
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        locality = (row.get("location") or "").strip()
+        if locality:
+            grouped.setdefault(locality, []).append(row)
+    urg_rank = {"High": 3, "Medium": 2, "Low": 1}
+    output = []
+    for locality, items in grouped.items():
+        dept_counts: dict[str, int] = {}
+        issue_counts: dict[str, int] = {}
+        for item in items:
+            dept = item.get("department") or "Other"
+            issue = item.get("issue_type") or "Unspecified"
+            dept_counts[dept] = dept_counts.get(dept, 0) + 1
+            issue_counts[issue] = issue_counts.get(issue, 0) + 1
+        coords = _get_state()["coords"].get(locality.lower(), (None, None))
+        output.append({
+            "location": locality, "complaint_count": len(items),
+            "high_count": sum(1 for x in items if x.get("urgency") == "High"),
+            "medium_count": sum(1 for x in items if x.get("urgency") == "Medium"),
+            "low_count": sum(1 for x in items if x.get("urgency") == "Low"),
+            "top_department": max(dept_counts, key=dept_counts.get),
+            "top_issue": max(issue_counts, key=issue_counts.get),
+            "lat": coords[0], "lon": coords[1],
+        })
+    return sorted(output, key=lambda x: (x["high_count"], x["complaint_count"]), reverse=True)
