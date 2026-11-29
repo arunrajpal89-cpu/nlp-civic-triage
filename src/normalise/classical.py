@@ -7,6 +7,32 @@ import re
 from collections import Counter
 
 KANNADA_SLANG: dict[str, tuple[str, str]] = {
+        # Kannada number words: (numeric representation, Kannada script)
+    "ondu": ("1", "ಒಂದು"),
+    "ondhu": ("1", "ಒಂದು"),
+
+    "eradu": ("2", "ಎರಡು"),
+    "yeradu": ("2", "ಎರಡು"),
+    "yeraḍu": ("2", "ಎರಡು"),
+
+    "mooru": ("3", "ಮೂರು"),
+    "muru": ("3", "ಮೂರು"),
+
+    "naalku": ("4", "ನಾಲ್ಕು"),
+    "nalku": ("4", "ನಾಲ್ಕು"),
+
+    "aidu": ("5", "ಐದು"),
+    "aaydu": ("5", "ಐದು"),
+
+    "aaru": ("6", "ಆರು"),
+    "aru": ("6", "ಆರು"),
+
+    "elu": ("7", "ಏಳು"),
+    "yelu": ("7", "ಏಳು"),
+
+    "entu": ("8", "ಎಂಟು"),
+    "ombattu": ("9", "ಒಂಬತ್ತು"),
+    "hattu": ("10", "ಹತ್ತು"),
     # roman_word: (english_gloss, kannada_script)
     "hatra": ("near", "ಹತ್ತಿರ"),
     "hatira": ("near", "ಹತ್ತಿರ"),
