@@ -54,7 +54,7 @@ MiniLM revision keep everything else identical).
 | :--- | ---: | :--- | :--- |
 | Template posts | 1,000 | `src/data_gen.py` — ~160 hand-written Kannada–English templates × 44 localities | train 700 / val 150 / test 150 |
 | Varied LLM posts | 300 | `data/augment/aug_b1..b6.csv` — 6 style batches (short rants, long posts, Kannada script, typos/emoji, multi-issue/sarcasm, non-complaints) | added to training → `train_aug.csv` (1,000 rows) |
-| Real Reddit posts | 160 | r/bangalore + r/Bengaluru via the public Arctic Shift archive (2023+), short posts only, PII scrubbed | **real-world test set** (`data/real/`, not in Git) |
+| Real Reddit posts | 300 test + 300 training | r/bangalore + r/Bengaluru via the public Arctic Shift archive (2023+), short posts and comments, PII scrubbed | **real-world test set** and discussion-filter training (`data/real/`) |
 | Gazetteer | 44 places | `data/gazetteer.csv` | extraction + map |
 
 - All synthetic posts are marked (`source=synthetic` / `synthetic_llm`). `src/merge_augment.py` drops duplicates and anything ≥90% similar to a val/test/real post (0 dropped).
@@ -161,8 +161,8 @@ Endpoints: `POST /triage`, `GET /complaints`, `GET /clusters`, `GET /results`.
 1. **Real-post gold labels are LLM labels** (human labelling tool ready: `src/label_tools.py`); no real kappa yet.
 2. **Urgency rules are a stop-gap:** learning urgency from real labelled posts is the proper fix.
 3. The relevance check and discussion filter remove ~1/3 of non-complaints; opinions/news that mention civic
-   topics and report-like wording still get routed. The discussion filter needs `data/real/` (private) to train;
-   without it (fresh clone) it is inactive.
+   topics and report-like wording still get routed. The discussion filter is trained from `data/real/` (a trained copy
+   is also shipped in `data/shipped_models/`).
 4. Real Kannada–English civic text is rare online (5 of ~4,900 scraped comments code-mixed); the code-mixed side
    is evaluated mostly on synthetic data. The transformer track (English MiniLM) is weak on Kannada script.
 5. Template data makes synthetic scores optimistic (§4); fine-tuned mBERT overfits templates.
@@ -171,6 +171,8 @@ Endpoints: `POST /triage`, `GET /complaints`, `GET /clusters`, `GET /results`.
 ## Data sources and licences
 - CoLI-Kanglish word-level LID data (ICON 2022), via github.com/pritamdeka/CoLI-Kanglish (MIT) — `data/coli_kanglish/`.
 - Alar Kannada–English dictionary by V. Krishna (ODC-ODbL) — derived civic lexicon in `data/lexicon/` (same licence).
-- Real Reddit posts/comments via the public Arctic Shift archive — kept private in `data/real/` (git-ignored).
+- Real Reddit posts/comments via the public Arctic Shift archive — in `data/real/` for course review: verbatim public
+  posts with usernames, phone numbers and emails masked, LLM labels, and `source_url` / thread ids. Usernames of authors
+  were never stored. Please do not redistribute the post text outside the course.
 
 See `docs/` for the report, slides, demo script and Q&A cheat sheet.

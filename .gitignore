@@ -13,8 +13,8 @@ data/raw/external/
 .DS_Store
 Thumbs.db
 
-# Real scraped posts: source URLs point to real people - never commit
-data/real/
+# data/real/ (real Reddit posts + labels) is committed on purpose for course review; see README.
+data/real/*.xlsx
 
 # Office lock files
 ~$*
