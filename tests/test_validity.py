@@ -40,3 +40,22 @@ def test_api_rejects_without_duplicates() -> None:
 def test_api_ok_complaint_has_status() -> None:
     data = client.post("/triage", json={"text": "Silk Board hatra pothole 3 days aaytu"}).json()
     assert data["status"] == "ok" and data["department"] == "Roads"
+
+
+def test_kannada_script_and_digits_reach_the_classifier() -> None:
+    from src.normalise.classical import normalise
+    from src.normalise.kannada_translit import to_roman
+
+    assert to_roman("೩ ದಿನದಿಂದ ನೀರಿಲ್ಲ") == "3 dinadinda neerilla"
+    assert to_roman("ಕಸ ತುಂಬಾ ಇದೆ") == "kasa tumbaa ide"
+    assert to_roman("Silk Board pothole") == "Silk Board pothole"      # Roman text unchanged
+    assert normalise("೩ ದಿನದಿಂದ ನೀರಿಲ್ಲ")["text_clean"]              # no longer dropped
+
+
+def test_civic_relevance_lexicon() -> None:
+    from src.relevance import civic_terms
+
+    assert civic_terms("ಕಸ ತುಂಬಾ ಇದೆ ರಸ್ತೆಯಲ್ಲಿ")                    # Kannada script stems
+    assert "neeru" in civic_terms("nam area alli neeru illa")         # Romanised Kannada
+    assert civic_terms("2 tiny kittens need a home!") == []           # not civic
+    assert civic_terms("Male Companionship in Bangalore") == []       # 'male' (rain) excluded: English word

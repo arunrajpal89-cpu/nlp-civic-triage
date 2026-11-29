@@ -46,3 +46,13 @@ def set_seed(seed: int = SEED) -> None:
             torch.cuda.manual_seed_all(seed)
     except (ImportError, OSError):
         pass
+
+
+def default_train_file() -> Path:
+    """Training file used by every training entry point (one rule, so nothing silently overwrites models):
+    data/real/train_real.csv (synthetic + real silver posts; git-ignored, built by src/train_real.py)
+    if present, else data/splits/train_aug.csv, else data/splits/train.csv."""
+    for path in (DATA_DIR / "real" / "train_real.csv", SPLITS_DIR / "train_aug.csv", SPLITS_DIR / "train.csv"):
+        if path.exists():
+            return path
+    return SPLITS_DIR / "train.csv"

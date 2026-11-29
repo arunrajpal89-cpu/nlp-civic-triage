@@ -78,8 +78,9 @@ def run_train_eval(small: bool = False, train_file: str = "train.csv") -> dict[s
     set_seed()
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
-    train_rows = read_csv_rows(SPLITS_DIR / train_file)
-    print(f"Training on {train_file}: {len(train_rows)} rows")
+    path = SPLITS_DIR / train_file          # absolute paths are kept as-is by pathlib
+    train_rows = read_csv_rows(path)
+    print(f"Training on {path.name}: {len(train_rows)} rows")
     val_rows = read_csv_rows(SPLITS_DIR / "val.csv")
     test_rows = read_csv_rows(SPLITS_DIR / "test.csv")
 

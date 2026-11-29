@@ -18,3 +18,7 @@ data/real/
 
 # Office lock files
 ~$*
+
+# Real Reddit post TEXT (keep local; the repo is public). Metric tables/figures are fine to share.
+eval/predictions_real*.csv
+eval/failure_examples_real*.json

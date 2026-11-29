@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse
 
 from src.classify.train_eval import run_train_eval as run_classify_eval
-from src.config import SPLITS_DIR
+from src.config import default_train_file
 from src.config import EVAL_DIR, set_seed
 from src.dedupe.eval_dedupe import run_eval as run_dedupe_eval
 from src.extract.eval_extract import run_eval as run_extract_eval
@@ -45,9 +45,8 @@ def main(small: bool = False) -> None:
         )
 
     print("\n=== 3. Classification (Department & Urgency) ===")
-    # Train on the augmented set when it exists (same file the shipped models use).
-    train_file = "train_aug.csv" if (SPLITS_DIR / "train_aug.csv").exists() else "train.csv"
-    clf_res = run_classify_eval(small=small, train_file=train_file)
+    # Same training file the shipped models use (src/config.py:default_train_file).
+    clf_res = run_classify_eval(small=small, train_file=str(default_train_file()))
     for target in ("department", "urgency"):
         for m in ("accuracy", "macro_f1"):
             rows.append(

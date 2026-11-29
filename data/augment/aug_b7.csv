@@ -1,0 +1,37 @@
+text_raw,location,landmark,issue_type,department,urgency
+"೩ ದಿನದಿಂದ ನೀರಿಲ್ಲ, ಟ್ಯಾಂಕರ್ ಕೂಡ ಬರ್ತಿಲ್ಲ",,,no water,Water supply,Medium
+"ಜಯನಗರದಲ್ಲಿ ೫ ದಿನದಿಂದ ಕುಡಿಯುವ ನೀರು ಬಂದಿಲ್ಲ",Jayanagar,,no water,Water supply,Medium
+"Hebbal alli mooru dina inda neeru illa, tanker ge 900 kodbeku",Hebbal,,no water,Water supply,Medium
+"ನಲ್ಲಿ ನೀರಲ್ಲಿ ಕೊಳಚೆ ವಾಸನೆ ಬರ್ತಿದೆ, ಮಕ್ಕಳಿಗೆ ಹುಷಾರಿಲ್ಲ",,,dirty water,Water supply,High
+"pipe leak aagi eradu vaara aaytu, neeru waste aagtide",,,minor leak,Water supply,Medium
+"ರಸ್ತೆಯಲ್ಲಿ ದೊಡ್ಡ ಗುಂಡಿ, ನಿನ್ನೆ ೨ ಬೈಕ್ ಬಿದ್ದವು",,,deep pothole,Roads,High
+"Banashankari 2nd stage road alli gundi tumba ide, naalku tingalu inda repair madilla",Banashankari,,pothole,Roads,Medium
+"ಫುಟ್‌ಪಾತ್ ಟೈಲ್ಸ್ ಸ್ವಲ್ಪ ಕಿತ್ತುಹೋಗಿದೆ",,,uneven road,Roads,Low
+"road digging maadi aidu dina aaytu, mud full ide",,,uneven road,Roads,Medium
+"ಮಲ್ಲೇಶ್ವರಂ ರಸ್ತೆ ಸ್ವಲ್ಪ ಉಬ್ಬುತಗ್ಗು ಇದೆ, ರಿಪೇರಿ ಮಾಡಿ",Malleswaram,,uneven road,Roads,Low
+"ಚರಂಡಿ ಬ್ಲಾಕ್ ಆಗಿ ೪ ದಿನದಿಂದ ರಸ್ತೆ ಮೇಲೆ ಕೊಳಚೆ ನೀರು",,,blocked drain,Drainage,Medium
+"ಮ್ಯಾನ್‌ಹೋಲ್ ಮುಚ್ಚಳ ಇಲ್ಲ, ಶಾಲೆ ಪಕ್ಕ ತುಂಬಾ ಅಪಾಯ",,school,open manhole,Drainage,High
+"male banda mele underpass full neeru, car stuck aaytu",,underpass,blocked drain,Drainage,High
+"gutter smell barthide eradu vaara inda, yaaru clean madilla",,,drain cleaning,Drainage,Medium
+"ಸ್ವಲ್ಪ ಚರಂಡಿ ಸ್ವಚ್ಛ ಮಾಡಿ, ಸೊಳ್ಳೆ ಜಾಸ್ತಿ ಆಗಿದೆ",,,drain cleaning,Drainage,Low
+"ಕಸ ೬ ದಿನದಿಂದ ತೆಗೆದಿಲ್ಲ, ತುಂಬಾ ಗಬ್ಬು ವಾಸನೆ",,,uncollected garbage,Garbage and sanitation,Medium
+"Rajajinagar alli kasa mooru dina inda collect madilla",Rajajinagar,,uncollected garbage,Garbage and sanitation,Medium
+"ರಸ್ತೆ ಪಕ್ಕ ಯಾರೋ ಕಸ ಸುಡ್ತಿದ್ದಾರೆ, ಹೊಗೆ ತುಂಬಾ",,,toxic waste dump,Garbage and sanitation,High
+"park gate hatra swalpa wrappers ide, clean maadi",,park gate,littering,Garbage and sanitation,Low
+"ಬೀದಿ ಮೂಲೆಯಲ್ಲಿ ಸ್ವಲ್ಪ ಕಸ ಬಿದ್ದಿದೆ",,,littering,Garbage and sanitation,Low
+"ಕರೆಂಟ್ ಇಲ್ಲ ೨ ದಿನದಿಂದ, BESCOM ಫೋನ್ ಎತ್ತುತ್ತಿಲ್ಲ",,,streetlight off,Electricity and streetlights,Medium
+"ವಿದ್ಯುತ್ ತಂತಿ ರಸ್ತೆ ಮೇಲೆ ಬಿದ್ದಿದೆ, ಮಕ್ಕಳು ಓಡಾಡ್ತಾರೆ",,,live wire,Electricity and streetlights,High
+"streetlight kelsa madtilla ondu vaara inda, raatri full dark",,,streetlight off,Electricity and streetlights,Medium
+"transformer hatra spark barthide, bega banni",,transformer,live wire,Electricity and streetlights,High
+"ನಮ್ಮ ಬೀದಿ ದೀಪ ಸ್ವಲ್ಪ ಮಿನುಗುತ್ತಿದೆ",,,flickering streetlight,Electricity and streetlights,Low
+"ಸಿಗ್ನಲ್ ೩ ದಿನದಿಂದ ಕೆಲಸ ಮಾಡ್ತಿಲ್ಲ, ಜಂಕ್ಷನ್ ಅಲ್ಲಿ ಫುಲ್ ಜಾಮ್",,junction,broken signal,Traffic,High
+"Silk Board alli eradu ganTe traffic jam, signal off",Silk Board,,broken signal,Traffic,High
+"zebra crossing paint hogide, swalpa haaki",,,faded zebra crossing,Traffic,Low
+"ಶಾಲೆ ಮುಂದೆ ವಾಹನ ಪಾರ್ಕಿಂಗ್ ಮಾಡ್ತಾರೆ, ಮಕ್ಕಳಿಗೆ ತೊಂದರೆ",,school,traffic congestion,Traffic,Medium
+"ಪಾರ್ಕ್‌ನಲ್ಲಿ ದೊಡ್ಡ ಮರ ಬಿದ್ದಿದೆ, ದಾರಿ ಬ್ಲಾಕ್",,,fallen tree branch,Parks,High
+"park alli grass tumba beledide, aidu tingalu inda cut madilla",,,overgrown grass,Parks,Medium
+"ಉದ್ಯಾನದ ಜೋಕಾಲಿ ಸ್ವಲ್ಪ ಮುರಿದಿದೆ",,,broken park equipment,Parks,Low
+"ಬೀದಿ ನಾಯಿಗಳು ೩ ಮಕ್ಕಳಿಗೆ ಕಚ್ಚಿವೆ, ಭಯ ಆಗ್ತಿದೆ",,,stray dog attack,Other,High
+"raatri 2 gante varegu loud music, nidde barthilla",,,noise nuisance,Other,Low
+"ಈ ವರ್ಷ ಮಳೆ ಚೆನ್ನಾಗಿ ಆಯಿತು, ಕೆರೆ ತುಂಬಿದೆ",,,,Other,Low
+"BBMP elections yaavaga ide? yaarigadru gottha?",,,,Other,Low

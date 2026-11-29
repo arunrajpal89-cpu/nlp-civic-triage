@@ -93,6 +93,8 @@ res, real, shift, val, ft = rows("results.csv"), rows("results_real_llm.csv"), r
     rows("validity_results.csv"), rows("finetune_results.csv")
 human_real = rows("results_real.csv")
 abl = rows("ablation_results.csv")
+rel = rows("relevance_results.csv")
+coli = rows("coli_results.csv")
 
 # 1 Title
 s = prs.slides.add_slide(BLANK)
@@ -179,6 +181,26 @@ table(s, 1.5, 1.8, 10.3, data[:8], [5.3, 2.5, 2.5], 16)
 text(s, 1.5, 5.4, 10.3, 1.4, ["Errors: non-complaints routed to departments; urgency over-predicted",
      "(balanced training prior vs mostly-Low real posts)."], 16, RED)
 
+# 7a Complaints vs chatter (full pipeline)
+s = slide("Separating complaints from chatter", "300 real posts, full pipeline (python -m src.eval_relevance)")
+real_set_r = next((r["eval_set"] for r in rel if r["eval_set"].startswith("real")), "")
+data = [["Configuration", "Track", "Dept acc", "Urgency acc", "Complaints lost"]]
+for cfg, label in (("off", "Models + rules"), ("relevance", "+ civic relevance"), ("relevance+discussion", "+ discussion filter")):
+    for tr in ("classical", "transformer"):
+        rr = get(rel, config=cfg, track=tr, eval_set=real_set_r)
+        data.append([label, tr, fmt(rr.get("dept_acc")), fmt(rr.get("urg_acc")), rr.get("complaints_lost", "—")])
+table(s, 0.6, 1.7, 12.1, data, [3.6, 2.2, 2.0, 2.2, 2.1], 14)
+text(s, 0.6, 5.0, 12.1, 1.8, ["Civic words in English, Romanised Kannada and Kannada script (Alar dictionary lexicon),",
+     "then a cautious complaint-vs-discussion classifier with hard guards — built never to drop real complaints."], 16, BLUE)
+
+# 7a2 Language ID on human labels
+if coli:
+    s = slide("Language ID on human-labelled data", "CoLI-Kanglish (ICON 2022), 4,007 Roman-script Kannada/English words")
+    data = [["Method", "Accuracy", "Macro-F1"]] + [[r["method"], fmt(r["accuracy"]), fmt(r["macro_f1"])] for r in coli]
+    table(s, 1.0, 1.8, 11.3, data, [7.3, 2.0, 2.0], 16)
+    text(s, 1.0, 4.2, 11.3, 1.6, ["Our synthetic answer key had flattered the heuristic (0.905).",
+         "A char n-gram model trained on human labels is now shipped."], 16, RED)
+
 # 7b Fixing urgency (ablation)
 s = slide("Fixing urgency on real posts", "Evidence rules from the annotation guide · python -m src.eval_ablation")
 data = [["Configuration", "Track", "Real urgency acc", "Template urgency acc", "Real dept acc"]]
@@ -217,11 +239,11 @@ text(s, 0.6, 1.8, 12.0, 4.8, [
     "predict.py: auto-detects columns, never crashes, never drops a row"], 19)
 
 # 10 Failures
-s = slide("Five failure examples (real posts)")
+s = slide("Five failure examples (real posts, final pipeline)")
 table(s, 0.5, 1.4, 12.3, [["Post (excerpt)", "Gold", "Predicted", "Why"],
-      ["2 tiny kittens need a home!", "Other / Low", "Water supply / High", "no non-complaint signal"],
-      ["…fixed charges so high for my BESCOM bill?", "Other / Low", "Electricity / High", "agency keyword ≠ civic fault"],
-      ["Sewage pipeline clogged. Manhole overflowing", "Drainage / Med", "Water supply / High", "'pipeline' cue"],
+      ["ರಸ್ತೆ ಗುಂಡಿ ಗಮನ (Fix Pothole) … official app", "Other / Low", "Roads / Low", "app promo, civic words"],
+      ["…fixed charges so high for my BESCOM bill?", "Other / Low", "Electricity / Low", "agency keyword ≠ civic fault"],
+      ["Garbage dumping outside our apartment…", "Garbage / Med", "Other / Low", "classifier misses complaint"],
       ["Tree fell on a car … at the Wipro signal", "Parks / High", "Traffic / High", "context beats root cause"],
       ["Pothole … caused a two-wheeler to fall", "Roads / High", "Roads / Medium", "rare safety cues"]],
       [4.9, 2.1, 2.5, 2.8], 14)

@@ -30,12 +30,17 @@ if errorlevel 1 (
 echo [3/4] Checking trained model...
 if not exist "models\clf_classical.pkl" (
     echo   No model found - training the classical model, one time only...
-    python -c "from src.config import set_seed, SPLITS_DIR; from src.io_utils import read_csv_rows; from src.classify import classical; set_seed(); tf=SPLITS_DIR/'train_aug.csv'; tf=tf if tf.exists() else SPLITS_DIR/'train.csv'; classical.train_classical_classifiers(read_csv_rows(tf), read_csv_rows(SPLITS_DIR/'val.csv')); print('  Model trained.')"
+    python -c "from src.config import set_seed, SPLITS_DIR, default_train_file; from src.io_utils import read_csv_rows; from src.classify import classical; set_seed(); classical.train_classical_classifiers(read_csv_rows(default_train_file()), read_csv_rows(SPLITS_DIR/'val.csv')); print('  Model trained.')"
     if errorlevel 1 (
         echo   ERROR: training failed - see the message above.
         pause
         exit /b 1
     )
+)
+
+if not exist "models\lid_coli.pkl" (
+    echo   Building the Kannada-English language-ID model from data\coli_kanglish, one time only...
+    python -m src.eval_coli data/coli_kanglish
 )
 
 echo [4/4] Starting dashboard at http://127.0.0.1:8000

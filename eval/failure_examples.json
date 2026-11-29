@@ -28,34 +28,16 @@
       "pred": "Traffic"
     },
     {
-      "post_id": "PS2_0780",
-      "text_raw": "<USER> Thanisandra park gate near one streelight blink aagthide",
-      "true": "Electricity and streetlights",
+      "post_id": "PS2_0450",
+      "text_raw": "No parking board biddogide Whitefield near",
+      "true": "Traffic",
       "pred": "Parks"
-    },
-    {
-      "post_id": "PS2_0549",
-      "text_raw": "marathahalli park dustbin full ide clean maadi 💡",
-      "true": "Parks",
-      "pred": "Garbage and sanitation"
-    },
-    {
-      "post_id": "PS2_0771",
-      "text_raw": "Call <PHONE> Speed breaker paint hogide Peenya near nodi",
-      "true": "Roads",
-      "pred": "Traffic"
     },
     {
       "post_id": "PS2_0821",
       "text_raw": "JP Nagar park gate side alli 5 days inda water barthilla please help 🙏",
       "true": "Water supply",
       "pred": "Parks"
-    },
-    {
-      "post_id": "PS2_0765",
-      "text_raw": "Thanisandra park dustbin full ide clean maadi",
-      "true": "Parks",
-      "pred": "Garbage and sanitation"
     },
     {
       "post_id": "PS2_0794",
@@ -78,21 +60,27 @@
       "pred": "Medium"
     },
     {
+      "post_id": "PS2_0565",
+      "text_raw": "mail <EMAIL> Tin Factory bus stop hatra huge garbage pile road block aagide full stink 🚧",
+      "true": "High",
+      "pred": "Low"
+    },
+    {
       "post_id": "PS2_0685",
       "text_raw": "Call <PHONE> Dead animal road mele ide Yelahanka main road hatra bega clear maadi",
       "true": "High",
       "pred": "Low"
     },
     {
-      "post_id": "PS2_0138",
-      "text_raw": "No parking board biddogide Richmond Town near",
-      "true": "Low",
-      "pred": "Medium"
-    },
-    {
       "post_id": "PS2_0469",
       "text_raw": "<USER> Dead animal road mele ide Kengeri underpass hatra bega clear maadi 💧",
       "true": "High",
+      "pred": "Low"
+    },
+    {
+      "post_id": "PS2_0860",
+      "text_raw": "Park fountain leak aagthide BTM Layout alli 1 week inda",
+      "true": "Medium",
       "pred": "Low"
     }
   ]

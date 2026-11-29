@@ -1,0 +1,19 @@
+eval_set,track,config,n,dept_acc,urg_acc,flagged_other,complaints_lost
+template test,classical,off,150,1.0000,0.9867,0,0
+template test,classical,relevance,150,1.0000,0.9867,2,0
+template test,classical,relevance+discussion,150,1.0000,0.9867,3,0
+template test,transformer,off,150,0.9667,0.9600,0,0
+template test,transformer,relevance,150,0.9667,0.9600,2,0
+template test,transformer,relevance+discussion,150,0.9667,0.9600,3,0
+held-out val,classical,off,150,1.0000,0.9867,0,0
+held-out val,classical,relevance,150,1.0000,0.9867,1,0
+held-out val,classical,relevance+discussion,150,1.0000,0.9867,2,0
+held-out val,transformer,off,150,0.9733,0.9600,0,0
+held-out val,transformer,relevance,150,0.9733,0.9600,1,0
+held-out val,transformer,relevance+discussion,150,0.9733,0.9600,2,0
+real (LLM-labelled),classical,off,300,0.6400,0.6500,0,0
+real (LLM-labelled),classical,relevance,300,0.6667,0.6767,48,1
+real (LLM-labelled),classical,relevance+discussion,300,0.6900,0.6767,57,1
+real (LLM-labelled),transformer,off,300,0.5900,0.6667,0,0
+real (LLM-labelled),transformer,relevance,300,0.6367,0.6900,48,1
+real (LLM-labelled),transformer,relevance+discussion,300,0.6667,0.6900,57,1
