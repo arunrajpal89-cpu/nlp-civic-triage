@@ -14,14 +14,18 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
+python -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 14) else 1)" >nul 2>&1
+if errorlevel 1 (
+    echo   WARNING: this project was tested on Python 3.14 - other versions may fail to install the pinned libraries.
+)
 
 echo [2/4] Checking required libraries...
-python -c "import pandas, numpy, sklearn, fastapi, uvicorn, matplotlib" >nul 2>&1
+python -c "import pandas, numpy, scipy, sklearn, yaml, fastapi, uvicorn, matplotlib, huggingface_hub, safetensors, tokenizers" >nul 2>&1
 if errorlevel 1 (
-    echo   Missing libraries - installing the core set, one time only...
-    python -m pip install pandas numpy scikit-learn fastapi uvicorn matplotlib seaborn pydantic
+    echo   Missing libraries - installing the exact versions from requirements.txt, one time only...
+    python -m pip install -r requirements.txt
     if errorlevel 1 (
-        echo   ERROR: library install failed. Check your internet connection.
+        echo   ERROR: library install failed. Check your internet connection and Python version.
         pause
         exit /b 1
     )
@@ -33,7 +37,8 @@ for %%M in (clf_classical clf_transformer lid_coli lid_transformer ner_transform
     if not exist "models\%%M.pkl" set NEED_SETUP=1
 )
 if "%NEED_SETUP%"=="1" (
-    echo   Building all models, one time only - this takes a few minutes...
+    echo   Building all models - about 30 minutes on a laptop, one time only.
+    echo   Please keep this window open; it may look idle while it works.
     python -m src.setup_models
     if errorlevel 1 (
         echo   ERROR: model setup failed - see the message above.
