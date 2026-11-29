@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Complaint Triage — Bengaluru Operations</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div>
+          <h1>Bengaluru Civic Triage</h1>
+          <p class="subtitle">Kannada-English complaint routing &amp; cluster console</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Dashboard views">
+        <button class="tab-btn active" data-view="triage" role="tab" aria-selected="true">Triage</button>
+        <button class="tab-btn" data-view="map" role="tab" aria-selected="false">Map &amp; Clusters</button>
+        <button class="tab-btn" data-view="results" role="tab" aria-selected="false">Model Results</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: TRIAGE -->
+    <section id="view-triage" class="view active" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Intake &amp; Routing</h2>
+          <span class="hint">PII (@handles, phones, emails) is scrubbed before processing</span>
+        </div>
+        <div class="samples">
+          <span class="samples-label">Examples:</span>
+          <button type="button" class="sample-btn" data-text="Silk Board hatra huge pothole 3 days aaytu bikes biddhogthave">Silk Board pothole</button>
+          <button type="button" class="sample-btn" data-text="HSR Layout bus stop hatra manhole open ide tumba danger">HSR open manhole</button>
+          <button type="button" class="sample-btn" data-text="Whitefield alli 5 days inda neeru barthilla @BWSSB call 9876543210">Whitefield water + PII</button>
+        </div>
+        <label for="complaint-input" class="sr-only">Complaint text</label>
+        <textarea id="complaint-input" rows="3" placeholder="Enter or paste a Kannada-English complaint (e.g. Silk Board hatra pothole 3 days aaytu)..."></textarea>
+        <div class="controls">
+          <fieldset class="track-toggle">
+            <legend class="sr-only">Model track</legend>
+            <label><input type="radio" name="track" value="classical" checked /> Classical (Lexicon + TF-IDF)</label>
+            <label><input type="radio" name="track" value="transformer" /> Transformer (BERT + Embeddings)</label>
+          </fieldset>
+          <button id="triage-submit" class="primary-btn" type="button">Route Complaint</button>
+        </div>
+      </div>
+
+      <div id="validity-banner" class="validity-banner hidden" role="status"></div>
+      <div id="triage-output" class="triage-grid hidden">
+        <div class="card">
+          <h3>Routing &amp; Extracted Fields</h3>
+          <dl class="kv-grid">
+            <div><dt>Department</dt><dd id="out-dept">-</dd></div>
+            <div><dt>Urgency</dt><dd><span id="out-urg" class="badge">-</span></dd></div>
+            <div><dt>Location</dt><dd id="out-loc">-</dd></div>
+            <div><dt>Landmark</dt><dd id="out-lm">-</dd></div>
+            <div><dt>Issue Type</dt><dd id="out-issue">-</dd></div>
+            <div><dt>Cluster</dt><dd id="out-cluster" class="mono">-</dd></div>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h3>Normalisation &amp; Language ID</h3>
+          <dl class="stack-dl">
+            <div><dt>Scrubbed Input</dt><dd id="out-raw">-</dd></div>
+            <div><dt>Normalised</dt><dd id="out-clean">-</dd></div>
+            <div><dt>Kannada Script</dt><dd id="out-kn">-</dd></div>
+          </dl>
+          <div id="out-lang-tags" class="tag-list" aria-label="Word-level language tags"></div>
+        </div>
+
+        <div class="card full-width">
+          <h3>Similar Existing Complaints</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Location</th><th>Department</th><th>Urgency</th><th class="num">Similarity</th><th>Complaint</th></tr>
+              </thead>
+              <tbody id="out-similar"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MAP -->
+    <section id="view-map" class="view" role="tabpanel">
+      <div class="card">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filter-dept">Department</label>
+            <select id="filter-dept">
+              <option value="">All Departments</option>
+              <option>Roads</option>
+              <option>Water supply</option>
+              <option>Drainage</option>
+              <option>Electricity and streetlights</option>
+              <option>Garbage and sanitation</option>
+              <option>Traffic</option>
+              <option>Parks</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-urg">Urgency</label>
+            <select id="filter-urg">
+              <option value="">All Urgencies</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+          <div class="legend" aria-label="Urgency legend">
+            <span><i class="dot high"></i> High</span>
+            <span><i class="dot medium"></i> Medium</span>
+            <span><i class="dot low"></i> Low</span>
+          </div>
+        </div>
+        <p id="map-summary" class="map-summary" aria-live="polite"></p>
+        <div id="map-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Complaint Queue</h3>
+          <span class="count-pill"><span id="complaint-count">0</span> items</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Cluster</th><th>Location</th><th>Department</th><th>Urgency</th><th>Issue</th><th>Complaint</th></tr>
+            </thead>
+            <tbody id="map-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="view-results" class="view" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Classical vs Transformer Evaluation</h2>
+          <span class="hint">Measured on held-out splits (seed 42)</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Task</th><th>Metric</th><th class="num">Classical</th><th class="num">Transformer</th><th>Notes</th></tr>
+            </thead>
+            <tbody id="results-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

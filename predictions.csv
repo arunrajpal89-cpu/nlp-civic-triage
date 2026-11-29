@@ -1,0 +1,151 @@
+post_id,department,urgency,location,issue_type,cluster_id
+PS2_0384,Other,Low,Cubbon Park,illegal flex banner,0
+PS2_0779,Electricity and streetlights,Medium,Malleswaram,streetlight off,1
+PS2_0452,Parks,Medium,Tin Factory,broken park equipment,2
+PS2_0590,Garbage and sanitation,Medium,Lalbagh,uncollected garbage,3
+PS2_0031,Drainage,High,Domlur,open manhole,4
+PS2_0627,Roads,Low,Kudlu Gate,uneven road,5
+PS2_0746,Roads,Medium,Ulsoor,,6
+PS2_0944,Drainage,Medium,Richmond Town,,7
+PS2_0508,Water supply,High,Electronic City,major pipe burst,8
+PS2_0088,Traffic,High,Hennur,broken signal,9
+PS2_0032,Drainage,Medium,Marathahalli,,10
+PS2_0839,Other,Medium,Hebbal,stray dog menace,11
+PS2_0425,Traffic,Medium,Wilson Garden,traffic congestion,12
+PS2_0447,Garbage and sanitation,Low,Frazer Town,uncollected garbage,13
+PS2_0852,Electricity and streetlights,Low,Tin Factory,streetlight off,14
+PS2_0238,Other,High,Nagavara,stray dog attack,15
+PS2_0874,Electricity and streetlights,High,JP Nagar,live wire,16
+PS2_0099,Roads,Low,Yeshwanthpur,uneven road,17
+PS2_0429,Parks,Low,Banaswadi,uncollected garbage,18
+PS2_0792,Other,Low,Shivajinagar,illegal flex banner,19
+PS2_0276,Electricity and streetlights,Low,Lalbagh,streetlight off,20
+PS2_0603,Roads,Low,Marathahalli,uneven road,21
+PS2_0631,Drainage,High,Marathahalli,open manhole,22
+PS2_0430,Other,High,Yelahanka,stray dog attack,23
+PS2_0336,Other,Low,BTM Layout,illegal flex banner,24
+PS2_0118,Other,High,Frazer Town,,25
+PS2_0974,Garbage and sanitation,Medium,Nagavara,uncollected garbage,26
+PS2_0263,Other,Medium,Hebbal,noise nuisance,27
+PS2_0703,Drainage,High,Koramangala,blocked drain,28
+PS2_0780,Electricity and streetlights,Low,Thanisandra,streetlight off,29
+PS2_0906,Traffic,Low,Shivajinagar,faded zebra crossing,30
+PS2_0796,Water supply,High,Peenya,no water,31
+PS2_0549,Parks,Low,Marathahalli,uncollected garbage,32
+PS2_0152,Drainage,Medium,Peenya,,33
+PS2_0741,Parks,Low,BTM Layout,uncollected garbage,34
+PS2_0081,Drainage,Low,Silk Board,,35
+PS2_0755,Electricity and streetlights,Medium,Wilson Garden,streetlight off,36
+PS2_0718,Other,High,CV Raman Nagar,,37
+PS2_0589,Garbage and sanitation,High,Sarjapur,uncollected garbage,38
+PS2_0298,Electricity and streetlights,High,Peenya,live wire,39
+PS2_0082,Electricity and streetlights,High,Yeshwanthpur,live wire,40
+PS2_0659,Electricity and streetlights,Medium,Marathahalli,,41
+PS2_0686,Garbage and sanitation,Medium,Madiwala,uncollected garbage,42
+PS2_0825,Drainage,Low,Frazer Town,drain cleaning,43
+PS2_0781,Garbage and sanitation,High,Electronic City,toxic waste dump,44
+PS2_0076,Water supply,High,JP Nagar,no water,45
+PS2_0681,Drainage,Low,Marathahalli,drain cleaning,46
+PS2_0253,Garbage and sanitation,High,Banaswadi,toxic waste dump,47
+PS2_0126,Water supply,Low,Majestic,minor leak,48
+PS2_0001,Roads,High,Koramangala,pothole,49
+PS2_0771,Roads,Low,Peenya,uneven road,50
+PS2_0614,Garbage and sanitation,Medium,Hennur,uncollected garbage,51
+PS2_0287,Other,Medium,Richmond Town,stray dog menace,52
+PS2_0417,Drainage,Low,CV Raman Nagar,drain cleaning,53
+PS2_0450,Traffic,Low,Whitefield,faded zebra crossing,54
+PS2_0104,Drainage,Medium,Vijayanagar,,55
+PS2_0721,Roads,High,Kudlu Gate,pothole,56
+PS2_0690,Traffic,Low,Frazer Town,faded zebra crossing,57
+PS2_0835,Parks,High,Whitefield,,58
+PS2_0410,Roads,Medium,Madiwala,pothole,59
+PS2_0859,Parks,High,HSR Layout,,60
+PS2_0483,Roads,Low,Hebbal,uneven road,61
+PS2_0783,Garbage and sanitation,Low,Basavanagudi,uncollected garbage,62
+PS2_0948,Electricity and streetlights,Low,Rajajinagar,,63
+PS2_0575,Other,Medium,Marathahalli,noise nuisance,64
+PS2_0008,Drainage,Medium,Silk Board,,65
+PS2_0569,Traffic,Medium,Frazer Town,,66
+PS2_0901,Garbage and sanitation,High,BTM Layout,uncollected garbage,67
+PS2_0791,Other,Medium,RT Nagar,noise nuisance,68
+PS2_0565,Garbage and sanitation,High,Tin Factory,uncollected garbage,69
+PS2_0173,Water supply,Medium,Domlur,no water,70
+PS2_0672,Other,Low,Indiranagar,illegal flex banner,71
+PS2_0821,Water supply,Medium,JP Nagar,,72
+PS2_0283,Parks,High,Yelahanka,fallen tree branch,73
+PS2_0685,Garbage and sanitation,High,Yelahanka,toxic waste dump,74
+PS2_0138,Traffic,Low,Richmond Town,faded zebra crossing,75
+PS2_0934,Other,High,Vijayanagar,stray dog attack,76
+PS2_0931,Parks,High,Vijayanagar,fallen tree branch,77
+PS2_0318,Water supply,Low,Electronic City,,78
+PS2_0059,Electricity and streetlights,Medium,Banashankari,,79
+PS2_0879,Garbage and sanitation,Low,Vijayanagar,uncollected garbage,80
+PS2_0393,Drainage,Low,Kengeri,,81
+PS2_0765,Parks,Low,Thanisandra,uncollected garbage,82
+PS2_0251,Electricity and streetlights,Medium,Cubbon Park,,83
+PS2_0511,Drainage,High,Jayanagar,open manhole,84
+PS2_0211,Parks,High,Lalbagh,,85
+PS2_0922,Electricity and streetlights,High,Thanisandra,live wire,86
+PS2_0050,Roads,Medium,Vijayanagar,pothole,87
+PS2_0775,Drainage,High,Sadashivanagar,open manhole,88
+PS2_0265,Roads,High,Yeshwanthpur,deep pothole,89
+PS2_0774,Water supply,Low,MG Road,minor leak,90
+PS2_0942,Water supply,Low,Bommanahalli,minor leak,91
+PS2_0682,Electricity and streetlights,High,CV Raman Nagar,live wire,92
+PS2_0361,Roads,High,JP Nagar,pothole,93
+PS2_0206,Garbage and sanitation,Medium,Shivajinagar,uncollected garbage,94
+PS2_0005,Water supply,Medium,Yelahanka,no water,95
+PS2_0626,Roads,Medium,BTM Layout,pothole,96
+PS2_0321,Drainage,Low,Silk Board,,35
+PS2_0797,Water supply,Medium,JP Nagar,,97
+PS2_0688,Traffic,High,Thanisandra,broken signal,98
+PS2_0155,Electricity and streetlights,Medium,Hennur,streetlight off,99
+PS2_0241,Roads,High,Silk Board,deep pothole,100
+PS2_0469,Garbage and sanitation,High,Kengeri,toxic waste dump,101
+PS2_0381,Parks,Low,Electronic City,overgrown grass,102
+PS2_0604,Water supply,High,MG Road,major pipe burst,103
+PS2_0579,Roads,Low,Bellandur,pothole,104
+PS2_0140,Parks,Medium,Silk Board,broken park equipment,105
+PS2_0018,Traffic,Low,Shivajinagar,faded zebra crossing,30
+PS2_0078,Water supply,Low,KR Puram,minor leak,106
+PS2_0712,Traffic,High,Shivajinagar,broken signal,107
+PS2_0101,Water supply,Medium,Marathahalli,,108
+PS2_0794,Roads,Medium,Hebbal,,109
+PS2_0860,Parks,Medium,BTM Layout,broken park equipment,110
+PS2_0722,Roads,Medium,Cubbon Park,pothole,111
+PS2_0807,Garbage and sanitation,Low,Bommanahalli,uncollected garbage,112
+PS2_0329,Traffic,Medium,Electronic City,,113
+PS2_0092,Parks,Medium,JP Nagar,broken park equipment,114
+PS2_0427,Parks,High,JP Nagar,,115
+PS2_0348,Electricity and streetlights,Low,Marathahalli,streetlight off,116
+PS2_0854,Garbage and sanitation,Medium,Richmond Town,uncollected garbage,117
+PS2_0333,Parks,Low,Lalbagh,overgrown grass,118
+PS2_0313,Roads,High,HSR Layout,pothole,119
+PS2_0087,Garbage and sanitation,Low,Whitefield,uncollected garbage,120
+PS2_0532,Water supply,High,Basavanagudi,major pipe burst,121
+PS2_0660,Electricity and streetlights,Low,Basavanagudi,streetlight off,122
+PS2_0239,Other,Medium,Tin Factory,stray dog menace,123
+PS2_0528,Other,Low,Frazer Town,illegal flex banner,124
+PS2_0400,Traffic,High,Kudlu Gate,,125
+PS2_0932,Parks,Medium,Koramangala,broken park equipment,126
+PS2_0538,Electricity and streetlights,High,Indiranagar,live wire,127
+PS2_0888,Other,Low,Indiranagar,illegal flex banner,71
+PS2_0656,Drainage,Medium,Jayanagar,,128
+PS2_0197,Water supply,Medium,Basavanagudi,,129
+PS2_0845,Water supply,Medium,Domlur,no water,70
+PS2_0596,Parks,Medium,Kudlu Gate,broken park equipment,130
+PS2_0111,Garbage and sanitation,Low,MG Road,uncollected garbage,131
+PS2_0880,Traffic,High,Marathahalli,broken signal,132
+PS2_0161,Traffic,Medium,Ulsoor,traffic congestion,133
+PS2_0409,Roads,High,Ulsoor,deep pothole,134
+PS2_0443,Electricity and streetlights,Medium,Madiwala,streetlight off,135
+PS2_0751,Drainage,High,Ulsoor,open manhole,136
+PS2_0666,Traffic,Low,Kengeri,faded zebra crossing,137
+PS2_0662,Garbage and sanitation,Medium,Whitefield,uncollected garbage,138
+PS2_0833,Traffic,Medium,Jayanagar,traffic congestion,139
+PS2_0270,Water supply,Low,Basavanagudi,,140
+PS2_0940,Water supply,High,Jayanagar,major pipe burst,141
+PS2_0041,Traffic,Medium,Majestic,traffic congestion,142
+PS2_0634,Electricity and streetlights,High,Electronic City,live wire,143
+PS2_0310,Other,High,Nagavara,stray dog attack,15
+PS2_0784,Traffic,High,Peenya,broken signal,144

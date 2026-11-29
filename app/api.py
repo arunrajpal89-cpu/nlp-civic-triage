@@ -1,0 +1,173 @@
+"""FastAPI backend for PS2 Code-Mixed Civic Complaint Triage."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, Query
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from src.config import DATA_DIR, EVAL_DIR, SPLITS_DIR
+from src.dedupe import TUNED_THRESHOLDS
+from src.dedupe import classical as cls_dedupe
+from src.dedupe import transformer as trn_dedupe
+from src.io_utils import read_csv_rows
+from src.pipeline import triage
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+
+app = FastAPI(title="PS2 Civic Complaint Triage", version="1.0.0")
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+_STATE: dict[str, Any] = {}
+
+
+def _load_gazetteer_coords() -> dict[str, tuple[float, float]]:
+    coords: dict[str, tuple[float, float]] = {}
+    for r in read_csv_rows(DATA_DIR / "gazetteer.csv"):
+        coords[r["locality"].strip().lower()] = (float(r["lat"]), float(r["lon"]))
+    return coords
+
+
+def _get_state() -> dict[str, Any]:
+    if "complaints" not in _STATE:
+        coords = _load_gazetteer_coords()
+        rows = read_csv_rows(SPLITS_DIR / "test.csv")
+        # The dashboard shows what the MODEL predicts (classical track), not the gold labels.
+        # Gold labels are kept as gold_* for comparison.
+        predicted = []
+        for r in rows:
+            p = triage(r["text_raw"], track="classical")
+            predicted.append({
+                "post_id": r["post_id"], "text_raw": p["text_raw"], "text_clean": p["text_clean"],
+                "department": p["department"], "urgency": p["urgency"],
+                "location": p["location"], "landmark": p["landmark"], "issue_type": p["issue_type"],
+                "status": p.get("status", "ok"),
+                "gold_department": r["department"], "gold_urgency": r["urgency"],
+                "gold_location": r.get("location", ""),
+            })
+        clusters = cls_dedupe.dedupe(predicted, threshold=TUNED_THRESHOLDS["classical"])
+        enriched = []
+        for r, cid in zip(predicted, clusters):
+            loc_key = (r.get("location") or "").strip().lower()
+            lat, lon = coords.get(loc_key, (None, None))   # unlocated: not plotted on the map
+            enriched.append({**r, "cluster_id": cid, "lat": lat, "lon": lon, "located": lat is not None})
+        _STATE["complaints"] = enriched
+        _STATE["coords"] = coords
+    return _STATE
+
+
+class TriageRequest(BaseModel):
+    text: str
+    track: str = "classical"
+
+
+@app.get("/")
+def index() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.post("/triage")
+def post_triage(req: TriageRequest) -> dict[str, Any]:
+    state = _get_state()
+    result = triage(req.text, track=req.track)
+    existing: list[dict[str, Any]] = state["complaints"]
+
+    # Not a complaint: no duplicate search, no cluster.
+    if result.get("status") == "rejected":
+        return {**result, "cluster_id": None, "similar_complaints": []}
+
+    # Compute similarity against existing test complaints for duplicate lookup
+    probe = {
+        "text_raw": result["text_raw"],
+        "text_clean": result["text_clean"],
+        "department": result["department"],
+        "location": result["location"],
+        "issue_type": result["issue_type"],
+    }
+    subset = existing[:80]
+    if req.track == "transformer":
+        sim_mat = trn_dedupe.compute_similarity_matrix([probe] + subset)
+    else:
+        sim_mat = cls_dedupe.compute_similarity_matrix([probe] + subset)
+
+    sims = [(float(sim_mat[0, i + 1]), subset[i]) for i in range(len(subset))]
+    sims.sort(key=lambda x: x[0], reverse=True)
+
+    similar = [
+        {
+            "post_id": item["post_id"],
+            "text_raw": item["text_raw"],
+            "department": item["department"],
+            "urgency": item["urgency"],
+            "location": item["location"],
+            "similarity": round(score, 3),
+        }
+        for score, item in sims[:5]
+        if score >= 0.35
+    ]
+    if similar:
+        result["cluster_id"] = sims[0][1]["cluster_id"]
+
+    return {**result, "similar_complaints": similar}
+
+
+@app.get("/complaints")
+def get_complaints(
+    department: str | None = Query(default=None),
+    urgency: str | None = Query(default=None),
+) -> list[dict[str, Any]]:
+    rows = _get_state()["complaints"]
+    out = rows
+    if department:
+        out = [r for r in out if r["department"].lower() == department.lower()]
+    if urgency:
+        out = [r for r in out if r["urgency"].lower() == urgency.lower()]
+    return out
+
+
+@app.get("/clusters")
+def get_clusters(
+    department: str | None = Query(default=None),
+    urgency: str | None = Query(default=None),
+) -> list[dict[str, Any]]:
+    rows = get_complaints(department=department, urgency=urgency)
+    grouped: dict[int, list[dict[str, Any]]] = {}
+    for r in rows:
+        grouped.setdefault(int(r["cluster_id"]), []).append(r)
+
+    urg_rank = {"High": 3, "Medium": 2, "Low": 1}
+    clusters: list[dict[str, Any]] = []
+    for cid, items in grouped.items():
+        rep = max(items, key=lambda x: urg_rank.get(x["urgency"], 0))
+        geo = next((x for x in items if x.get("located")), rep)
+        clusters.append(
+            {
+                "cluster_id": cid,
+                "count": len(items),
+                "location": geo["location"] or "Unknown location",
+                "lat": geo["lat"],
+                "lon": geo["lon"],
+                "located": bool(geo.get("located")),
+                "department": rep["department"],
+                "urgency": rep["urgency"],
+                "issue_type": rep["issue_type"],
+                "sample_text": rep["text_raw"],
+            }
+        )
+    clusters.sort(key=lambda c: (urg_rank.get(c["urgency"], 0), c["count"]), reverse=True)
+    return clusters
+
+
+@app.get("/results")
+def get_results() -> list[dict[str, str]]:
+    # Real-post results first (the honest estimate), then the synthetic-split table.
+    rows: list[dict[str, str]] = []
+    for name in ("results_real.csv", "results_real_llm.csv", "results.csv"):
+        path = EVAL_DIR / name
+        if path.exists():
+            rows += read_csv_rows(path)
+    return rows

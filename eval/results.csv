@@ -1,0 +1,12 @@
+task,metric,classical,transformer,notes
+Normalisation (LID),Word Accuracy,0.9045,0.645,100-post val LID set
+Extraction (Precision),Span Precision,0.6739,0.25,"BIO-tagged eval split (LOCATION, LANDMARK, ISSUE)"
+Extraction (Recall),Span Recall,0.75,0.0887,"BIO-tagged eval split (LOCATION, LANDMARK, ISSUE)"
+Extraction (F1),Span F1,0.7099,0.131,"BIO-tagged eval split (LOCATION, LANDMARK, ISSUE)"
+Classification (Department),Accuracy,1.0,0.9467,150-post held-out test split
+Classification (Department),Macro-F1,1.0,0.9469,150-post held-out test split
+Classification (Urgency),Accuracy,0.9867,0.9667,150-post held-out test split
+Classification (Urgency),Macro-F1,0.9865,0.9666,150-post held-out test split
+Duplicate Grouping (Precision),Pairwise Precision,0.8333,0.6667,"th_cls=0.3, th_trn=0.45 (tuned on train); 300 held-out val+test posts, 27 gold pairs; predicted metadata"
+Duplicate Grouping (Recall),Pairwise Recall,0.5556,0.5185,"th_cls=0.3, th_trn=0.45 (tuned on train); 300 held-out val+test posts, 27 gold pairs; predicted metadata"
+Duplicate Grouping (F1),Pairwise F1,0.6667,0.5833,"th_cls=0.3, th_trn=0.45 (tuned on train); 300 held-out val+test posts, 27 gold pairs; predicted metadata"

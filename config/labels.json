@@ -1,0 +1,20 @@
+{
+  "_comment": "Edit THIS file (not code) when the judges reveal their label names / output format. Maps our labels to theirs; unmapped labels pass through unchanged.",
+  "department_map": {
+    "Roads": "Roads",
+    "Water supply": "Water supply",
+    "Drainage": "Drainage",
+    "Electricity and streetlights": "Electricity and streetlights",
+    "Garbage and sanitation": "Garbage and sanitation",
+    "Traffic": "Traffic",
+    "Parks": "Parks",
+    "Other": "Other"
+  },
+  "urgency_map": {
+    "High": "High",
+    "Medium": "Medium",
+    "Low": "Low"
+  },
+  "output_columns": ["post_id", "department", "urgency", "location", "issue_type", "cluster_id"],
+  "column_renames": {}
+}

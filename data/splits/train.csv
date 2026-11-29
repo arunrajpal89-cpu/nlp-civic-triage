@@ -1,0 +1,701 @@
+post_id,text_raw,location,landmark,issue_type,department,urgency,source,annotator_1,annotator_2
+PS2_0222,<USER> Morning water timing late aagthide CV Raman Nagar alli,CV Raman Nagar,,minor leak,Water supply,Low,synthetic,,
+PS2_0037,Nagavara park gate hatra huge garbage pile road block aagide full stink,Nagavara,park gate,toxic waste dump,Garbage and sanitation,High,synthetic,Roads|High,Garbage and sanitation|High
+PS2_0892,Whole KR Puram area alli 5 days inda neeru illa tumba kashta aagide,KR Puram,,major pipe burst,Water supply,High,synthetic,,
+PS2_0130,Kudlu Gate main road hatra live wire hang aagthide tumba danger bega banni,Kudlu Gate,main road,live wire,Electricity and streetlights,High,synthetic,Electricity and streetlights|High,Electricity and streetlights|High
+PS2_0551,Stray dog menace jasti aagide Bellandur junction hatira 5 days aaytu,Bellandur,junction,noise nuisance,Other,Medium,synthetic,,
+PS2_0324,RT Nagar metro station near one streetlight blink aagthide 💡,RT Nagar,metro station,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0193,KR Puram hospital hatra huge pot hole ide bikes biddhogthave bega fix maadi 🙏,KR Puram,hospital,deep pothole,Roads,High,synthetic,Roads|High,Roads|High
+PS2_0658,mail <EMAIL> electric pole bend aagide basavanagudi market pakka anytime biddhogbahudu,Basavanagudi,market,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0804,Contact <PHONE> Junction box door open ide Thanisandra alli lock maadi ⚠️,Thanisandra,,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0473,Silk Board signal hatra daily evening heavy traffic jam 5 days inda 💡,Silk Board,signal,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0517,Dead animal road mele ide Nagavara junction hatra bega clear maadi 🙏,Nagavara,junction,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0628,Banaswadi alli sewage mix aagiro dirty water tap alli barthide urgent check maadi 🙏,Banaswadi,,major pipe burst,Water supply,High,synthetic,,
+PS2_0403,mail <EMAIL> Nagavara park alli big tree branch murdu biddide walking track block,Nagavara,,fallen tree branch,Parks,High,synthetic,,
+PS2_0893,Electronic City junction side alli 2 weeks inda neer barthilla please help 💧,Electronic City,junction,no water,Water supply,Medium,synthetic,,
+PS2_0201,Small gutter cover loose ide KR Puram alli 🙏,KR Puram,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0476,Electronic City park alli kids swing broken aagi 2 weeks aithu repair maadi,Electronic City,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0506,<USER> Footpath tiles murdu hogide Bellandur hospital near 5 days aaytu 🚧,Bellandur,hospital,pothole,Roads,Medium,synthetic,,
+PS2_0503,Stray dog menace jasti aagide Peenya metro station hatra 2 weeks aaytu ⚠️,Peenya,metro station,noise nuisance,Other,Medium,synthetic,,
+PS2_0728,Drainage neeru road mele barthide Madiwala alli 4 days aaytu 😡,Madiwala,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0133,Dead animal road mele ide Domlur market hatra bega clear maadi,Domlur,market,toxic waste dump,Garbage and sanitation,High,synthetic,Garbage and sanitation|Medium,Garbage and sanitation|High
+PS2_0422,<USER> Sadashivanagar park gate pakka kasa 1 week inda collect madilla 😡,Sadashivanagar,park gate,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0351,HSR Layout market near dry leaves sweep madbeku,HSR Layout,market,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0095,Kudlu Gate alli night 11pm mele loud construction noise 2 weeks inda,Kudlu Gate,,noise nuisance,Other,Medium,synthetic,Other|Medium,Other|Medium
+PS2_0637,Call <PHONE> Rajajinagar market hatra huge garbage pile road block aagide full stink,Rajajinagar,market,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0257,<USER> Signal timing sari illa Rajajinagar alli 3 days inda queue tumbide 💡,Rajajinagar,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0923,KR Puram junction hatra streetlights 10 days inda work aagthilla full dark,KR Puram,junction,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0752,<USER> Kengeri circle pakka gutter block aagi 5 days inda bad smell barthide,Kengeri,circle,blocked drain,Drainage,Medium,synthetic,,
+PS2_0815,KR Puram alli night 11pm mele loud construction noise 4 days inda ⚠️,KR Puram,,noise nuisance,Other,Medium,synthetic,,
+PS2_0455,Stray dog menace jasti aagide Tin Factory circle hatra 2 weeks aithu 😡,Tin Factory,circle,noise nuisance,Other,Medium,synthetic,,
+PS2_0372,Call <PHONE> Junction box door open ide MG Road alli lock maadi,MG Road,,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0531,<USER> Speed breaker paint hogide RT Nagar near nodi 😡,RT Nagar,,uneven road,Roads,Low,synthetic,,
+PS2_0750,mail <EMAIL> Morning water timing late aagthide Basavanagudi alli,Basavanagudi,,minor leak,Water supply,Low,synthetic,,
+PS2_0905,Vijayanagar market hatra daily evening heavy traffic jam 5 days inda 💧,Vijayanagar,market,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0356,Lalbagh park lights 4 days inda work aagthilla evening dark ⚠️,Lalbagh,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0149,Domlur alli tap water pressure tumba kammi ide 10 days inda,Domlur,,no water,Water supply,Medium,synthetic,Water supply|Medium,Water supply|Medium
+PS2_0135,Extra dustbin beku Indiranagar signal hatra,Indiranagar,signal,littering,Garbage and sanitation,Low,synthetic,Garbage and sanitation|Low,Garbage and sanitation|High
+PS2_0943,mail <EMAIL> Manhole lid broken ide Kengeri market near immediate replace maadi,Kengeri,market,open manhole,Drainage,High,synthetic,,
+PS2_0405,<USER> Walking path bench paint hogide Richmond Town park 😡,Richmond Town,,overgrown grass,Parks,Low,synthetic,,
+PS2_0635,<USER> Cubbon Park alli frequent power cut aagthide 3 days inda 💧,Cubbon Park,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0909,Call <PHONE> Shivajinagar park dustbin full ide clean maadi 😡,Shivajinagar,,overgrown grass,Parks,Low,synthetic,,
+PS2_0975,Call <PHONE> Frazer Town bridge near dry leaves sweep madbeku 😡,Frazer Town,bridge,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0027,Banashankari flyover hatra road swalpa uneven ide repair maadi,Banashankari,flyover,uneven road,Roads,Low,synthetic,Other|Low,Roads|Low
+PS2_0146,Footpath tiles murdu hogide Sadashivanagar circle near 4 days aaytu,Sadashivanagar,circle,pothole,Roads,Medium,synthetic,Roads|Medium,Roads|Medium
+PS2_0920,Vijayanagar market pakka gutter block aagi 2 weeks inda bad smell barthide,Vijayanagar,market,blocked drain,Drainage,Medium,synthetic,,
+PS2_0526,Contact <PHONE> Illegal construction debris road block aagide Domlur near 💡,Domlur,,stray dog attack,Other,High,synthetic,,
+PS2_1000,Call <PHONE> Total gridlock at Madiwala bus stop signal off ide police no,Madiwala,bus stop,broken signal,Traffic,High,synthetic,,
+PS2_0669,Walking path bench paint hogide Whitefield park 🙏,Whitefield,,overgrown grass,Parks,Low,synthetic,,
+PS2_0304,Yelahanka market traffic signal work aagthilla heavy jam accident risk,Yelahanka,market,broken signal,Traffic,High,synthetic,,
+PS2_0218,Yelahanka school hatra pothole 10 days aaytu yaaru nodthilla 💡,Yelahanka,school,pothole,Roads,Medium,synthetic,,
+PS2_0592,CV Raman Nagar school traffic signal work aagthilla heavy jam accident risk,CV Raman Nagar,school,broken signal,Traffic,High,synthetic,,
+PS2_0700,Whole Basavanagudi area alli 5 days inda neeru illa tumba kashta aagide,Basavanagudi,,major pipe burst,Water supply,High,synthetic,,
+PS2_0061,Silk Board metro station hatra huge garbage pile road block aagide full stink,Silk Board,metro station,toxic waste dump,Garbage and sanitation,High,synthetic,Drainage|High,Garbage and sanitation|High
+PS2_0691,mail <EMAIL> JP Nagar park gate electric light wire loose ide kids danger,JP Nagar,,fallen tree branch,Parks,High,synthetic,,
+PS2_0256,Contact <PHONE> Nagavara bridge traffic signal work aagthilla heavy jam accident risk 🙏,Nagavara,bridge,broken signal,Traffic,High,synthetic,,
+PS2_0106,Marathahalli school hatra live wire hang aagthide tumba danger bega banni,Marathahalli,school,live wire,Electricity and streetlights,High,synthetic,Electricity and streetlights|High,Electricity and streetlights|High
+PS2_0456,Marathahalli metro station hatra illegal flex banner haakidare remove maadi 🙏,Marathahalli,metro station,illegal flex banner,Other,Low,synthetic,,
+PS2_0091,Domlur park alli big tree branch murdu biddide walking track block,Domlur,,fallen tree branch,Parks,High,synthetic,Parks|High,Parks|High
+PS2_0954,mail <EMAIL> Hebbal bus stop hatra zebra crossing paint hogide,Hebbal,bus stop,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0714,Contact <PHONE> No parking board biddogide Frazer Town near ⚠️,Frazer Town,,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0981,Cubbon Park park alli grass tumba beldide cut maadi,Cubbon Park,,overgrown grass,Parks,Low,synthetic,,
+PS2_0055,Thanisandra underpass alli storm water drain block aagi heavy waterlogging,Thanisandra,,open manhole,Drainage,High,synthetic,Drainage|High,Drainage|High
+PS2_0615,Malleswaram main road near dry leaves sweep madbeku 🚧,Malleswaram,main road,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0689,Contact <PHONE> Majestic cross hatra daily evening heavy traffic jam 5 days inda 😡,Majestic,cross,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0657,Small gutter cover loose ide Yeshwanthpur alli,Yeshwanthpur,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0926,Call <PHONE> Garbage auto 2 weeks inda barthilla Indiranagar alli dustbin overflow ⚠️,Indiranagar,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0342,Nagavara market near small valve leak ide nodi 💧,Nagavara,market,minor leak,Water supply,Low,synthetic,,
+PS2_0953,Signal timing sari illa CV Raman Nagar alli 4 days inda queue tumbide,CV Raman Nagar,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0026,Nagavara alli road full gundi ide 5 days inda problem aagthide,Nagavara,,pothole,Roads,Medium,synthetic,Roads|Medium,Roads|Medium
+PS2_0288,Old poster wall mele tumba ide Basavanagudi alli 💡,Basavanagudi,,illegal flex banner,Other,Low,synthetic,,
+PS2_0964,Call <PHONE> Vijayanagar alli sewage mix aagiro dirty water tap alli barthide urgent check maadi 🚧,Vijayanagar,,major pipe burst,Water supply,High,synthetic,,
+PS2_0357,RT Nagar park dustbin full ide clean maadi 💧,RT Nagar,,overgrown grass,Parks,Low,synthetic,,
+PS2_0885,Call <PHONE> Malleswaram park alli grass tumba beldide cut maadi 🚧,Malleswaram,,overgrown grass,Parks,Low,synthetic,,
+PS2_0025,Ulsoor main road alli big pothole full neeru tumbide heavy risk,Ulsoor,,deep pothole,Roads,High,synthetic,Roads|High,Roads|High
+PS2_0066,Richmond Town water tank hatra zebra crossing paint hogide,Richmond Town,water tank,faded zebra crossing,Traffic,Low,synthetic,Traffic|Low,Traffic|Low
+PS2_0289,Thanisandra main road alli big pothole full neeru tumbide heavy risk,Thanisandra,,deep pothole,Roads,High,synthetic,,
+PS2_0048,Frazer Town bus stop hatra illegal flex banner haakidare remove maadi,Frazer Town,bus stop,illegal flex banner,Other,Low,synthetic,Other|Low,Other|Low
+PS2_0386,Madiwala road tar ellavu hogide 4 days inda dust barthide,Madiwala,,pothole,Roads,Medium,synthetic,,
+PS2_0151,Manhole lid broken ide Wilson Garden market near immediate replace maadi,Wilson Garden,market,open manhole,Drainage,High,synthetic,Drainage|High,Drainage|High
+PS2_0309,<USER> JP Nagar park dustbin full ide clean maadi,JP Nagar,,overgrown grass,Parks,Low,synthetic,,
+PS2_0014,Garbage auto 3 days inda barthilla Frazer Town alli dustbin overflow,Frazer Town,,uncollected garbage,Garbage and sanitation,Medium,synthetic,Garbage and sanitation|Medium,Garbage and sanitation|Medium
+PS2_0937,very dangerous gundi near BTM Layout school night alli kanalla 🚧,BTM Layout,school,deep pothole,Roads,High,synthetic,,
+PS2_0360,banaswadi junction hatra illegal flex banner haakidare remove maadi 🙏,Banaswadi,junction,illegal flex banner,Other,Low,synthetic,,
+PS2_0279,Extra dustbin beku Richmond Town metro station hatra 😡,Richmond Town,metro station,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0328,Total gridlock at MG Road flyover signal off ide police illa ⚠️,MG Road,flyover,broken signal,Traffic,High,synthetic,,
+PS2_0034,Basavanagudi alli current wire cut aagi road mele biddide,Basavanagudi,,live wire,Electricity and streetlights,High,synthetic,Electricity and streetlights|High,Electricity and streetlights|High
+PS2_0578,Footpath tiles murdu hogide Vijayanagar market near 4 days aaytu 🚧,Vijayanagar,market,pothole,Roads,Medium,synthetic,,
+PS2_0172,Contact <PHONE> Ulsoor market hatra BWSSB main pipe burst aagi road full neeru,Ulsoor,market,major pipe burst,Water supply,High,synthetic,Water supply|High,Water supply|High
+PS2_0941,Call <PHONE> Vijayanagar junction side alli 1 week inda neeru barthilla please help 💧,Vijayanagar,junction,no water,Water supply,Medium,synthetic,,
+PS2_0842,Malleswaram alli road full gundi ide 10 days inda problem aagthide 💧,Malleswaram,,pothole,Roads,Medium,synthetic,,
+PS2_0468,Junction box door open ide Marathahalli alli lock maadi,Marathahalli,,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0213,<USER> Walking path bench paint hogide Thanisandra park,Thanisandra,,overgrown grass,Parks,Low,synthetic,,
+PS2_0158,Koramangala flyover pakka kasa 4 days inda collect madilla,Koramangala,flyover,uncollected garbage,Garbage and sanitation,Medium,synthetic,Garbage and sanitation|Medium,Garbage and sanitation|High
+PS2_0867,Koramangala hospital near road swalpa uneven ide repair maadi,Koramangala,hospital,uneven road,Roads,Low,synthetic,,
+PS2_0493,Shivajinagar flyover hatra huge garbage pile road block aagide full stink 🚧,Shivajinagar,flyover,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0474,<USER> Peenya bridge hatra zebra crossing paint hogide 💧,Peenya,bridge,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0597,Basavanagudi park alli grass tumba beldide cut maadi 🚧,Basavanagudi,,overgrown grass,Parks,Low,synthetic,,
+PS2_0557,Silk Board flyover side alli 4 days inda neer barthilla please help,Silk Board,flyover,no water,Water supply,Medium,synthetic,,
+PS2_0935,yeshwanthpur alli night 11pm mele loud construction noise 10 days inda 🚧,Yeshwanthpur,,noise nuisance,Other,Medium,synthetic,,
+PS2_0077,Pipe leak aagthide Sadashivanagar signal hatra neeru waste aagthide 3 days aaytu,Sadashivanagar,signal,no water,Water supply,Medium,synthetic,Water supply|Medium,Water supply|Medium
+PS2_0816,Old poster wall mele tumba ide Vijayanagar alli ⚠️,Vijayanagar,,illegal flex banner,Other,Low,synthetic,,
+PS2_0553,Vijayanagar main road alli big pothole full water tumbide heavy risk 💡,Vijayanagar,,deep pothole,Roads,High,synthetic,,
+PS2_0640,Total gridlock at KR Puram circle signal off ide police illa 🚧,KR Puram,circle,broken signal,Traffic,High,synthetic,,
+PS2_0378,No parking board biddogide Rajajinagar near,Rajajinagar,,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0684,mail <EMAIL> Junction box door open ide Sadashivanagar alli lock maadi 💧,Sadashivanagar,,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0432,Old poster wall mele full ide Shivajinagar alli,Shivajinagar,,illegal flex banner,Other,Low,synthetic,,
+PS2_0233,signal timing sari illa hsr layout alli 2 weeks inda queue tumbide,HSR Layout,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0831,<USER> Bellandur metro station near dry leaves sweep madbeku,Bellandur,metro station,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0574,<USER> Lalbagh temple hatra aggressive stray dogs kids mele attack madthive urgent 💡,Lalbagh,temple,stray dog attack,Other,High,synthetic,,
+PS2_0472,Nagavara junction alli wrong side driving tumba danger aagthide 🙏,Nagavara,,broken signal,Traffic,High,synthetic,,
+PS2_0884,Majestic park alli kids swing broken aagi 1 week aaytu repair maadi,Majestic,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0956,<USER> Cubbon Park park lights 4 days inda work aagthilla evening dark 💧,Cubbon Park,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0268,Whole Jayanagar area alli 2 weeks inda neeru illa tumba kashta aagide,Jayanagar,,major pipe burst,Water supply,High,synthetic,,
+PS2_0122,RT Nagar park gate hatra pothole 10 days aaytu yaaru nodthilla,RT Nagar,park gate,pothole,Roads,Medium,synthetic,Roads|Medium,Roads|Medium
+PS2_0471,Contact <PHONE> JP Nagar bridge near dry leaves sweep madbeku 💡,JP Nagar,bridge,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0134,MG Road cross pakka kasa 10 days inda collect madilla,MG Road,cross,uncollected garbage,Garbage and sanitation,Medium,synthetic,Garbage and sanitation|Medium,Garbage and sanitation|Medium
+PS2_0878,Bellandur circle pakka kasa 2 weeks inda collect madilla 🙏,Bellandur,circle,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0836,<USER> Yelahanka park alli kids swing broken aagi 2 weeks aaytu repair maadi 🚧,Yelahanka,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0527,majestic alli night 11pm mele loud construction noise 3 days inda,Majestic,,noise nuisance,Other,Medium,synthetic,,
+PS2_0753,Small gutter cover loose ide Lalbagh alli,Lalbagh,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0255,Extra dustbin beku Majestic flyover near ⚠️,Majestic,flyover,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0294,Morning water timing late aagthide Wilson Garden alli 😡,Wilson Garden,,minor leak,Water supply,Low,synthetic,,
+PS2_0541,medical and plastic waste burn madthidare vijayanagar near smoke tumba ide,Vijayanagar,,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0052,Banaswadi alli sewage mix aagiro dirty water tap alli barthide urgent check maadi,Banaswadi,,major pipe burst,Water supply,High,synthetic,Water supply|High,Water supply|High
+PS2_0866,Footpath tiles murdu hogide Whitefield junction near 2 weeks aithu ⚠️,Whitefield,junction,pothole,Roads,Medium,synthetic,,
+PS2_0029,Water supply irregular ide Richmond Town alli 2 weeks aaytu,Richmond Town,,no water,Water supply,Medium,synthetic,Water supply|Medium,Water supply|Medium
+PS2_0727,Drainage overflow aagi Indiranagar road full flood aagide urgent nodi 💧,Indiranagar,,open manhole,Drainage,High,synthetic,,
+PS2_0404,<USER> Park fountain leak aagthide Peenya alli 3 days inda 🙏,Peenya,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0793,Contact <PHONE> Ulsoor hospital hatra huge pothole ide bikes biddhogthave bega fix maadi 🙏,Ulsoor,hospital,deep pothole,Roads,High,synthetic,,
+PS2_0019,Ulsoor park alli big tree branch murdu biddide walking track block,Ulsoor,,fallen tree branch,Parks,High,synthetic,Parks|High,Roads|High
+PS2_0186,mail <EMAIL> No parking board biddogide Yeshwanthpur near ⚠️,Yeshwanthpur,,faded zebra crossing,Traffic,Low,synthetic,Traffic|Low,Traffic|Low
+PS2_0123,BTM Layout side road alli small pothole ide,BTM Layout,,uneven road,Roads,Low,synthetic,Roads|Low,Roads|High
+PS2_0021,Basavanagudi park alli grass tumba beldide cut maadi,Basavanagudi,,overgrown grass,Parks,Low,synthetic,Parks|High,Parks|Low
+PS2_0679,Manhole lid broken ide Kudlu Gate circle near immediate replace maadi,Kudlu Gate,circle,open manhole,Drainage,High,synthetic,,
+PS2_0183,<USER> extra dustbin beku kudlu gate bridge hatra 🙏,Kudlu Gate,bridge,littering,Garbage and sanitation,Low,synthetic,Garbage and sanitation|Low,Garbage and sanitation|Low
+PS2_0488,Marathahalli alli storm drain clean madilla 10 days inda mosquito jasti 🚧,Marathahalli,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0594,No parking board biddogide Rajajinagar near 😡,Rajajinagar,,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0806,<USER> Vijayanagar bus stop pakka kasa 3 days inda collect madilla ⚠️,Vijayanagar,bus stop,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0464,Drainage neeru road mele barthide Bellandur alli 4 days hogide,Bellandur,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0248,<USER> Nagavara alli storm drain clean madilla 1 week inda mosquito jasti 🙏,Nagavara,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0075,Kengeri cross hatra road swalpa uneven ide repair maadi,Kengeri,cross,uneven road,Roads,Low,synthetic,Roads|Low,Roads|Medium
+PS2_0808,<USER> Total gridlock at Shivajinagar temple signal off ide police illa 💧,Shivajinagar,temple,broken signal,Traffic,High,synthetic,,
+PS2_0812,Call <PHONE> Tin Factory park alli kids swing broken aagi 1 week aaytu repair maadi 🚧,Tin Factory,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0582,Tin Factory signal near small valve leak ide nodi,Tin Factory,signal,minor leak,Water supply,Low,synthetic,,
+PS2_0674,Footpath tiles murdu hogide Whitefield temple near 1 week aaytu 🚧,Whitefield,temple,pothole,Roads,Medium,synthetic,,
+PS2_0030,Morning water timing late aagthide Yelahanka alli,Yelahanka,,minor leak,Water supply,Low,synthetic,Water supply|Low,Water supply|Low
+PS2_0458,Richmond Town alli road full gundi ide 10 days inda problem aagthide 😡,Richmond Town,,pothole,Roads,Medium,synthetic,,
+PS2_0539,mail <EMAIL> Bellandur temple hatra streetlights 1 week inda work aagthilla full dark,Bellandur,temple,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0069,Walking path bench paint hogide RT Nagar park,RT Nagar,,overgrown grass,Parks,Low,synthetic,Drainage|Low,Parks|Low
+PS2_0136,Total gridlock at RT Nagar market signal off ide police illa,RT Nagar,market,broken signal,Traffic,High,synthetic,Traffic|High,Traffic|High
+PS2_0344,Drainage neeru road mele barthide Hennur alli 4 days aaytu 🚧,Hennur,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0175,Manhole lid broken ide Majestic park gate near immediate replace maadi 💧,Majestic,park gate,open manhole,Drainage,High,synthetic,Drainage|Low,Drainage|High
+PS2_0572,Park fountain leak aagthide BTM Layout alli 10 days inda 🚧,BTM Layout,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0601,Tumba dangerous gundi near Bommanahalli hospital night alli kanalla 💧,Bommanahalli,hospital,deep pothole,Roads,High,synthetic,,
+PS2_0552,Old poster wall mele very ide Yeshwanthpur alli,Yeshwanthpur,,illegal flex banner,Other,Low,synthetic,,
+PS2_0395,<USER> No street light in Ulsoor road 4 days aaytu night alli bhaya aagutte 😡,Ulsoor,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0084,Junction box door open ide BTM Layout alli lock maadi,BTM Layout,,flickering streetlight,Electricity and streetlights,Low,synthetic,Electricity and streetlights|Low,Electricity and streetlights|Low
+PS2_0558,Morning water timing late aagthide Hebbal alli 🚧,Hebbal,,minor leak,Water supply,Low,synthetic,,
+PS2_0705,Contact <PHONE> Tin Factory metro station side drain alli silt tumbide clean maadi,Tin Factory,metro station,drain cleaning,Drainage,Low,synthetic,,
+PS2_0993,Contact <PHONE> Richmond Town bridge side drain alli silt tumbide clean maadi,Richmond Town,bridge,drain cleaning,Drainage,Low,synthetic,,
+PS2_0035,Hennur water tank hatra streetlights 3 days inda work aagthilla full dark,Hennur,water tank,streetlight off,Electricity and streetlights,Medium,synthetic,Electricity and streetlights|Medium,Electricity and streetlights|High
+PS2_0220,Whole Electronic City area alli 2 weeks inda neeru illa tumba kashta aagide 🚧,Electronic City,,major pipe burst,Water supply,High,synthetic,,
+PS2_0719,Contact <PHONE> Sadashivanagar alli night 11pm mele loud construction noise 1 week inda 😡,Sadashivanagar,,noise nuisance,Other,Medium,synthetic,,
+PS2_0683,<USER> No street light in Sarjapur road 5 days aaytu night alli bhaya aagutte 💡,Sarjapur,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0586,<USER> Silk Board flyover hatra live wire hang aagthide tumba danger bega banni 🙏,Silk Board,flyover,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0470,CV Raman Nagar alli kasa tumba haakidare 10 days aaytu yaaru clean madthilla,CV Raman Nagar,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0355,HSR Layout park alli big tree branch murdu biddide walking track block,HSR Layout,,fallen tree branch,Parks,High,synthetic,,
+PS2_0930,Yelahanka bridge htra zebra crossing paint hogide,Yelahanka,bridge,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0067,CV Raman Nagar park gate electric light wire loose ide kids danger,CV Raman Nagar,,fallen tree branch,Parks,High,synthetic,Parks|High,Parks|High
+PS2_0777,Small gutter cover loose ide BTM Layout alli 🚧,BTM Layout,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0376,Yelahanka junction alli wrong side driving tumba danger aagthide 🙏,Yelahanka,,broken signal,Traffic,High,synthetic,,
+PS2_0742,contact <PHONE> illegal construction debris road block aagide lalbagh near 😡,Lalbagh,,stray dog attack,Other,High,synthetic,,
+PS2_0869,<USER> JP Nagar hospital side alli 5 days inda neeru barthilla please help ⚠️,JP Nagar,hospital,no water,Water supply,Medium,synthetic,,
+PS2_0322,Transformer spark aagthide Kudlu Gate near fire risk ide urgent ⚠️,Kudlu Gate,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0505,Road cave-in aagide Hebbal underpass pakka accident aagbahudu urgent nodi 🚧,Hebbal,underpass,deep pothole,Roads,High,synthetic,,
+PS2_0043,HSR Layout park gate electric light wire loose ide kids danger,HSR Layout,,fallen tree branch,Parks,High,synthetic,Parks|High,Parks|High
+PS2_0362,Footpath tiles murdu hogide Frazer Town bus stop near 3 days aithu 🙏,Frazer Town,bus stop,pothole,Roads,Medium,synthetic,,
+PS2_0278,Thanisandra main road pakka kasa 1 week inda collect madilla 😡,Thanisandra,main road,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0057,Vijayanagar underpass side drain alli silt tumbide clean maadi,Vijayanagar,underpass,drain cleaning,Drainage,Low,synthetic,Drainage|Low,Water supply|Low
+PS2_0898,Call <PHONE> Frazer Town alli current wire cut aagi road mele biddide,Frazer Town,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0938,<USER> koramangala road tar ellavu hogide 3 days inda dust barthide 🚧,Koramangala,,pothole,Roads,Medium,synthetic,,
+PS2_0375,mail <EMAIL> cv raman nagar water tank near dry leaves sweep madbeku,CV Raman Nagar,water tank,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0277,Contact <PHONE> Malleswaram circle hatra huge garbage pile road block aagide full stink,Malleswaram,circle,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0369,<USER> Small gutter cover loose ide Hennur alli 💡,Hennur,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0573,<USER> vijayanagar park dustbin full ide clean maadi,Vijayanagar,,overgrown grass,Parks,Low,synthetic,,
+PS2_0435,Contact <PHONE> Speed breaker paint hogide Malleswaram near nodi 💧,Malleswaram,,uneven road,Roads,Low,synthetic,,
+PS2_0178,Call <PHONE> Kudlu Gate alli current wire cut aagi road mele biddide 🚧,Kudlu Gate,,live wire,Electricity and streetlights,High,synthetic,Electricity and streetlights|High,Electricity and streetlights|High
+PS2_0459,speed breaker paint hogide majestic near nodi 🙏,Majestic,,uneven road,Roads,Low,synthetic,,
+PS2_0513,mail <EMAIL> Banashankari underpass side drain alli silt tumbide clean maadi,Banashankari,underpass,drain cleaning,Drainage,Low,synthetic,,
+PS2_0759,Jayanagar main road near dry leaves sweep madbeku 💧,Jayanagar,main road,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0858,Electronic City park gate htra zebra crossing paint hogide,Electronic City,park gate,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0235,Richmond Town park gate electric light wire loose ide kids danger,Richmond Town,,fallen tree branch,Parks,High,synthetic,,
+PS2_0919,Call <PHONE> Manhole lid broken ide Tin Factory cross near immediate replace maadi 💡,Tin Factory,cross,open manhole,Drainage,High,synthetic,,
+PS2_0143,Stray dog menace jasti aagide Cubbon Park market hatra 2 weeks aaytu,Cubbon Park,market,noise nuisance,Other,Medium,synthetic,Other|Medium,Parks|Medium
+PS2_0873,Contact <PHONE> KR Puram underpass side drain alli silt tumbide clean maadi,KR Puram,underpass,drain cleaning,Drainage,Low,synthetic,,
+PS2_0537,JP Nagar flyover side drain alli silt tumbide clean maadi,JP Nagar,flyover,drain cleaning,Drainage,Low,synthetic,,
+PS2_0291,Jayanagar circle hatira road swalpa uneven ide repair maadi,Jayanagar,circle,uneven road,Roads,Low,synthetic,,
+PS2_0562,Call <PHONE> Electric pole bend aagide Peenya circle pakka anytime biddhogbahudu,Peenya,circle,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0834,Contact <PHONE> Jayanagar flyover hatra zebra crossing paint hogide 💧,Jayanagar,flyover,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0100,Yelahanka alli sewage mix aagiro dirty water tap alli barthide urgent check maadi,Yelahanka,,major pipe burst,Water supply,High,synthetic,Water supply|High,Water supply|High
+PS2_0987,contact <PHONE> speed breaker paint hogide yelahanka near nodi 🚧,Yelahanka,,uneven road,Roads,Low,synthetic,,
+PS2_0153,Hennur water tank side drain alli silt tumbide clean maadi,Hennur,water tank,drain cleaning,Drainage,Low,synthetic,Drainage|Low,Drainage|Low
+PS2_0588,HSR Layout junction near one streelight blink aagthide,HSR Layout,junction,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0643,Hennur park gate electric light wire loose ide kids danger,Hennur,,fallen tree branch,Parks,High,synthetic,,
+PS2_0132,Junction box door open ide RT Nagar alli lock maadi,RT Nagar,,flickering streetlight,Electricity and streetlights,Low,synthetic,Electricity and streetlights|Low,Electricity and streetlights|Low
+PS2_0648,Contact <PHONE> Basavanagudi flyover hatra illegal flex banner haakidare remove maadi,Basavanagudi,flyover,illegal flex banner,Other,Low,synthetic,,
+PS2_0695,Ulsoor alli night 11pm mele loud construction noise 3 days inda 😡,Ulsoor,,noise nuisance,Other,Medium,synthetic,,
+PS2_0147,Speed breaker paint hogide Kudlu Gate near nodi,Kudlu Gate,,uneven road,Roads,Low,synthetic,Roads|Low,Roads|High
+PS2_0519,Sadashivanagar hospital near dry leaves sweep madbeku 😡,Sadashivanagar,hospital,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0188,Park fountain leak aagthide Cubbon Park alli 2 weeks inda 🚧,Cubbon Park,,broken park equipment,Parks,Medium,synthetic,Parks|Medium,Parks|Medium
+PS2_0402,<USER> Sadashivanagar main road htra zebra crossing paint hogide 🚧,Sadashivanagar,main road,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0625,Hebbal main road alli big pothole full neeru tumbide heavy risk 😡,Hebbal,,deep pothole,Roads,High,synthetic,,
+PS2_0216,Yeshwanthpur metro station near illegal flex banner haakidare remove maadi,Yeshwanthpur,metro station,illegal flex banner,Other,Low,synthetic,,
+PS2_0242,Lalbagh alli road full gundi ide 5 days inda problem aagthide,Lalbagh,,pothole,Roads,Medium,synthetic,,
+PS2_0479,Sarjapur alli night 11pm mele loud construction noise 2 weeks inda,Sarjapur,,noise nuisance,Other,Medium,synthetic,,
+PS2_0096,Old poster wall mele tumba ide JP Nagar alli,JP Nagar,,illegal flex banner,Other,Low,synthetic,Other|Low,Water supply|Low
+PS2_0494,<USER> Banaswadi alli kasa very haakidare 10 days aaytu yaaru clean madthilla 🚧,Banaswadi,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0512,Sarjapur alli storm drain clean madilla 3 days inda mosquito jasti 🚧,Sarjapur,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0229,<USER> Peenya signal hatira huge garbage pile road block aagide full stink,Peenya,signal,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0394,Transformer spark aagthide Marathahalli near fire risk ide urgent,Marathahalli,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0189,Walking path bench paint hogide Malleswaram park 😡,Malleswaram,,overgrown grass,Parks,Low,synthetic,Parks|Low,Parks|Low
+PS2_0504,Call <PHONE> Old poster wall mele tumba ide Banaswadi alli 🚧,Banaswadi,,illegal flex banner,Other,Low,synthetic,,
+PS2_0499,Call <PHONE> Shivajinagar park gate electric light wire loose ide kids danger 💧,Shivajinagar,,fallen tree branch,Parks,High,synthetic,,
+PS2_0616,Basavanagudi main road traffic signal work aagthilla heavy jam accident risk 💧,Basavanagudi,main road,broken signal,Traffic,High,synthetic,,
+PS2_0632,Sarjapur alli storm drain clean madilla 2 weeks inda mosquito jasti,Sarjapur,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0886,Call <PHONE> Kengeri underpass hatra aggressive stray dogs kids mele attack madthive urgent ⚠️,Kengeri,underpass,stray dog attack,Other,High,synthetic,,
+PS2_0389,Vijayanagar signal side alli 5 days inda neeru barthilla please help 💧,Vijayanagar,signal,no water,Water supply,Medium,synthetic,,
+PS2_0828,Richmond Town cross near one light blink aagthide 💡,Richmond Town,cross,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0198,<USER> morning water timing late aagthide marathahalli alli,Marathahalli,,minor leak,Water supply,Low,synthetic,Water supply|Low,Water supply|Medium
+PS2_0991,Hennur water tank hatra manhole open ide tumba danger makkalu biddhogbahudu,Hennur,water tank,open manhole,Drainage,High,synthetic,,
+PS2_0788,mail <EMAIL> Domlur park alli kids swing broken aagi 3 days aytu repair maadi 🚧,Domlur,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0491,<USER> Rajajinagar underpass hatra streetlights 10 days inda work aagthilla full dark 🚧,Rajajinagar,underpass,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0374,Richmond Town signal pakka kasa 4 days inda collect madilla 🙏,Richmond Town,signal,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0097,Marathahalli main road alli big pothole full neeru tumbide heavy risk,Marathahalli,,deep pothole,Roads,High,synthetic,Roads|High,Roads|High
+PS2_0012,Junction box door open ide RT Nagar alli lock maadi,RT Nagar,,flickering streetlight,Electricity and streetlights,Low,synthetic,Electricity and streetlights|Low,Electricity and streetlights|Low
+PS2_0598,call <PHONE> illegal construction debris road block aagide banashankari near,Banashankari,,stray dog attack,Other,High,synthetic,,
+PS2_0580,Call <PHONE> Whole Banashankari area alli 2 weeks inda neeru illa tumba kashta aagide,Banashankari,,major pipe burst,Water supply,High,synthetic,,
+PS2_0496,Peenya school traffic signal work aagthilla heavy jam accident risk,Peenya,school,broken signal,Traffic,High,synthetic,,
+PS2_0323,<USER> Thanisandra bus stop near streetlights 1 week inda work aagthilla full dark 😡,Thanisandra,bus stop,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0903,Contact <PHONE> Nagavara hospital near dry leaves sweep madbeku 💡,Nagavara,hospital,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0972,Whitefield cross near one streetlight blink aagthide 💧,Whitefield,cross,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0004,Whole Indiranagar area alli 3 days inda neeru illa tumba kashta aagide,Indiranagar,,major pipe burst,Water supply,High,synthetic,Water supply|High,Water supply|Low
+PS2_0182,call <PHONE> vijayanagar alli kasa tumba haakidare 2 weeks aaytu yaaru clean madthilla 💧,Vijayanagar,,uncollected garbage,Garbage and sanitation,Medium,synthetic,Garbage and sanitation|Medium,Garbage and sanitation|Medium
+PS2_0234,No parking board biddogide RT Nagar near 💧,RT Nagar,,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0914,Electronic City market hatra pothole 5 days aytu yaaru nodthilla ⚠️,Electronic City,market,pothole,Roads,Medium,synthetic,,
+PS2_0058,Electric pole bend aagide Peenya junction pakka anytime biddhogbahudu,Peenya,junction,live wire,Electricity and streetlights,High,synthetic,Electricity and streetlights|High,Electricity and streetlights|High
+PS2_0915,Bommanahalli side road alli small pothole ide 🚧,Bommanahalli,,uneven road,Roads,Low,synthetic,,
+PS2_0286,domlur flyover hatra aggressive stray dogs kids mele attack madthive urgent ⚠️,Domlur,flyover,stray dog attack,Other,High,synthetic,,
+PS2_0306,Kudlu Gate market hatra zebra crossing paint hogide,Kudlu Gate,market,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0769,Tumba dangerous gundii near Lalbagh main road night alli kanalla 💧,Lalbagh,main road,deep pothole,Roads,High,synthetic,,
+PS2_0064,JP Nagar junction alli wrong side driving tumba danger aagthide,JP Nagar,,broken signal,Traffic,High,synthetic,Traffic|High,Traffic|High
+PS2_0350,Contact <PHONE> Tin Factory school pakka kasa 4 days inda collect madilla,Tin Factory,school,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0127,Ulsoor flyover hatra manhole open ide tumba danger makkalu biddhogbahudu,Ulsoor,flyover,open manhole,Drainage,High,synthetic,Drainage|High,Drainage|High
+PS2_0895,Drainage overflow aagi HSR Layout road full flood aagide urgent nodi,HSR Layout,,open manhole,Drainage,High,synthetic,,
+PS2_0280,Call <PHONE> Total gridlock at Kudlu Gate park gate signal off ide police illa 💧,Kudlu Gate,park gate,broken signal,Traffic,High,synthetic,,
+PS2_0630,<USER> Morning water timing late aagthide HSR Layout alli,HSR Layout,,minor leak,Water supply,Low,synthetic,,
+PS2_0983,Electronic City alli night 11pm mele loud construction noise 2 weeks inda 🚧,Electronic City,,noise nuisance,Other,Medium,synthetic,,
+PS2_0638,<USER> Garbage auto 3 days inda barthilla Malleswaram alli dustbin overflow,Malleswaram,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0390,<USER> Morning water timing late aagthide Marathahalli alli,Marathahalli,,minor leak,Water supply,Low,synthetic,,
+PS2_0119,Kengeri alli night 11pm mele loud construction noise 4 days inda,Kengeri,,noise nuisance,Other,Medium,synthetic,Electricity and streetlights|Medium,Other|Medium
+PS2_0730,<USER> Transformer spark aagthide Hennur near fire risk ide urgent 💡,Hennur,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0254,Call <PHONE> Frazer Town alli kasa full haakidare 1 week aaytu yaaru clean madthilla 💡,Frazer Town,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0629,mail <EMAIL> Pipe leak aagthide Indiranagar main road hatra neeru waste aagthide 5 days aaytu ⚠️,Indiranagar,main road,no water,Water supply,Medium,synthetic,,
+PS2_0428,Frazer Town park lights 2 weeks inda work aagthilla evening dark ⚠️,Frazer Town,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0224,Peenya water tank pakka gutter block aagi 5 days inda bad smell barthide 💧,Peenya,water tank,blocked drain,Drainage,Medium,synthetic,,
+PS2_0431,BTM Layout alli night 11pm mele loud construction noise 3 days inda 💡,BTM Layout,,noise nuisance,Other,Medium,synthetic,,
+PS2_0758,RT Nagar alli kasa tumba haakidare 2 weeks aaytu yaaru clean madthilla 🚧,RT Nagar,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0561,Small gutter cover loose ide Malleswaram alli 😡,Malleswaram,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0215,Stray dog menace jasti aagide Bellandur signal hatra 4 days aaytu 🙏,Bellandur,signal,noise nuisance,Other,Medium,synthetic,,
+PS2_0814,mail <EMAIL> Illegal construction debris road block aagide Majestic near,Majestic,,stray dog attack,Other,High,synthetic,,
+PS2_0185,<USER> Signal timing sari illa Malleswaram alli 2 weeks inda queue tumbide 💧,Malleswaram,,traffic congestion,Traffic,Medium,synthetic,Traffic|Medium,Traffic|Medium
+PS2_0992,Banashankari alli storm drain clean madilla 3 days inda mosquito jasti 🚧,Banashankari,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0524,Yelahanka park lights 3 days inda work aagthilla evening dark 🙏,Yelahanka,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0863,mail <EMAIL> Sarjapur alli night 11pm mele loud construction noise 4 days inda,Sarjapur,,noise nuisance,Other,Medium,synthetic,,
+PS2_0966,Shivajinagar water tank near small valve leak ide nodi 😡,Shivajinagar,water tank,minor leak,Water supply,Low,synthetic,,
+PS2_0148,Malleswaram alli sewage mix aagiro dirty water tap alli barthide urgent check maadi,Malleswaram,,major pipe burst,Water supply,High,synthetic,Water supply|High,Water supply|High
+PS2_0876,mail <EMAIL> Marathahalli hospital near one streetlight blink aagthide 🙏,Marathahalli,hospital,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0453,Call <PHONE> Walking path bench paint hogide Malleswaram park,Malleswaram,,overgrown grass,Parks,Low,synthetic,,
+PS2_0116,Sadashivanagar park lights 3 days inda work aagthilla evening dark,Sadashivanagar,,broken park equipment,Parks,Medium,synthetic,Parks|Medium,Parks|Medium
+PS2_0457,<USER> Koramangala metro station htra huge pothole ide bikes biddhogthave asap fix maadi,Koramangala,metro station,deep pothole,Roads,High,synthetic,,
+PS2_0673,Contact <PHONE> Road cave-in aagide Hennur main road pakka accident aagbahudu urgent nodi ⚠️,Hennur,main road,deep pothole,Roads,High,synthetic,,
+PS2_0195,Frazer Town cross hatra road swalpa uneven ide repair maadi 💡,Frazer Town,cross,uneven road,Roads,Low,synthetic,Roads|Low,Roads|Low
+PS2_0924,<USER> Sarjapur water tank near one streelight blink aagthide,Sarjapur,water tank,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0007,Manhole lid broken ide Banashankari junction near immediate replace maadi,Banashankari,junction,open manhole,Drainage,High,synthetic,Drainage|High,Drainage|High
+PS2_0017,Hebbal flyover hatra daily evening heavy traffic jam 2 weeks inda,Hebbal,flyover,traffic congestion,Traffic,Medium,synthetic,Traffic|Medium,Traffic|Medium
+PS2_0128,Rajajinagar junction pakka gutter block aagi 5 days inda bad smell barthide,Rajajinagar,junction,blocked drain,Drainage,Medium,synthetic,Drainage|Medium,Drainage|Medium
+PS2_0743,Call <PHONE> Yelahanka alli night 11pm mele loud construction noise 1 week inda 🚧,Yelahanka,,noise nuisance,Other,Medium,synthetic,,
+PS2_0045,Hennur park alli grass tumba beldide cut maadi,Hennur,,overgrown grass,Parks,Low,synthetic,Parks|Low,Parks|Low
+PS2_0667,Silk Board park alli big tree branch murdu biddide walking track block 🚧,Silk Board,,fallen tree branch,Parks,High,synthetic,,
+PS2_0166,Contact <PHONE> Illegal construction debris road block aagide MG Road near 💧,MG Road,,stray dog attack,Other,High,synthetic,Other|High,Other|High
+PS2_0397,mail <EMAIL> Medical and plastic waste burn madthidare Nagavara near smoke tumba ide 😡,Nagavara,,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0110,MG Road alli kasa tumba haakidare 10 days aaytu yaaru clean madthilla,MG Road,,uncollected garbage,Garbage and sanitation,Medium,synthetic,Garbage and sanitation|Medium,Garbage and sanitation|Medium
+PS2_0230,Call <PHONE> Bommanahalli school pakka kasa 5 days inda collect madilla ⚠️,Bommanahalli,school,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0260,Park fountain leak aagthide Silk Board alli 5 days inda 💧,Silk Board,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0210,call <PHONE> no parking board biddogide peenya near 🙏,Peenya,,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0072,Whitefield underpass hatra illegal flex banner haakidare remove maadi,Whitefield,underpass,illegal flex banner,Other,Low,synthetic,Other|Low,Other|Medium
+PS2_0184,Contact <PHONE> Total gridlock at Jayanagar park gate signal off ide police illa,Jayanagar,park gate,broken signal,Traffic,High,synthetic,Traffic|High,Other|High
+PS2_0646,illegal construction debris road block aagide rajajinagar near,Rajajinagar,,stray dog attack,Other,High,synthetic,,
+PS2_0401,mail <EMAIL> Illegal cab parking on Peenya road 10 days aaytu,Peenya,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0262,rt nagar temple htra aggressive stray dogs kids mele attack madthive urgent 🙏,RT Nagar,temple,stray dog attack,Other,High,synthetic,,
+PS2_0062,Whitefield alli kasa tumba haakidare 4 days aaytu yaaru clean madthilla,Whitefield,,uncollected garbage,Garbage and sanitation,Medium,synthetic,Garbage and sanitation|Medium,Garbage and sanitation|Medium
+PS2_0998,mail <EMAIL> Sarjapur flyover pakka kasa 5 days inda collect madilla 💧,Sarjapur,flyover,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0385,mail <EMAIL> Jayanagar park gate hatra huge pothole ide bikes biddhogthave begaa fix maadi 🚧,Jayanagar,park gate,deep pothole,Roads,High,synthetic,,
+PS2_0371,mail <EMAIL> Vijayanagar alli frequent power cut aagthide 2 weeks inda 💡,Vijayanagar,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0162,mail <EMAIL> No parking board biddogide Banashankari near,Banashankari,,faded zebra crossing,Traffic,Low,synthetic,Traffic|Low,Traffic|Low
+PS2_0960,<USER> Thanisandra school hatra illegal flex banner haakidare remove maadi,Thanisandra,school,illegal flex banner,Other,Low,synthetic,,
+PS2_0818,ulsoor alli road full gundi ide 1 week inda problem aagthide 🚧,Ulsoor,,pothole,Roads,Medium,synthetic,,
+PS2_0785,<USER> Illegal cab parking on Majestic road 4 days aaytu,Majestic,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0089,Illegal cab parking on KR Puram road 4 days aaytu,KR Puram,,traffic congestion,Traffic,Medium,synthetic,Traffic|Medium,Traffic|Medium
+PS2_0770,Hennur hospital hatra pothole 5 days aaytu yaaru nodthilla 💡,Hennur,hospital,pothole,Roads,Medium,synthetic,,
+PS2_0054,Morning water timing late aagthide Sadashivanagar alli,Sadashivanagar,,minor leak,Water supply,Low,synthetic,Water supply|Low,Water supply|Low
+PS2_0307,Peenya park alli big tree branch murdu biddide walking track block,Peenya,,fallen tree branch,Parks,High,synthetic,,
+PS2_0709,Dead animal road mele ide Hebbal temple hatra bega clear maadi,Hebbal,temple,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0851,No street light in Kengeri road 1 week aaytu night alli bhaya aagutte 💡,Kengeri,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0745,Call <PHONE> Road cave-in aagide HSR Layout market pakka accident aagbahudu urgent nodi,HSR Layout,market,deep pothole,Roads,High,synthetic,,
+PS2_0595,Bommanahalli park alli big tree branch murdu biddide walking track block 🚧,Bommanahalli,,fallen tree branch,Parks,High,synthetic,,
+PS2_0652,cubbon park alli sewage mix aagiro dirty water tap alli barthide urgent check maadi,Cubbon Park,,major pipe burst,Water supply,High,synthetic,,
+PS2_0192,mail <EMAIL> Old poster wall mele tumba ide Sadashivanagar alli 🚧,Sadashivanagar,,illegal flex banner,Other,Low,synthetic,Other|Medium,Other|Low
+PS2_0949,mail <EMAIL> Dead animal road mele ide Nagavara hospital hatra bega clear maadi 💡,Nagavara,hospital,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0979,<USER> cv raman nagar park alli big tree branch murdu biddide walking track block 🚧,CV Raman Nagar,,fallen tree branch,Parks,High,synthetic,,
+PS2_0141,Nagavara park dustbin full ide clean maadi,Nagavara,,overgrown grass,Parks,Low,synthetic,Parks|Low,Parks|Low
+PS2_0918,Morning water timing late aagthide Hebbal alli ⚠️,Hebbal,,minor leak,Water supply,Low,synthetic,,
+PS2_0795,mail <EMAIL> Speed breaker paint hogide Madiwala near nodi 🙏,Madiwala,,uneven road,Roads,Low,synthetic,,
+PS2_0622,Lalbagh bus stop hatra aggressive stray dogs kids mele attack madthive urgent 😡,Lalbagh,bus stop,stray dog attack,Other,High,synthetic,,
+PS2_0802,Yeshwanthpur alli current wire cut aagi road mele biddide,Yeshwanthpur,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0015,Extra dustbin beku KR Puram hospital hatra,KR Puram,hospital,littering,Garbage and sanitation,Low,synthetic,Garbage and sanitation|Low,Garbage and sanitation|High
+PS2_0890,Contact <PHONE> Thanisandra circle hatra pothole 1 week aytu yaaru nodthilla ⚠️,Thanisandra,circle,pothole,Roads,Medium,synthetic,,
+PS2_0259,Wilson Garden park alli big tree branch murdu biddide walking track block,Wilson Garden,,fallen tree branch,Parks,High,synthetic,,
+PS2_0168,Marathahalli circle hatra illegal flex banner haakidare remove maadi,Marathahalli,circle,illegal flex banner,Other,Low,synthetic,Other|Low,Other|Low
+PS2_0424,Call <PHONE> Majestic underpass traffic signal work aagthilla heavy jam accident risk,Majestic,underpass,broken signal,Traffic,High,synthetic,,
+PS2_0707,Contact <PHONE> Hebbal alli frequent power cut aagthide 2 weeks inda 🚧,Hebbal,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0113,Silk Board market hatra daily evening heavy traffic jam 4 days inda,Silk Board,market,traffic congestion,Traffic,Medium,synthetic,Traffic|Medium,Traffic|Medium
+PS2_0341,Water supply irregular ide Electronic City alli 4 days aaytu 🚧,Electronic City,,no water,Water supply,Medium,synthetic,,
+PS2_0649,mail <EMAIL> Madiwala bus stop near huge pothole ide bikes biddhogthave bega fix maadi,Madiwala,bus stop,deep pothole,Roads,High,synthetic,,
+PS2_0790,Illegal construction debris road block aagide Sadashivanagar near 🙏,Sadashivanagar,,stray dog attack,Other,High,synthetic,,
+PS2_0621,Koramangala park dustbin full ide clean maadi,Koramangala,,overgrown grass,Parks,Low,synthetic,,
+PS2_0560,HSR Layout park gate pakka gutter block aagi 2 weeks inda bad smell barthide 🙏,HSR Layout,park gate,blocked drain,Drainage,Medium,synthetic,,
+PS2_0544,Silk Board park gate traffic signal work aagthilla heavy jam accident risk,Silk Board,park gate,broken signal,Traffic,High,synthetic,,
+PS2_0013,Medical and plastic waste burn madthidare Indiranagar near smoke tumba ide,Indiranagar,,toxic waste dump,Garbage and sanitation,High,synthetic,Garbage and sanitation|High,Roads|High
+PS2_0607,<USER> Jayanagar signal hatra manhole open ide tumba danger makkalu biddhogbahudu 🚧,Jayanagar,signal,open manhole,Drainage,High,synthetic,,
+PS2_0910,Call <PHONE> Illegal construction debris road block aagide Marathahalli near 🚧,Marathahalli,,stray dog attack,Other,High,synthetic,,
+PS2_0016,Basavanagudi junction alli wrong side driving tumba danger aagthide,Basavanagudi,,broken signal,Traffic,High,synthetic,Traffic|Low,Traffic|High
+PS2_0678,Contact <PHONE> Morning water timing late aagthide Indiranagar alli 🚧,Indiranagar,,minor leak,Water supply,Low,synthetic,,
+PS2_0463,Call <PHONE> Drainage overflow aagi Vijayanagar road full flood aagide urgent nodi,Vijayanagar,,open manhole,Drainage,High,synthetic,,
+PS2_0651,mail <EMAIL> Speed breaker paint hogide Cubbon Park near nodi,Cubbon Park,,uneven road,Roads,Low,synthetic,,
+PS2_0444,Junction box door open ide Whitefield alli lock maadi,Whitefield,,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0068,Jayanagar park alli kids swing broken aagi 2 weeks aaytu repair maadi,Jayanagar,,broken park equipment,Parks,Medium,synthetic,Parks|Medium,Drainage|Medium
+PS2_0368,Bellandur market pakka gutter block aagi 4 days inda bad smell barthide 😡,Bellandur,market,blocked drain,Drainage,Medium,synthetic,,
+PS2_0339,<USER> speed breaker paint hogide thanisandra near nodi 😡,Thanisandra,,uneven road,Roads,Low,synthetic,,
+PS2_0085,Medical and plastic waste burn madthidare Yelahanka near smoke tumba ide,Yelahanka,,toxic waste dump,Garbage and sanitation,High,synthetic,Garbage and sanitation|High,Garbage and sanitation|High
+PS2_0053,Water supply irregular ide Marathahalli alli 2 weeks aaytu,Marathahalli,,no water,Water supply,Medium,synthetic,Water supply|Medium,Water supply|Medium
+PS2_0121,Road cave-in aagide Yelahanka temple pakka accident aagbahudu urgent nodi,Yelahanka,temple,deep pothole,Roads,High,synthetic,Roads|High,Roads|High
+PS2_0939,Speed breaker paint hogide HSR Layout near nodi,HSR Layout,,uneven road,Roads,Low,synthetic,,
+PS2_0980,Banashankari park lights 2 weeks inda work aagthilla evening dark,Banashankari,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0832,<USER> Nagavara junction alli wrong side driving very danger aagthide ⚠️,Nagavara,,broken signal,Traffic,High,synthetic,,
+PS2_0599,<USER> Kudlu Gate alli night 11pm mele loud construction noise 5 days inda 💡,Kudlu Gate,,noise nuisance,Other,Medium,synthetic,,
+PS2_0654,<USER> Morning water timing late aagthide Yelahanka alli,Yelahanka,,minor leak,Water supply,Low,synthetic,,
+PS2_0704,Drainage neeru road mele barthide Banaswadi alli 3 days aaytu,Banaswadi,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0258,Whitefield market hatra zebra crossing paint hogide 💧,Whitefield,market,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0379,Shivajinagar park gate electric light wire loose ide kids danger 🚧,Shivajinagar,,fallen tree branch,Parks,High,synthetic,,
+PS2_0312,mail <EMAIL> Old poster wall mele tumba ide Sadashivanagar alli 😡,Sadashivanagar,,illegal flex banner,Other,Low,synthetic,,
+PS2_0240,Ulsoor bridge hatra illegal flex banner haakidare remove maadi 🙏,Ulsoor,bridge,illegal flex banner,Other,Low,synthetic,,
+PS2_0969,mail <EMAIL> Small gutter cover loose ide Malleswaram alli,Malleswaram,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0098,Footpath tiles murdu hogide Yeshwanthpur market near 3 days aaytu,Yeshwanthpur,market,pothole,Roads,Medium,synthetic,Water supply|Medium,Roads|Medium
+PS2_0093,Indiranagar park dustbin full ide clean maadi,Indiranagar,,overgrown grass,Parks,Low,synthetic,Parks|Low,Parks|Low
+PS2_0738,CV Raman Nagar market hatra zebra crossing paint hogide,CV Raman Nagar,market,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0801,Koramangala flyover side drain alli silt tumbide clean maadi ⚠️,Koramangala,flyover,drain cleaning,Drainage,Low,synthetic,,
+PS2_0970,Call <PHONE> Sarjapur metro station hatra live wire hang aagthide full danger bega banni 🙏,Sarjapur,metro station,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0982,Electronic City metro station hatra aggressive stray dogs kids mele attack madthive urgent 💡,Electronic City,metro station,stray dog attack,Other,High,synthetic,,
+PS2_0223,Call <PHONE> Vijayanagar underpass alli storm water drain block aagi heavy waterlogging 🚧,Vijayanagar,,open manhole,Drainage,High,synthetic,,
+PS2_0187,<USER> KR Puram park alli big tree branch murdu biddide walking track block 🚧,KR Puram,,fallen tree branch,Parks,High,synthetic,Parks|High,Parks|High
+PS2_0826,mail <EMAIL> Electric pole bend aagide Peenya main road pakka anytime biddhogbahudu,Peenya,main road,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0947,Contact <PHONE> Marathahalli bus stop htra streetlights 4 days inda work aagthilla full dark 💡,Marathahalli,bus stop,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0250,Tin Factory alli current wire cut aagi road mele biddide 🚧,Tin Factory,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0521,Banaswadi underpass hatra daily evening heavy traffic jam 3 days inda 💧,Banaswadi,underpass,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0900,Contact <PHONE> Sadashivanagar school near one streetlight blink aagthide,Sadashivanagar,school,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0406,mail <EMAIL> domlur school hatra aggressive stray dogs kids mele attack madthive urgent ⚠️,Domlur,school,stray dog attack,Other,High,synthetic,,
+PS2_0965,Contact <PHONE> Water supply irregular ide Richmond Town alli 3 days aaytu 💡,Richmond Town,,no water,Water supply,Medium,synthetic,,
+PS2_0137,Illegal cab parking on Hennur road 3 days aaytu,Hennur,,traffic congestion,Traffic,Medium,synthetic,Traffic|Medium,Traffic|Medium
+PS2_0664,CV Raman Nagar junction traffic signal work aagthilla heavy jam accident risk ⚠️,CV Raman Nagar,junction,broken signal,Traffic,High,synthetic,,
+PS2_0989,<USER> Peenya alli tap water pressure tumba kammi ide 3 days inda 🙏,Peenya,,no water,Water supply,Medium,synthetic,,
+PS2_0296,Call <PHONE> KR Puram alli storm drain clean madilla 10 days inda mosquito jasti 🚧,KR Puram,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0231,Extra dustbin beku Bellandur water tank hatra 😡,Bellandur,water tank,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0708,junction box door open ide indiranagar alli lock maadi 😡,Indiranagar,,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0433,Contact <PHONE> Sadashivanagar main road alli big Pothole full neeru tumbide heavy risk 🚧,Sadashivanagar,,deep pothole,Roads,High,synthetic,,
+PS2_0548,mail <EMAIL> basavanagudi park lights 1 week inda work aagthilla evening dark,Basavanagudi,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0813,Bellandur park alli grass tumba beldide cut maadi,Bellandur,,overgrown grass,Parks,Low,synthetic,,
+PS2_0416,Contact <PHONE> Drainage neeru road mele barthide Richmond Town alli 10 days aytu 💧,Richmond Town,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0723,Silk Board market hatra road swalpa uneven ide repair maadi 😡,Silk Board,market,uneven road,Roads,Low,synthetic,,
+PS2_0641,<USER> Signal timing sari ila Silk Board alli 3 days inda queue tumbide ⚠️,Silk Board,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0907,mail <EMAIL> Thanisandra park gate electric light wire loose ide kids danger,Thanisandra,,fallen tree branch,Parks,High,synthetic,,
+PS2_0167,<USER> Stray dog menace jasti aagide Tin Factory temple htra 5 days aithu 💧,Tin Factory,temple,noise nuisance,Other,Medium,synthetic,Parks|Medium,Other|Low
+PS2_0929,illegal cab parking on electronic city road 5 days aaytu 💡,Electronic City,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0196,Lalbagh alli sewage mix aagiro dirty water tap alli barthide urgent check maadi 😡,Lalbagh,,major pipe burst,Water supply,High,synthetic,Water supply|High,Water supply|High
+PS2_0282,No parking board biddogide Indiranagar near,Indiranagar,,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0208,Hebbal flyover traffic signal work aagthilla heavy jam accident risk 💡,Hebbal,flyover,broken signal,Traffic,High,synthetic,,
+PS2_0945,<USER> Small gutter cover loose ide Sadashivanagar alli 🙏,Sadashivanagar,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0950,Domlur alli kasa very haakidare 4 days aithu yaaru clean madthilla,Domlur,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0365,Marathahalli signal side alli 1 week inda neeru barthilla please help ⚠️,Marathahalli,signal,no water,Water supply,Medium,synthetic,,
+PS2_0936,Contact <PHONE> Yeshwanthpur hospital hatra illegal flex banner haakidare remove maadi,Yeshwanthpur,hospital,illegal flex banner,Other,Low,synthetic,,
+PS2_0534,morning water timing late aagthide yeshwanthpur alli 💡,Yeshwanthpur,,minor leak,Water supply,Low,synthetic,,
+PS2_0555,Speed breaker paint hogide Malleswaram near nodi 💧,Malleswaram,,uneven road,Roads,Low,synthetic,,
+PS2_0083,Sadashivanagar alli frequent power cut aagthide 2 weeks inda,Sadashivanagar,,streetlight off,Electricity and streetlights,Medium,synthetic,Electricity and streetlights|Medium,Electricity and streetlights|Medium
+PS2_0274,<USER> Electric pole bend aagide RT Nagar signal pakka anytime biddhogbahudu 🚧,RT Nagar,signal,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0040,Nagavara signal traffic signal work aagthilla heavy jam accident risk,Nagavara,signal,broken signal,Traffic,High,synthetic,Traffic|High,Traffic|High
+PS2_0889,Tumba dangerous gundi near Shivajinagar junction night alli kanalla 💡,Shivajinagar,junction,deep pothole,Roads,High,synthetic,,
+PS2_0500,Park fountain leak aagthide Jayanagar alli 4 days inda 😡,Jayanagar,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0951,Extra dustbin beku Wilson Garden underpass hatra 🙏,Wilson Garden,underpass,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0327,Bellandur hospital near dry leaves sweep madbeku 💧,Bellandur,hospital,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0840,mail <EMAIL> Richmond Town cross hatra illegal flex banner haakidare remove maadi 💡,Richmond Town,cross,illegal flex banner,Other,Low,synthetic,,
+PS2_0445,Medical and plastic waste burn madthidare Kengeri near smoke tumba ide,Kengeri,,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0786,Bommanahalli bus stop hatra zebra crossing paint hogide 💧,Bommanahalli,bus stop,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0515,Nagavara alli frequent power cut aagthide 4 days inda,Nagavara,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0894,Ulsoor underpass near small valve leak ide nodi 💡,Ulsoor,underpass,minor leak,Water supply,Low,synthetic,,
+PS2_0316,<USER> Marathahalli flyover hatra BWSSB main pipe burst aagi road full neer,Marathahalli,flyover,major pipe burst,Water supply,High,synthetic,,
+PS2_0070,Illegal construction debris road block aagide Yeshwanthpur near,Yeshwanthpur,,stray dog attack,Other,High,synthetic,Other|High,Other|High
+PS2_0131,No street light in Majestic road 3 days aaytu night alli bhaya aagutte,Majestic,,streetlight off,Electricity and streetlights,Medium,synthetic,Electricity and streetlights|Medium,Electricity and streetlights|Medium
+PS2_0819,Contact <PHONE> Jayanagar side road alli small pothole ide 😡,Jayanagar,,uneven road,Roads,Low,synthetic,,
+PS2_0478,Illegal construction debris road block aagide Hebbal near,Hebbal,,stray dog attack,Other,High,synthetic,,
+PS2_0642,mail <EMAIL> Koramangala bus stop htra zebra crossing paint hogide,Koramangala,bus stop,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0366,rajajinagar underpass near small valve leak ide nodi,Rajajinagar,underpass,minor leak,Water supply,Low,synthetic,,
+PS2_0109,Dead animal road mele ide Sarjapur main road hatra bega clear maadi,Sarjapur,main road,toxic waste dump,Garbage and sanitation,High,synthetic,Garbage and sanitation|High,Garbage and sanitation|High
+PS2_0408,Shivajinagar park gate hatra illegal flex banner haakidare remove maadi 🙏,Shivajinagar,park gate,illegal flex banner,Other,Low,synthetic,,
+PS2_0157,Dead animal road mele ide Vijayanagar temple hatra bega clear maadi,Vijayanagar,temple,toxic waste dump,Garbage and sanitation,High,synthetic,Garbage and sanitation|High,Parks|High
+PS2_0486,Nagavara circle near small valve leak ide nodi,Nagavara,circle,minor leak,Water supply,Low,synthetic,,
+PS2_0744,Banashankari park gate hatra illegal flex banner haakidare remove maadi,Banashankari,park gate,illegal flex banner,Other,Low,synthetic,,
+PS2_0798,hsr layout underpass near small valve leak ide nodi 🚧,HSR Layout,underpass,minor leak,Water supply,Low,synthetic,,
+PS2_0080,Drainage neeru road mele barthide Whitefield alli 4 days aaytu,Whitefield,,blocked drain,Drainage,Medium,synthetic,Drainage|Medium,Drainage|Low
+PS2_0105,Kudlu Gate hospital side drain alli silt tumbide clean maadi,Kudlu Gate,hospital,drain cleaning,Drainage,Low,synthetic,Drainage|Low,Drainage|Low
+PS2_0156,Junction box door open ide KR Puram alli lock maadi,KR Puram,,flickering streetlight,Electricity and streetlights,Low,synthetic,Electricity and streetlights|Low,Electricity and streetlights|Low
+PS2_0349,HSR Layout market htra huge garbage pile road block aagide full stink 😡,HSR Layout,market,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0044,MG Road park alli kids swing broken aagi 10 days aaytu repair maadi,MG Road,,broken park equipment,Parks,Medium,synthetic,Parks|Medium,Parks|Medium
+PS2_0165,Walking path bench paint hogide Sadashivanagar park 🚧,Sadashivanagar,,overgrown grass,Parks,Low,synthetic,Electricity and streetlights|Low,Parks|Low
+PS2_0227,Contact <PHONE> Ulsoor alli frequent power cut aagthide 1 week inda,Ulsoor,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0957,Walking path bench paint hogide Ulsoor park 💡,Ulsoor,,overgrown grass,Parks,Low,synthetic,,
+PS2_0292,Call <PHONE> Tin Factory water tank hatra BWSSB main pipe burst aagi road full neeru 💡,Tin Factory,water tank,major pipe burst,Water supply,High,synthetic,,
+PS2_0461,Water supply irregular ide Yeshwanthpur alli 3 days hogide 💡,Yeshwanthpur,,no water,Water supply,Medium,synthetic,,
+PS2_0862,JP Nagar circle hatra aggressive stray dogs kids mele attack madthive urgent 🚧,JP Nagar,circle,stray dog attack,Other,High,synthetic,,
+PS2_0169,<USER> CV Raman Nagar main road alli big pothole full neer tumbide heavy risk 💡,CV Raman Nagar,,deep pothole,Roads,High,synthetic,Roads|High,Roads|High
+PS2_0899,Wilson Garden water tank hatra streetlights 1 week inda work aagthilla full dark,Wilson Garden,water tank,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0039,Extra dustbin beku Thanisandra school hatra,Thanisandra,school,littering,Garbage and sanitation,Low,synthetic,Garbage and sanitation|Low,Garbage and sanitation|Low
+PS2_0702,Indiranagar market near small valve leak ide nodi 💧,Indiranagar,market,minor leak,Water supply,Low,synthetic,,
+PS2_0958,Richmond Town water tank hatra aggressive stray dogs kids mele attack madthive urgent 💧,Richmond Town,water tank,stray dog attack,Other,High,synthetic,,
+PS2_0448,Vijayanagar cross traffic signal work aagthilla heavy jam accident risk 🙏,Vijayanagar,cross,broken signal,Traffic,High,synthetic,,
+PS2_0535,Drainage overflow aagi Basavanagudi road full flood aagide urgent nodi 💡,Basavanagudi,,open manhole,Drainage,High,synthetic,,
+PS2_0962,Call <PHONE> Hennur road tar ellavu hogide 1 week inda dust barthide 🙏,Hennur,,pothole,Roads,Medium,synthetic,,
+PS2_0811,CV Raman Nagar park gate electric light wire loose ide kids danger 😡,CV Raman Nagar,,fallen tree branch,Parks,High,synthetic,,
+PS2_0737,Hebbal school htra daily evening heavy traffic jam 4 days inda,Hebbal,school,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0856,<USER> Marathahalli junction alli wrong side driving tumba danger aagthide 💡,Marathahalli,,broken signal,Traffic,High,synthetic,,
+PS2_0320,Drainage neeru road mele barthide Lalbagh alli 10 days aaytu 😡,Lalbagh,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0676,sarjapur bridge hatra bwssb main pipe burst aagi road full neeru,Sarjapur,bridge,major pipe burst,Water supply,High,synthetic,,
+PS2_0347,<USER> No street light in Madiwala road 3 days aaytu night alli bhaya aagutte,Madiwala,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0520,Thanisandra main road traffic signal work aagthilla heavy jam accident risk,Thanisandra,main road,broken signal,Traffic,High,synthetic,,
+PS2_0079,Manhole lid broken ide Banaswadi water tank near immediate replace maadi,Banaswadi,water tank,open manhole,Drainage,High,synthetic,Drainage|High,Drainage|High
+PS2_0465,Small gutter cover loose ide Ulsoor alli 💡,Ulsoor,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0986,<USER> mg road school hatira pothole 4 days hogide yaaru nodthilla 💧,MG Road,school,pothole,Roads,Medium,synthetic,,
+PS2_0441,Small gutter cover loose ide Majestic alli 🙏,Majestic,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0990,Morning water timing late aagthide BTM Layout alli 💡,BTM Layout,,minor leak,Water supply,Low,synthetic,,
+PS2_0729,Yeshwanthpur metro station side drain alli silt tumbide clean maadi,Yeshwanthpur,metro station,drain cleaning,Drainage,Low,synthetic,,
+PS2_0767,Stray dog menace jasti aagide Domlur bridge hatra 2 weeks aaytu,Domlur,bridge,noise nuisance,Other,Medium,synthetic,,
+PS2_0363,Speed breaker paint hogide Indiranagar near nodi,Indiranagar,,uneven road,Roads,Low,synthetic,,
+PS2_0108,Junction box door open ide Lalbagh alli lock maadi,Lalbagh,,flickering streetlight,Electricity and streetlights,Low,synthetic,Electricity and streetlights|Low,Electricity and streetlights|Low
+PS2_0623,Stray dog menace jasti aagide Ulsoor bridge htra 1 week aaytu 🙏,Ulsoor,bridge,noise nuisance,Other,Medium,synthetic,,
+PS2_0977,Illegal cab parking on Nagavara road 10 days aaytu,Nagavara,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0434,HSR Layout road tar ellavu hogide 2 weeks inda dust barthide 💧,HSR Layout,,pothole,Roads,Medium,synthetic,,
+PS2_0843,Peenya side road alli small pothole ide ⚠️,Peenya,,uneven road,Roads,Low,synthetic,,
+PS2_0418,Transformer spark aagthide Tin Factory near fire risk ide urgent,Tin Factory,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0466,Transformer spark aagthide Wilson Garden near fire risk ide urgent 💧,Wilson Garden,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0174,MG Road underpass near small valve leak ide nodi ⚠️,MG Road,underpass,minor leak,Water supply,Low,synthetic,Other|Low,Water supply|Low
+PS2_0697,Call <PHONE> Tumba dangerous pothole near Bellandur flyover night alli kanalla,Bellandur,flyover,deep pothole,Roads,High,synthetic,,
+PS2_0179,MG Road alli frequent power cut aagthide 5 days inda,MG Road,,streetlight off,Electricity and streetlights,Medium,synthetic,Electricity and streetlights|Medium,Electricity and streetlights|Medium
+PS2_0559,drainage overflow aagi kr puram road full flood aagide urgent nodi 🚧,KR Puram,,open manhole,Drainage,High,synthetic,,
+PS2_0446,Indiranagar alli kasa tumba haakidare 4 days aaytu yaaru clean madthilla,Indiranagar,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0334,mail <EMAIL> Illegal construction debris road block aagide Peenya near ⚠️,Peenya,,stray dog attack,Other,High,synthetic,,
+PS2_0902,garbage auto 3 days inda barthilla sarjapur alli dustbin overflow,Sarjapur,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0205,mail <EMAIL> Silk Board park gate hatra huge garbage pile road block aagide full stink,Silk Board,park gate,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0451,Call <PHONE> Lalbagh park gate electric light wire loose ide kids danger ⚠️,Lalbagh,,fallen tree branch,Parks,High,synthetic,,
+PS2_0358,Bellandur temple hatira aggressive stray dogs kids mele attack madthive urgent,Bellandur,temple,stray dog attack,Other,High,synthetic,,
+PS2_0542,mail <EMAIL> Garbage auto 5 days inda barthilla Richmond Town alli dustbin overflow 🚧,Richmond Town,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0577,Contact <PHONE> Road cave-in aagide Hebbal bridge pakka accident aagbahudu urgent nodi,Hebbal,bridge,deep pothole,Roads,High,synthetic,,
+PS2_0009,Small gutter cover loose ide Sarjapur alli,Sarjapur,,drain cleaning,Drainage,Low,synthetic,Drainage|Low,Drainage|Low
+PS2_0847,<USER> Drainage overflow aagi Jayanagar road full flood aagide urgent nodi,Jayanagar,,open manhole,Drainage,High,synthetic,,
+PS2_0319,Call <PHONE> Drainage overflow aagi CV Raman Nagar road full flood aagide urgent nodi,CV Raman Nagar,,open manhole,Drainage,High,synthetic,,
+PS2_0699,Speed breaker paint hogide KR Puram near nodi ⚠️,KR Puram,,uneven road,Roads,Low,synthetic,,
+PS2_0226,Banashankari alli current wire cut aagi road mele biddide 🚧,Banashankari,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0475,<USER> rt nagar park alli big tree branch murdu biddide walking track block 🙏,RT Nagar,,fallen tree branch,Parks,High,synthetic,,
+PS2_0303,madiwala park gate near dry leaves sweep madbeku 😡,Madiwala,park gate,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0567,bellandur temple near dry leaves sweep madbeku 🚧,Bellandur,temple,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0612,<USER> Marathahalli hospital near one streetlight blink aagthide 🙏,Marathahalli,hospital,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0354,No parking board biddogide JP Nagar near,JP Nagar,,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0225,Small gutter cover loose ide Yeshwanthpur alli,Yeshwanthpur,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0449,Illegal cab parking on Frazer Town road 5 days aaytu,Frazer Town,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0563,Shivajinagar alli frequent power cut aagthide 1 week inda 🚧,Shivajinagar,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0665,Nagavara temple hatra daily evening heavy traffic jam 2 weeks inda 💡,Nagavara,temple,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0608,Lalbagh alli storm drain clean madilla 1 week inda mosquito jasti 🙏,Lalbagh,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0046,Illegal construction debris road block aagide Tin Factory near,Tin Factory,,stray dog attack,Other,High,synthetic,Other|High,Other|High
+PS2_0883,Marathahalli park gate electric light wire loose ide kids danger 🙏,Marathahalli,,fallen tree branch,Parks,High,synthetic,,
+PS2_0618,Bommanahalli bridge hatra zebra crossing paint hogide,Bommanahalli,bridge,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0139,Indiranagar park gate electric light wire loose ide kids danger,Indiranagar,,fallen tree branch,Parks,High,synthetic,Parks|High,Traffic|High
+PS2_0692,Contact <PHONE> Ulsoor park lights 1 week inda work aagthilla evening dark 💧,Ulsoor,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0633,Small gutter cover loose ide CV Raman Nagar alli 😡,CV Raman Nagar,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0687,mail <EMAIL> Extra dustbin beku Wilson Garden park gate hatra 🙏,Wilson Garden,park gate,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0717,mail <EMAIL> Walking path bench paint hogide Yelahanka park ⚠️,Yelahanka,,overgrown grass,Parks,Low,synthetic,,
+PS2_0546,<USER> Thanisandra temple hatra zebra crossing paint hogide,Thanisandra,temple,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0326,bommanahalli alli kasa full haakidare 2 weeks aytu yaaru clean madthilla,Bommanahalli,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0380,<USER> Bommanahalli park lights 5 days inda work aagthilla evening dark 😡,Bommanahalli,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0144,Vijayanagar hospital hatra illegal flex banner haakidare remove maadi,Vijayanagar,hospital,illegal flex banner,Other,Low,synthetic,Other|Low,Other|Low
+PS2_0414,mail <EMAIL> Morning water timing late aagthide Lalbagh alli,Lalbagh,,minor leak,Water supply,Low,synthetic,,
+PS2_0199,<USER> Bommanahalli underpass alli storm water drain block aagi heavy waterlogging,Bommanahalli,,open manhole,Drainage,High,synthetic,Drainage|High,Drainage|High
+PS2_0150,Vijayanagar hospital near small valve leak ide nodi,Vijayanagar,hospital,minor leak,Water supply,Low,synthetic,Water supply|Low,Water supply|Low
+PS2_0228,<USER> Junction box door open ide Indiranagar alli lock maadi ⚠️,Indiranagar,,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0171,Frazer Town side road alli small pothole ide 🚧,Frazer Town,,uneven road,Roads,Low,synthetic,Roads|Low,Roads|Low
+PS2_0613,<USER> Dead animal road mele ide Madiwala metro station near bega clear maadi ⚠️,Madiwala,metro station,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0028,Whole Majestic area alli 3 days inda neeru illa tumba kashta aagide,Majestic,,major pipe burst,Water supply,High,synthetic,Water supply|High,Water supply|High
+PS2_0314,<USER> Whitefield road tar ellavu hogide 1 week inda dust barthide 🙏,Whitefield,,pothole,Roads,Medium,synthetic,,
+PS2_0896,mail <EMAIL> Drainage neeru road mele barthide Vijayanagar alli 5 days aaytu,Vijayanagar,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0810,Contact <PHONE> MG Road metro station htra zebra crossing paint hogide 💧,MG Road,metro station,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0525,mail <EMAIL> Shivajinagar park dustbin full ide clean maadi 🙏,Shivajinagar,,overgrown grass,Parks,Low,synthetic,,
+PS2_0540,malleswaram temple near one streetlight blink aagthide 🚧,Malleswaram,temple,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0872,Majestic alli storm drain clean madilla 4 days inda mosquito jasti 🙏,Majestic,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0299,Basavanagudi bridge hatra streetlights 5 days inda work aagthilla full dark 💡,Basavanagudi,bridge,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0359,Stray dog menace jasti aagide Ulsoor park gate hatra 4 days aaytu,Ulsoor,park gate,noise nuisance,Other,Medium,synthetic,,
+PS2_0391,<USER> HSR Layout underpass alli storm water drain block aagi heavy waterlogging,HSR Layout,,open manhole,Drainage,High,synthetic,,
+PS2_0713,Signal timing sari illa Domlur alli 2 weeks inda queue tumbide,Domlur,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0809,Signal timing sari illa Domlur alli 4 days inda queue tumbide 🙏,Domlur,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0827,mail <EMAIL> No street light in Indiranagar road 1 week aaytu night alli bhaya aagutte 🚧,Indiranagar,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0293,Tin Factory alli tap water pressure tumba kammi ide 5 days inda 😡,Tin Factory,,no water,Water supply,Medium,synthetic,,
+PS2_0865,<USER> Wilson Garden main road alli big pothol full neru tumbide heavy risk 💡,Wilson Garden,,deep pothole,Roads,High,synthetic,,
+PS2_0051,Richmond Town metro station hatra road swalpa uneven ide repair maadi,Richmond Town,metro station,uneven road,Roads,Low,synthetic,Roads|Low,Roads|Low
+PS2_0300,Tin Factory market near one light blink aagthide 💡,Tin Factory,market,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0550,Kengeri circle htra aggressive stray dogs kids mele attack madthive urgent 🙏,Kengeri,circle,stray dog attack,Other,High,synthetic,,
+PS2_0584,mail <EMAIL> Kudlu Gate alli storm drain clean madilla 2 weeks inda mosquito jasti 🚧,Kudlu Gate,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0536,mail <EMAIL> Electronic City alli storm drain clean madilla 4 days inda mosquito jasti,Electronic City,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0610,<USER> Transformer spark aagthide Whitefield near fire risk ide urgent ⚠️,Whitefield,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0857,Sadashivanagar temple near daily evening heavy traffic jam 4 days inda 💡,Sadashivanagar,temple,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0605,Ulsoor underpass side alli 10 days inda neeru barthilla please help,Ulsoor,underpass,no water,Water supply,Medium,synthetic,,
+PS2_0460,<USER> Whole CV Raman Nagar area alli 5 days inda neeru illa tumba kashta aagide 🚧,CV Raman Nagar,,major pipe burst,Water supply,High,synthetic,,
+PS2_0735,Thanisandra school near dry leaves sweep madbeku ⚠️,Thanisandra,school,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0710,<USER> garbage auto 3 days inda barthilla nagavara alli dustbin overflow 💡,Nagavara,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0177,Call <PHONE> JP Nagar main road side drain alli silt tumbide clean maadi,JP Nagar,main road,drain cleaning,Drainage,Low,synthetic,Drainage|Low,Drainage|Low
+PS2_0671,stray dog menace jasti aagide kr puram water tank near 1 week aaytu 🙏,KR Puram,water tank,noise nuisance,Other,Medium,synthetic,,
+PS2_0913,Road cave-in aagide MG Road metro station pakka accident aagbahudu urgent nodi ⚠️,MG Road,metro station,deep pothole,Roads,High,synthetic,,
+PS2_0881,Call <PHONE> Illegal cab parking on Cubbon Park road 4 days aaytu 🚧,Cubbon Park,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0295,Manhole lid broken ide Peenya flyover near immediate replace maadi,Peenya,flyover,open manhole,Drainage,High,synthetic,,
+PS2_0311,stray dog menace jasti aagide hennur park gate hatra 4 days aithu 🚧,Hennur,park gate,noise nuisance,Other,Medium,synthetic,,
+PS2_0533,Thanisandra alli tap water pressure tumba kammi ide 3 days inda,Thanisandra,,no water,Water supply,Medium,synthetic,,
+PS2_0661,Contact <PHONE> Medical and plastic waste burn madthidare Bommanahalli near smoke tumba ide,Bommanahalli,,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0330,mail <EMAIL> No parking board biddogide Malleswaram near 💧,Malleswaram,,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0736,Total gridlock at Banaswadi water tank signal off ide police illa,Banaswadi,water tank,broken signal,Traffic,High,synthetic,,
+PS2_0848,Drainage water road mele barthide Basavanagudi alli 10 days hogide,Basavanagudi,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0477,<USER> bommanahalli park dustbin full ide clean maadi 🚧,Bommanahalli,,overgrown grass,Parks,Low,synthetic,,
+PS2_0275,Jayanagar bridge htra streetlights 10 days inda work aagthilla full dark 🙏,Jayanagar,bridge,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0985,Road cave-in aagide HSR Layout metro station pakka accident aagbahudu urgent nodi ⚠️,HSR Layout,metro station,deep pothole,Roads,High,synthetic,,
+PS2_0345,<USER> Basavanagudi bridge side drain alli silt tumbide clean maadi,Basavanagudi,bridge,drain cleaning,Drainage,Low,synthetic,,
+PS2_0838,Illegal construction debris road block aagide Whitefield near,Whitefield,,stray dog attack,Other,High,synthetic,,
+PS2_0423,sarjapur metro station near dry leaves sweep madbeku,Sarjapur,metro station,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0778,Frazer Town flyover hatra live wire hang aagthide tumba danger bega banni 😡,Frazer Town,flyover,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0490,Cubbon Park alli current wire cut aagi road mele biddide 🚧,Cubbon Park,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0554,yelahanka market hatra pothole 4 days aaytu yaaru nodthilla 😡,Yelahanka,market,pothole,Roads,Medium,synthetic,,
+PS2_0925,mail <EMAIL> Dead animal road mele ide Nagavara circle near bega clear maadi,Nagavara,circle,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0803,Call <PHONE> Frazer Town alli frequent power cut aagthide 4 days inda 💡,Frazer Town,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0388,Whole Malleswaram area alli 3 days inda neeru no tumba kashta aagide,Malleswaram,,major pipe burst,Water supply,High,synthetic,,
+PS2_0415,<USER> Domlur junction hatra manhole open ide very danger makkalu biddhogbahudu 💡,Domlur,junction,open manhole,Drainage,High,synthetic,,
+PS2_0967,Marathahalli underpass alli storm water drain block aagi heavy waterlogging 😡,Marathahalli,,open manhole,Drainage,High,synthetic,,
+PS2_0908,contact <PHONE> richmond town park alli kids swing broken aagi 2 weeks aaytu repair maadi 💡,Richmond Town,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0636,Nagavara underpass near one streetlight blink aagthide,Nagavara,underpass,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0502,Nagavara underpass hatra aggressive stray dogs kids mele attack madthive urgent 🙏,Nagavara,underpass,stray dog attack,Other,High,synthetic,,
+PS2_0267,Speed breaker paint hogide Lalbagh near nodi 💡,Lalbagh,,uneven road,Roads,Low,synthetic,,
+PS2_0020,Tin Factory park lights 5 days inda work aagthilla evening dark,Tin Factory,,broken park equipment,Parks,Medium,synthetic,Parks|Medium,Parks|Medium
+PS2_0768,<USER> Sadashivanagar hospital hatra illegal flex banner haakidare remove maadi 😡,Sadashivanagar,hospital,illegal flex banner,Other,Low,synthetic,,
+PS2_0497,Call <PHONE> Yelahanka bridge hatra daily evening heavy traffic jam 2 weeks inda,Yelahanka,bridge,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0921,<USER> Small gutter cover loose ide JP Nagar alli 😡,JP Nagar,,drain cleaning,Drainage,Low,synthetic,,
+PS2_0984,Tin Factory junction hatra illegal flex banner haakidare remove maadi ⚠️,Tin Factory,junction,illegal flex banner,Other,Low,synthetic,,
+PS2_0668,<USER> HSR Layout park lights 3 days inda work aagthilla evening dark ⚠️,HSR Layout,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0855,Sadashivanagar underpass near dry leaves sweep madbeku 🙏,Sadashivanagar,underpass,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0244,Marathahalli alli sewage mix aagiro dirty water tap alli barthide urgent check maadi 🙏,Marathahalli,,major pipe burst,Water supply,High,synthetic,,
+PS2_0383,<USER> Stray dog menace jasti aagide Peenya school htra 2 weeks aaytu,Peenya,school,noise nuisance,Other,Medium,synthetic,,
+PS2_0570,No parking board biddogide RT Nagar near ⚠️,RT Nagar,,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0163,Electronic City park alli big tree branch murdu biddide walking track block 💧,Electronic City,,fallen tree branch,Parks,High,synthetic,Parks|High,Parks|High
+PS2_0377,<USER> Signal timing sari ila Malleswaram alli 1 week inda queue tumbide 😡,Malleswaram,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0219,hsr layout hospital hatra road swalpa uneven ide repair maadi,HSR Layout,hospital,uneven road,Roads,Low,synthetic,,
+PS2_0407,Frazer Town alli night 11pm mele loud construction noise 3 days inda 🚧,Frazer Town,,noise nuisance,Other,Medium,synthetic,,
+PS2_0731,mail <EMAIL> Kudlu Gate alli frequent power cut aagthide 4 days inda ⚠️,Kudlu Gate,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0331,kr puram park gate electric light wire loose ide kids danger 💡,KR Puram,,fallen tree branch,Parks,High,synthetic,,
+PS2_0056,Drainage neeru road mele barthide Yelahanka alli 10 days aaytu,Yelahanka,,blocked drain,Drainage,Medium,synthetic,Drainage|Medium,Drainage|Medium
+PS2_0297,Call <PHONE> Peenya main road side drain alli silt tumbide clean maadi,Peenya,main road,drain cleaning,Drainage,Low,synthetic,,
+PS2_0315,Basavanagudi temple hatra road swalpa uneven ide repair maadi ⚠️,Basavanagudi,temple,uneven road,Roads,Low,synthetic,,
+PS2_0971,contact <PHONE> kudlu gate junction htra streetlights 2 weeks inda work aagthilla full dark 😡,Kudlu Gate,junction,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0680,<USER> Kengeri alli storm drain clean madilla 10 days inda mosquito jasti,Kengeri,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0214,Illegal construction debris road block aagide Tin Factory near 🙏,Tin Factory,,stray dog attack,Other,High,synthetic,,
+PS2_0877,Madiwala cross hatra huge garbage pile road block aagide full stink,Madiwala,cross,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0107,Sadashivanagar circle hatra streetlights 5 days inda work aagthilla full dark,Sadashivanagar,circle,streetlight off,Electricity and streetlights,Medium,synthetic,Electricity and streetlights|Medium,Electricity and streetlights|Medium
+PS2_0530,Contact <PHONE> Yeshwanthpur flyover hatra pothole 5 days aytu yaaru nodthilla,Yeshwanthpur,flyover,pothole,Roads,Medium,synthetic,,
+PS2_0301,Contact <PHONE> Sarjapur metro station htra huge garbage pile road block aagide full stink 🙏,Sarjapur,metro station,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0871,Whitefield underpass alli storm water drain block aagi heavy waterlogging,Whitefield,,open manhole,Drainage,High,synthetic,,
+PS2_0412,Whole Frazer Town area alli 1 week inda water illa tumba kashta aagide,Frazer Town,,major pipe burst,Water supply,High,synthetic,,
+PS2_0437,Contact <PHONE> Pipe leak aagthide Basavanagudi flyover hatra neeru waste aagthide 10 days aaytu,Basavanagudi,flyover,no water,Water supply,Medium,synthetic,,
+PS2_0928,Yelahanka junction alli wrong side driving very danger aagthide 🚧,Yelahanka,,broken signal,Traffic,High,synthetic,,
+PS2_0335,Contact <PHONE> Stray dog menace jasti aagide Majestic flyover hatra 3 days aaytu,Majestic,flyover,noise nuisance,Other,Medium,synthetic,,
+PS2_0332,Frazer Town park alli kids swing broken aagi 5 days aithu repair maadi 😡,Frazer Town,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0963,speed breaker paint hogide shivajinagar near nodi 💡,Shivajinagar,,uneven road,Roads,Low,synthetic,,
+PS2_0748,<USER> Indiranagar alli sewage mix aagiro dirty water tap alli barthide urgent check maadi,Indiranagar,,major pipe burst,Water supply,High,synthetic,,
+PS2_0789,mail <EMAIL> Jayanagar park dustbin full ide clean maadi ⚠️,Jayanagar,,overgrown grass,Parks,Low,synthetic,,
+PS2_0440,Jayanagar circle pakka gutter block aagi 4 days inda bad smell barthide 😡,Jayanagar,circle,blocked drain,Drainage,Medium,synthetic,,
+PS2_0305,<USER> Hebbal hospital hatra daily evening heavy traffic jam 3 days inda 💧,Hebbal,hospital,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0160,Total gridlock at Tin Factory main road signal off ide police illa,Tin Factory,main road,broken signal,Traffic,High,synthetic,Traffic|High,Traffic|High
+PS2_0734,Majestic alli kasa tumba haakidare 2 weeks aaytu yaaru clean madthilla 💡,Majestic,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0978,contact <PHONE> no parking board biddogide sadashivanagar near,Sadashivanagar,,faded zebra crossing,Traffic,Low,synthetic,,
+PS2_0514,Electric pole bend aagide Basavanagudi hospital pakka anytime biddhogbahudu,Basavanagudi,hospital,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0024,Frazer Town temple hatra illegal flex banner haakidare remove maadi,Frazer Town,temple,illegal flex banner,Other,Low,synthetic,Other|Low,Other|Low
+PS2_0308,mail <EMAIL> Cubbon Park park lights 5 days inda work aagthilla evening dark,Cubbon Park,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0373,Contact <PHONE> Dead animal road mele ide Bommanahalli cross hatra bega clear maadi,Bommanahalli,cross,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0252,Junction box door open ide Madiwala alli lock maadi,Madiwala,,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0912,cubbon park park gate hatira illegal flex banner haakidare remove maadi,Cubbon Park,park gate,illegal flex banner,Other,Low,synthetic,,
+PS2_0212,Park fountain leak aagthide Koramangala alli 2 weeks inda,Koramangala,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0523,Bommanahalli park alli big tree branch murdu biddide walking track block,Bommanahalli,,fallen tree branch,Parks,High,synthetic,,
+PS2_0090,Lalbagh metro station hatra zebra crossing paint hogide,Lalbagh,metro station,faded zebra crossing,Traffic,Low,synthetic,Traffic|High,Traffic|Low
+PS2_0247,Electronic City underpass alli storm water drain block aagi heavy waterlogging,Electronic City,,open manhole,Drainage,High,synthetic,,
+PS2_0805,Medical and plastic waste burn madthidare Frazer Town near smoke tumba ide 😡,Frazer Town,,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0413,kudlu gate park gate side alli 10 days inda neeru barthilla please help,Kudlu Gate,park gate,no water,Water supply,Medium,synthetic,,
+PS2_0485,Pipe leak aagthide Cubbon Park underpass near neeru waste aagthide 10 days aaytu 😡,Cubbon Park,underpass,no water,Water supply,Medium,synthetic,,
+PS2_0237,Contact <PHONE> Banashankari park alli grass very beldide cut maadi 🚧,Banashankari,,overgrown grass,Parks,Low,synthetic,,
+PS2_0820,mail <EMAIL> Whole HSR Layout area alli 2 weeks inda neeru no very kashta aagide,HSR Layout,,major pipe burst,Water supply,High,synthetic,,
+PS2_0285,<USER> Marathahalli park alli grass tumba beldide cut maadi ⚠️,Marathahalli,,overgrown grass,Parks,Low,synthetic,,
+PS2_0600,<USER> Sadashivanagar flyover hatra illegal flex banner haakidare remove maadi 🚧,Sadashivanagar,flyover,illegal flex banner,Other,Low,synthetic,,
+PS2_0264,Peenya temple hatra illegal flex banner haakidare remove maadi 💧,Peenya,temple,illegal flex banner,Other,Low,synthetic,,
+PS2_0481,tin factory main road alli big pothole full neeru tumbide heavy risk 💡,Tin Factory,,deep pothole,Roads,High,synthetic,,
+PS2_0439,mail <EMAIL> Koramangala underpass alli storm water drain block aagi heavy waterlogging,Koramangala,,open manhole,Drainage,High,synthetic,,
+PS2_0489,Sadashivanagar cross side drain alli silt tumbide clean maadi ⚠️,Sadashivanagar,cross,drain cleaning,Drainage,Low,synthetic,,
+PS2_0787,Banaswadi park gate electric light wire loose ide kids danger 💡,Banaswadi,,fallen tree branch,Parks,High,synthetic,,
+PS2_0281,RT Nagar park gate hatra daily evening heavy traffic jam 3 days inda 💧,RT Nagar,park gate,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0010,Transformer spark aagthide Yelahanka near fire risk ide urgent,Yelahanka,,live wire,Electricity and streetlights,High,synthetic,Electricity and streetlights|High,Electricity and streetlights|High
+PS2_0204,Contact <PHONE> Yelahanka main road near one street light blink aagthide,Yelahanka,main road,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0732,banashankari water tank near one street light blink aagthide,Banashankari,water tank,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0822,mail <EMAIL> Silk Board flyover near small valve leak ide nodi 💡,Silk Board,flyover,minor leak,Water supply,Low,synthetic,,
+PS2_0739,Madiwala park alli big tree branch murdu biddide walking track block,Madiwala,,fallen tree branch,Parks,High,synthetic,,
+PS2_0073,Road cave-in aagide Jayanagar temple pakka accident aagbahudu urgent nodi,Jayanagar,temple,deep pothole,Roads,High,synthetic,Drainage|High,Traffic|Low
+PS2_0556,Sadashivanagar alli sewage mix aagiro dirty water tap alli barthide urgent check maadi,Sadashivanagar,,major pipe burst,Water supply,High,synthetic,,
+PS2_0749,<USER> Pipe leak aagthide Kudlu Gate circle hatra neeru waste aagthide 10 days aaytu 💧,Kudlu Gate,circle,no water,Water supply,Medium,synthetic,,
+PS2_0159,Extra dustbin beku Cubbon Park metro station hatra,Cubbon Park,metro station,littering,Garbage and sanitation,Low,synthetic,Garbage and sanitation|Low,Garbage and sanitation|Low
+PS2_0917,Contact <PHONE> Richmond Town alli tap water pressure tumba kammi ide 2 weeks inda ⚠️,Richmond Town,,no water,Water supply,Medium,synthetic,,
+PS2_0492,junction box door open ide peenya alli lock maadi,Peenya,,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0543,mail <EMAIL> Extra dustbin beku Wilson Garden water tank hatra,Wilson Garden,water tank,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0645,Walking path bench paint hogide Kengeri park 🚧,Kengeri,,overgrown grass,Parks,Low,synthetic,,
+PS2_0619,Koramangala park gate electric light wire loose ide kids danger 💡,Koramangala,,fallen tree branch,Parks,High,synthetic,,
+PS2_0576,mail <EMAIL> Koramangala circle hatra illegal flex banner haakidare remove maadi 💧,Koramangala,circle,illegal flex banner,Other,Low,synthetic,,
+PS2_0047,BTM Layout alli night 11pm mele loud construction noise 5 days inda,BTM Layout,,noise nuisance,Other,Medium,synthetic,Other|Low,Other|Low
+PS2_0103,Drainage overflow aagi Peenya road full flood aagide urgent nodi,Peenya,,open manhole,Drainage,High,synthetic,Drainage|High,Drainage|High
+PS2_0180,Vijayanagar signal near one streetlight blink aagthide 🙏,Vijayanagar,signal,flickering streetlight,Electricity and streetlights,Low,synthetic,Electricity and streetlights|Low,Electricity and streetlights|Low
+PS2_0125,Water supply irregular ide Sarjapur alli 1 week aaytu,Sarjapur,,no water,Water supply,Medium,synthetic,Water supply|Medium,Water supply|Medium
+PS2_0773,Water supply irregular ide Nagavara alli 2 weeks aaytu ⚠️,Nagavara,,no water,Water supply,Medium,synthetic,,
+PS2_0799,Koramangala underpass hatira manhole open ide full danger makkalu biddhogbahudu,Koramangala,underpass,open manhole,Drainage,High,synthetic,,
+PS2_0800,Contact <PHONE> Shivajinagar alli storm drain clean madilla 1 week inda mosquito jasti 💧,Shivajinagar,,blocked drain,Drainage,Medium,synthetic,,
+PS2_0022,Kudlu Gate school hatra aggressive stray dogs kids mele attack madthive urgent,Kudlu Gate,school,stray dog attack,Other,High,synthetic,Other|High,Other|High
+PS2_0454,illegal construction debris road block aagide jp nagar near,JP Nagar,,stray dog attack,Other,High,synthetic,,
+PS2_0340,Call <PHONE> Peenya alli sewage mix aagiro dirty water tap alli barthide urgent check maadi 🚧,Peenya,,major pipe burst,Water supply,High,synthetic,,
+PS2_0370,Electric pole bend aagide Bommanahalli bus stop pakka anytime biddhogbahudu 🙏,Bommanahalli,bus stop,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0725,Malleswaram metro station side alli 5 days inda neeru barthilla please help,Malleswaram,metro station,no water,Water supply,Medium,synthetic,,
+PS2_0420,Junction box door open ide BTM Layout alli lock maadi 💧,BTM Layout,,flickering streetlight,Electricity and streetlights,Low,synthetic,,
+PS2_0647,Yelahanka alli night 11pm mele loud construction noise 2 weeks inda,Yelahanka,,noise nuisance,Other,Medium,synthetic,,
+PS2_0585,mail <EMAIL> mg road main road side drain alli silt tumbide clean maadi 😡,MG Road,main road,drain cleaning,Drainage,Low,synthetic,,
+PS2_0846,vijayanagar temple near small valve leak ide nodi 😡,Vijayanagar,temple,minor leak,Water supply,Low,synthetic,,
+PS2_0086,Frazer Town alli kasa tumba haakidare 3 days aaytu yaaru clean madthilla,Frazer Town,,uncollected garbage,Garbage and sanitation,Medium,synthetic,Garbage and sanitation|Medium,Garbage and sanitation|Medium
+PS2_0726,Call <PHONE> Koramangala bus stop near small valve leak ide nodi 💡,Koramangala,bus stop,minor leak,Water supply,Low,synthetic,,
+PS2_0581,Richmond Town underpass side alli 10 days inda water barthilla please help 💡,Richmond Town,underpass,no water,Water supply,Medium,synthetic,,
+PS2_0221,Pipe leak aagthide JP Nagar junction hatra neeru waste aagthide 10 days aaytu,JP Nagar,junction,no water,Water supply,Medium,synthetic,,
+PS2_0591,lalbagh park gate near dry leaves sweep madbeku,Lalbagh,park gate,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0207,Extra dustbin beku Tin Factory main road hatra 😡,Tin Factory,main road,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0875,<USER> Sarjapur alli frequent power cut aagthide 1 week inda,Sarjapur,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0442,mail <EMAIL> Richmond Town alli current wire cut aagi road mele biddide,Richmond Town,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0436,hebbal flyover hatira bwssb main pipe burst aagi road full neru 💧,Hebbal,flyover,major pipe burst,Water supply,High,synthetic,,
+PS2_0338,footpath tiles murdu hogide domlur market near 2 weeks aaytu,Domlur,market,pothole,Roads,Medium,synthetic,,
+PS2_0698,<USER> Footpath tiles murdu hogide Thanisandra temple near 4 days aytu 💧,Thanisandra,temple,pothole,Roads,Medium,synthetic,,
+PS2_0209,<USER> Signal timing sari illa Peenya alli 3 days inda queue tumbide 😡,Peenya,,traffic congestion,Traffic,Medium,synthetic,,
+PS2_0733,<USER> dead animal road mele ide basavanagudi underpass hatra fast clear maadi 💧,Basavanagudi,underpass,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0518,Garbage auto 5 days inda barthilla Kengeri alli dustbin overflow,Kengeri,,uncollected garbage,Garbage and sanitation,Medium,synthetic,,
+PS2_0701,Kudlu Gate bridge side alli 1 week inda neeru barthilla please help 💡,Kudlu Gate,bridge,no water,Water supply,Medium,synthetic,,
+PS2_0764,park fountain leak aagthide thanisandra alli 5 days inda 💡,Thanisandra,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0850,mail <EMAIL> Lalbagh hospital hatra live wire hang aagthide tumba danger bega banni ⚠️,Lalbagh,hospital,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0145,Bellandur main road alli big pothole full neeru tumbide heavy risk,Bellandur,,deep pothole,Roads,High,synthetic,Roads|High,Roads|High
+PS2_0760,Nagavara junction alli wrong side driving tumba danger aagthide,Nagavara,,broken signal,Traffic,High,synthetic,,
+PS2_0203,Call <PHONE> Kengeri alli frequent power cut aagthide 5 days inda 💡,Kengeri,,streetlight off,Electricity and streetlights,Medium,synthetic,,
+PS2_0284,Bellandur park lights 3 days inda work aagthilla evening dark 🙏,Bellandur,,broken park equipment,Parks,Medium,synthetic,,
+PS2_0927,contact <PHONE> extra dustbin beku indiranagar signal hatra 😡,Indiranagar,signal,littering,Garbage and sanitation,Low,synthetic,,
+PS2_0675,mail <EMAIL> kudlu gate side road alli small pothole ide,Kudlu Gate,,uneven road,Roads,Low,synthetic,,
+PS2_0694,rajajinagar hospital hatra aggressive stray dogs kids mele attack madthive urgent,Rajajinagar,hospital,stray dog attack,Other,High,synthetic,,
+PS2_0246,<USER> Morning water timing late aagthide HSR Layout alli 😡,HSR Layout,,minor leak,Water supply,Low,synthetic,,
+PS2_0844,mail <EMAIL> Whole Tin Factory area alli 1 week inda neru illa very kashta aagide 🚧,Tin Factory,,major pipe burst,Water supply,High,synthetic,,
+PS2_0823,Drainage overflow aagi Basavanagudi road full flood aagide urgent nodi,Basavanagudi,,open manhole,Drainage,High,synthetic,,
+PS2_0482,Peenya alli road full gundi ide 10 days inda problem aagthide,Peenya,,pothole,Roads,Medium,synthetic,,
+PS2_0841,Contact <PHONE> Road cave-in aagide Nagavara junction pakka accident aagbahudu urgent nodi,Nagavara,junction,deep pothole,Roads,High,synthetic,,
+PS2_0976,Total gridlock at Majestic school signal off ide police illa,Majestic,school,broken signal,Traffic,High,synthetic,,
+PS2_0997,Contact <PHONE> Medical and plastic waste burn madthidare Hebbal near smoke full ide,Hebbal,,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0837,<USER> Whitefield park dustbin full ide clean maadi 🙏,Whitefield,,overgrown grass,Parks,Low,synthetic,,
+PS2_0042,No parking board biddogide Electronic City near,Electronic City,,faded zebra crossing,Traffic,Low,synthetic,Traffic|Low,Traffic|Low
+PS2_0510,mail <EMAIL> Domlur hospital near small valve leak ide nodi 🙏,Domlur,hospital,minor leak,Water supply,Low,synthetic,,
+PS2_0973,ulsoor underpass near huge garbage pile road block aagide full stink 🚧,Ulsoor,underpass,toxic waste dump,Garbage and sanitation,High,synthetic,,
+PS2_0249,MG Road signal side drain alli silt tumbide clean maadi 😡,MG Road,signal,drain cleaning,Drainage,Low,synthetic,,
+PS2_0202,<USER> Transformer spark aagthide Thanisandra near fire risk ide urgent 😡,Thanisandra,,live wire,Electricity and streetlights,High,synthetic,,
+PS2_0724,mail <EMAIL> Whole Marathahalli area alli 2 weeks inda neer illa tumba kashta aagide 💧,Marathahalli,,major pipe burst,Water supply,High,synthetic,,
+PS2_0194,Footpath tiles murdu hogide RT Nagar junction near 5 days aaytu ⚠️,RT Nagar,junction,pothole,Roads,Medium,synthetic,Roads|Medium,Roads|Medium

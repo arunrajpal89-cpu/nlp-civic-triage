@@ -1,0 +1,51 @@
+text_raw,location,landmark,issue_type,department,urgency
+"Anyone know if the new bus route to Kempegowda airport starts from Hebbal or Yelahanka? Asking for my morning commute.",,,,Other,Low
+"Big thanks to the pourakarmikas who cleaned our street in Basavanagudi after the festival. The road looks much better today.",Basavanagudi,,,Other,Low
+"Is there a way to check BBMP property tax online without visiting the ward office? The website keeps timing out for me.",,,,Other,Low
+"Heard that the new flyover near Electronic City will open next month. Does anyone know if two-wheelers will be allowed?",Electronic City,,,Other,Low
+"Just saw a beautiful new mural near Church Street. Whoever painted it, thank you for making the walk pleasant.",Church Street,,,Other,Low
+"Can someone explain how to apply for a trade licence renewal? The helpline number is not connecting since morning.",,,,Other,Low
+"The weekend cleanliness drive at Cubbon Park was well organised. Volunteers and staff did a great job.",Cubbon Park,,,Other,Low
+"Is the water supply going to be affected tomorrow because of the pipeline work near Jayanagar? Need to plan.",Jayanagar,,,Other,Low
+"News saying BMTC will add more buses on Old Airport Road. Hope it actually happens during peak hours.",Old Airport Road,,,Other,Low
+"Does anyone know a good plumber in Indiranagar? My kitchen tap is leaking and the regular guy is not picking up.",Indiranagar,,,Other,Low
+"Loved the new lights at the Malleswaram market. Evening shopping feels much safer now. Thanks to the ward team.",Malleswaram,,,Other,Low
+"Why is the 500D bus always late from Silk Board? Is there a new timetable or is it just traffic?",Silk Board,,,Other,Low
+"Saw a group planting saplings near Hennur Lake this morning. Great initiative, hope they maintain it.",Hennur,,,Other,Low
+"Can we report a missed garbage collection through the app, or do we have to call the ward office?",,,,Other,Low
+"The pothole near our house got fixed within two days of complaining. Surprised and grateful, thank you BBMP.",,,,Other,Low
+"The pothole on the Silk Board flyover approach has become much deeper after the rain. Two-wheelers are swerving into the fast lane to avoid it. Please barricade it tonight and repair it before tomorrow's rush.",Silk Board,flyover,deep pothole,Roads,High
+"A large pothole has opened up on the Kengeri main road near the bus depot. Buses are hitting it hard and passengers are getting thrown around. This is an accident waiting to happen, please fix it urgently.",Kengeri,,pothole,Roads,High
+"A pothole near Hennur bus stop has been there for almost a week. Autos are stopping in the middle of the road to avoid it and causing a queue. A quick patch would help the morning commute.",Hennur,bus stop,pothole,Roads,Medium
+"The service road has become uneven after the utility digging work. The tar was never properly restored and the edge is crumbling. Please level it before it turns into a bigger crater.",,,uneven road,Roads,Medium
+"Nagarbhavi school road has several small potholes that fill with water. Children walking to school are getting splashed by passing vehicles. Please repair the stretch during the next dry spell.",Nagarbhavi,school,pothole,Roads,Medium
+"A major pipe burst is wasting thousands of litres of water. The road is flooded and the pressure in nearby homes has dropped. Please send a repair crew and barricade the area immediately.",,,major pipe burst,Water supply,High
+"Dirty water has been coming from the tap near Begur water tank since yesterday. It smells like sewage and several residents have stomach problems. Please stop the supply and test the line urgently.",Begur,water tank,major pipe burst,Water supply,High
+"Our area has been without water for four days. Families are buying tankers and the cost is adding up. The ward office keeps saying repair work is on, but there is no clear timeline. Please restore supply.",,,no water,Water supply,Medium
+"Our apartment in Kaggadasapura gets water only for ten minutes at midnight. The pressure is too low for the first floor. This has been happening for over a week and the association has complained twice.",Kaggadasapura,apartment,no water,Water supply,Medium
+"RR Nagar residents have had irregular water supply for more than a week. Some streets get water in the morning and others at night. Please publish a proper schedule so people can plan.",RR Nagar,,no water,Water supply,Medium
+"An open manhole near HSR Layout metro station is hidden by rainwater. The barricade has fallen in and the hole is right on the walking path. Please cover it before someone falls in tonight.",HSR Layout,metro station,open manhole,Drainage,High
+"The storm drain on the main road is blocked and water has entered two shops. The road looks like a stream. Please clear the drain and pump out the water before more shops are damaged.",,,blocked drain,Drainage,High
+"The gutter near Basavanagudi temple has been blocked for a week. Black water is flowing on the road and the smell is terrible in the evening. Please send a cleaning truck and clear the silt.",Basavanagudi,temple,blocked drain,Drainage,Medium
+"The 8th cross drain has not been cleaned for ten days. Water backs up into the ground floor of nearby houses whenever it rains. The ward office has been informed but no action yet.",,,blocked drain,Drainage,Medium
+"The drain at Wilson Garden junction is full of silt and leaves. Water is not moving and mosquitoes are increasing. Please add it to the cleaning schedule this week.",Wilson Garden,junction,drain cleaning,Drainage,Medium
+"A live wire is hanging from the pole on Rajajinagar main road near the auto stand. People are walking under it without noticing. Please cut the power and repair the line immediately.",Rajajinagar,main road,live wire,Electricity and streetlights,High
+"The transformer near KR Puram bridge is sparking and there is a burning smell. Shops nearby are still open and a crowd has gathered. Please send a lineman before it catches fire.",KR Puram,bridge,live wire,Electricity and streetlights,High
+"Indiranagar 100 feet road has been dark for six days because the streetlights are not working. Women returning from work are afraid to use the footpath. Please restore the lighting this week.",Indiranagar,100 feet road,streetlight off,Electricity and streetlights,Medium
+"Yelahanka new town has had no streetlights on the main stretch for over a week. Two bike accidents have happened at night. Residents are using phone torches to cross the road.",Yelahanka,,streetlight off,Electricity and streetlights,Medium
+"The streetlight near Banashankari bus stop has been off for five days. The bus stop is dark and the route boards are unreadable after seven. Please replace the bulb or fix the connection.",Banashankari,bus stop,streetlight off,Electricity and streetlights,Medium
+"Some factory is dumping chemical waste on the roadside and burning it at night. The smoke is thick and children are coughing. Please inspect the spot and stop the burning immediately.",,,toxic waste dump,Garbage and sanitation,High
+"A dead animal has been lying near Sarjapur circle since yesterday. The smell is unbearable and dogs are gathering around it. Please remove it and disinfect the area today.",Sarjapur,circle,toxic waste dump,Garbage and sanitation,High
+"Koramangala market has not had garbage collection for four days. Bins are overflowing and waste is on the footpath. Vendors are losing customers because of the smell. Please send the auto.",Koramangala,market,uncollected garbage,Garbage and sanitation,Medium
+"The 2nd stage has not seen the garbage auto for almost a week. Residents are piling bags at the corner and stray dogs are tearing them open. Please restore the regular collection.",,,uncollected garbage,Garbage and sanitation,Medium
+"Garbage near Rajajinagar park gate has not been collected for three days. The bin is overflowing and the footpath is blocked. Morning walkers are complaining. Please clear it today.",Rajajinagar,park gate,uncollected garbage,Garbage and sanitation,Medium
+"The traffic signal at Tin Factory has been dead since morning and there is no constable. Vehicles are coming from all sides and there have been near misses. Please restore the signal or post someone immediately.",Tin Factory,,broken signal,Traffic,High
+"Silk Board junction signal is malfunctioning since last night. It keeps jumping between green and red and drivers are confused. Ambulances are struggling to pass. Please fix it urgently.",Silk Board,junction,broken signal,Traffic,High
+"Marathahalli bridge has been jammed for over an hour because cabs are stopping in the middle lane. The queue is stretching back to the service road. Please enforce the no-stopping rule.",Marathahalli,bridge,traffic congestion,Traffic,High
+"The main road is getting jammed every morning for the last five days. The signal timing seems wrong and only a few vehicles clear each cycle. Please review the timing.",,,traffic congestion,Traffic,Medium
+"The zebra crossing near Whitefield ITPL has faded completely. Pedestrians are crossing at random and vehicles are not slowing down. Please repaint it before someone is hit.",Whitefield,ITPL,faded zebra crossing,Traffic,Medium
+"A big tree branch has fallen across the Lalbagh walking track after last night's wind. Elderly walkers are climbing over it. Please clear the branch and check the nearby trees.",Lalbagh,walking track,fallen tree branch,Parks,High
+"A large branch is hanging very low over the children's play area in Cubbon Park. It has not fallen yet but looks ready to break. Please remove it today.",Cubbon Park,,fallen tree branch,Parks,High
+"The swing in Banashankari park has been broken for two weeks. The chain is loose and one side is hanging. Children still try to use it. Please repair or remove it.",Banashankari,park,broken park equipment,Parks,Medium
+"The park lights have not worked for over a week. The park becomes completely dark after six and morning walkers are also finding it difficult. Please fix the lights.",,,broken park equipment,Parks,Medium
+"The park grass has grown very tall near the walking path. It looks neglected and could hide insects or snakes. Please arrange a trimming round this week.",,,overgrown grass,Parks,Medium

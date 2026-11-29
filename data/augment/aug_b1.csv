@@ -1,0 +1,51 @@
+text_raw,location,landmark,issue_type,department,urgency
+"pothole full Silk Board road",Silk Board,,pothole,Roads,High
+"deep gundi near Hebbal flyover",Hebbal,flyover,deep pothole,Roads,High
+"Kengeri road gundi three days",Kengeri,,pothole,Roads,Medium
+"footpath tiles broken Bommanahalli",Bommanahalli,,uneven road,Roads,Medium
+"uneven road near school",,school,uneven road,Roads,Medium
+"small pothole RR Nagar",RR Nagar,,pothole,Roads,Low
+"speed breaker paint gone Vidyaranyapura",Vidyaranyapura,,uneven road,Roads,Low
+"pipe burst road full water",,,major pipe burst,Water supply,High
+"dirty water tap Begur urgent",Begur,,major pipe burst,Water supply,High
+"no water four days Mahadevapura",Mahadevapura,,no water,Water supply,Medium
+"water pressure low Kaggadasapura",Kaggadasapura,,no water,Water supply,Medium
+"neeru illa two days",,,no water,Water supply,Medium
+"small leak near Hennur tank",Hennur,water tank,minor leak,Water supply,Low
+"valve leak wasting water",,,minor leak,Water supply,Low
+"manhole open Whitefield main road",Whitefield,main road,open manhole,Drainage,High
+"sewage overflow whole Jayanagar street",Jayanagar,,blocked drain,Drainage,High
+"gutter blocked bad smell",,,blocked drain,Drainage,Medium
+"drain water on road Basavanagudi",Basavanagudi,,blocked drain,Drainage,Medium
+"silt full drain clean",,,drain cleaning,Drainage,Low
+"gutter cover loose Malleswaram",Malleswaram,,drain cleaning,Drainage,Low
+"live wire hanging Rajajinagar urgent",Rajajinagar,,live wire,Electricity and streetlights,High
+"transformer sparking KR Puram fire",KR Puram,,live wire,Electricity and streetlights,High
+"streetlights off one week",,,streetlight off,Electricity and streetlights,Medium
+"no power Indiranagar three days",Indiranagar,,streetlight off,Electricity and streetlights,Medium
+"dark road Yelahanka night",Yelahanka,,streetlight off,Electricity and streetlights,Medium
+"streetlight flickering near Banashankari temple",Banashankari,temple,flickering streetlight,Electricity and streetlights,Low
+"garbage burning toxic smoke",,,toxic waste dump,Garbage and sanitation,High
+"dead animal road JP Nagar",JP Nagar,,toxic waste dump,Garbage and sanitation,High
+"kasa not collected five days",,,uncollected garbage,Garbage and sanitation,Medium
+"dustbin overflow near market",,market,uncollected garbage,Garbage and sanitation,Medium
+"garbage auto missing BTM Layout",BTM Layout,,uncollected garbage,Garbage and sanitation,Medium
+"litter all over Cubbon Park",Cubbon Park,,littering,Garbage and sanitation,Low
+"signal dead Silk Board jam",Silk Board,,broken signal,Traffic,High
+"wrong side driving Tin Factory",Tin Factory,,broken signal,Traffic,High
+"traffic jam daily Marathahalli",Marathahalli,,traffic congestion,Traffic,Medium
+"illegal parking blocking Domlur road",Domlur,,traffic congestion,Traffic,Medium
+"zebra crossing faded MG Road",MG Road,,faded zebra crossing,Traffic,Low
+"no parking board missing",,,faded zebra crossing,Traffic,Low
+"tree fallen road block Hebbal",Hebbal,,fallen tree branch,Parks,High
+"park wire loose kids danger",,,fallen tree branch,Parks,High
+"swing broken Banashankari park",Banashankari,park,broken park equipment,Parks,Medium
+"park lights off two weeks",,,broken park equipment,Parks,Medium
+"grass overgrown Lalbagh park",Lalbagh,park,overgrown grass,Parks,Low
+"bench broken Cubbon Park",Cubbon Park,,overgrown grass,Parks,Low
+"stray dogs attacking kids Jayanagar",Jayanagar,,stray dog attack,Other,High
+"loud construction noise night",,,noise nuisance,Other,Medium
+"stray dog menace Vijayanagar",Vijayanagar,,noise nuisance,Other,Medium
+"illegal banner near bus stop",,bus stop,illegal flex banner,Other,Low
+"old posters wall Domlur",Domlur,,illegal flex banner,Other,Low
+"loud music midnight Indiranagar",Indiranagar,,noise nuisance,Other,Low

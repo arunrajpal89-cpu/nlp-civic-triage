@@ -1,0 +1,4 @@
+task,metric,value,notes
+Validity gate,Non-complaints flagged,1.0000,40 hand-written non-complaints; threshold=0.4
+Validity gate,Short genuine complaints flagged (false flags),0.0000,15 hand-written short complaints
+Validity gate,Held-out complaints flagged (false flags),0.0000,300 val+test posts

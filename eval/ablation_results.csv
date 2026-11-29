@@ -1,0 +1,17 @@
+config,track,eval_set,n,dept_acc,dept_f1,urg_acc,urg_f1
+base,classical,template test,150,1.0000,1.0000,1.0000,1.0000
+base,classical,real (LLM-labelled),160,0.6625,0.5933,0.4062,0.4024
+base,transformer,template test,150,0.9467,0.9469,0.9800,0.9803
+base,transformer,real (LLM-labelled),160,0.6188,0.5543,0.4313,0.4242
++urgency rules,classical,template test,150,1.0000,1.0000,0.9867,0.9865
++urgency rules,classical,real (LLM-labelled),160,0.6625,0.5933,0.6312,0.6387
++urgency rules,transformer,template test,150,0.9467,0.9469,0.9667,0.9666
++urgency rules,transformer,real (LLM-labelled),160,0.6188,0.5543,0.6500,0.6640
++department label-shift,classical,template test,150,0.9933,0.9931,1.0000,1.0000
++department label-shift,classical,real (LLM-labelled),160,0.4875,0.2387,0.4062,0.4024
++department label-shift,transformer,template test,150,0.9133,0.9134,0.9800,0.9803
++department label-shift,transformer,real (LLM-labelled),160,0.6438,0.5148,0.4313,0.4242
++both,classical,template test,150,0.9933,0.9931,0.9867,0.9865
++both,classical,real (LLM-labelled),160,0.4875,0.2387,0.6312,0.6387
++both,transformer,template test,150,0.9133,0.9134,0.9667,0.9666
++both,transformer,real (LLM-labelled),160,0.6438,0.5148,0.6500,0.6640

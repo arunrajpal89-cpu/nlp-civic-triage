@@ -1,0 +1,51 @@
+text_raw,location,landmark,issue_type,department,urgency
+"ಸಿಲ್ಕ್ ಬೋರ್ಡ್ ಫ್ಲೈಓವರ್ ಹತ್ತಿರ ದೊಡ್ಡ ಗುಂಡಿ ಇದೆ. ಬೈಕ್ ಸವಾರರು ಬೀಳುತ್ತಿದ್ದಾರೆ, ದಯವಿಟ್ಟು ಬೇಗ ರಿಪೇರಿ ಮಾಡಿ.",Silk Board,flyover,deep pothole,Roads,High
+"Our side road alli nimma attention beku. Yesterday night my scooter hit a pothole and the front tyre burst. The hole is hidden by rainwater and there is no warning sign at all. Please fix it before more riders get hurt.",,,deep pothole,Roads,High
+"Hennur bus stop hatra pothole inda bus nintidaga neeru chaaruthide. Daily passengers ge tumba kashta aagide. Two weeks inda idhe, yaaru nodilla. Ondu small repair maadidre sari aagutte.",Hennur,bus stop,pothole,Roads,Medium
+"The footpath tiles ellavu loose aagi ide. Morning walk hoguvavaru ettukond hogbeku. Last three days inda hechche aagide. Please ward engineer ge heli repair maadoke.",,,uneven road,Roads,Medium
+"Bommanahalli underpass hatra road full gundi ide. Rain water thumbi ide and autos are avoiding that side. Traffic is moving slowly for the last four days. Ondu proper patch work maadi please.",Bommanahalli,underpass,pothole,Roads,Medium
+"RR Nagar side road alli small uneven patch ide. Danger illa but cycle hoguvaga kashta aagutte. Speed breaker paint also faded. Next maintenance round alli nodi.",RR Nagar,,uneven road,Roads,Low
+"ನಮ್ಮ ಏರಿಯಾದಲ್ಲಿ ಪೈಪ್ ಒಡೆದು ರಸ್ತೆ ತುಂಬಾ ನೀರು ಹರಿಯುತ್ತಿದೆ. ಮನೆಗಳಿಗೆ ಒತ್ತಡ ಕಡಿಮೆ ಆಗಿದೆ. ದಯವಿಟ್ಟು ತಂಡ ಕಳುಹಿಸಿ.",,,major pipe burst,Water supply,High
+"Begur water tank hatra pipe leak aagi dirty water tap alli barthide. Smell kuda ide. Children sick aagiddare. Yesterday inda supply stop maadidare olleyadu. Please test the line urgently.",Begur,water tank,major pipe burst,Water supply,High
+"ನಾಲ್ಕು ದಿನಗಳಿಂದ ನೀರು ಬರುತ್ತಿಲ್ಲ. ಟ್ಯಾಂಕರ್ ಖರ್ಚು ತುಂಬಾ ಜಾಸ್ತಿ ಆಗಿದೆ. ದಯವಿಟ್ಟು ಬೇಗ ನೀರು ಬಿಡಿ.",,,no water,Water supply,Medium
+"ಕಗ್ಗದಸಪುರ ಅಪಾರ್ಟ್ಮೆಂಟ್‌ನಲ್ಲಿ ನೀರಿನ ಒತ್ತಡ ತುಂಬಾ ಕಡಿಮೆ. ಮೊದಲ ಮಹಡಿಗೆ ನೀರು ಬರುತ್ತಿಲ್ಲ. ಐದು ದಿನಗಳಿಂದ ಇದೆ. ದಯವಿಟ್ಟು ನೋಡಿ.",Kaggadasapura,apartment,no water,Water supply,Medium
+"Our area alli water timing daily change aagutte. Some days midnight, some days morning. Old people ge thumba kashta. Please fix a proper schedule and pressure.",,,no water,Water supply,Medium
+"ಜಯನಗರ ಪಾರ್ಕ್ ಹತ್ತಿರ ಸಣ್ಣ ಲೀಕ್ ಇದೆ. ಎರಡು ದಿನಗಳಿಂದ ನೀರು ಸೋರುತ್ತಿದೆ. ದೊಡ್ಡ ಸಮಸ್ಯೆ ಅಲ್ಲ, ಆದರೆ ಜಾಗ ಒದ್ದೆ ಆಗಿದೆ. ಬೇಗ ನೋಡಿ.",Jayanagar,park,minor leak,Water supply,Low
+"ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್ ಮೆಟ್ರೋ ಹತ್ತಿರ ಮ್ಯಾನ್‌ಹೋಲ್ ತೆರೆದಿದೆ. ಮಳೆ ನೀರಿನಿಂದ ಕಾಣುತ್ತಿಲ್ಲ. ಮಕ್ಕಳು ಈ ದಾರಿಯಲ್ಲಿ ನಡೆಯುತ್ತಾರೆ. ತಕ್ಷಣ ಮುಚ್ಚಿ.",HSR Layout,metro station,open manhole,Drainage,High
+"Storm drain block aagi water road mele ide. Two shops ge neeru hogide. Cars park maadidare wheels thumba. Last night inda idhe, drainage team barthilla.",,,blocked drain,Drainage,High
+"Basavanagudi temple hatra gutter block aagi black water road mele barthide. Evening alli smell tumba ide. Mosquito jasti aagide. Shop keepers ge customers kammi aagiddare. Please cleaning truck kalsi.",Basavanagudi,temple,blocked drain,Drainage,Medium
+"The 8th cross drain clean aagilla ten days inda. Water release maadidaga ground floor ge hogutte. Ward office ge helidare promise matra. Next rain ge munche clean maadi.",,,blocked drain,Drainage,Medium
+"JP Nagar 5th phase alli gutter cover loose ide. Vehicle hoguvaga sound barthide. Danger illa but break aagbahudu. Routine round alli replace maadidre sari.",JP Nagar,,drain cleaning,Drainage,Low
+"Cubbon Park underpass hatra drain mouth alli silt ide. Still overflow aagilla but rain bandre block aagutte. Small cleaning maadidre dodda problem avoid aagutte.",Cubbon Park,underpass,drain cleaning,Drainage,Low
+"ರಾಜಾಜಿನಗರ ಮೇನ್ ರೋಡ್ ನಲ್ಲಿ ಲೈವ್ ವೈರ್ ನೇತಾಡುತ್ತಿದೆ. ಆಟೋ ನಿಲ್ದಾಣ ಹತ್ತಿರ ಅಪಾಯ ಇದೆ. ಎರಡು ಗಂಟೆ ಆಗಿದೆ ಯಾರೂ ಬಂದಿಲ್ಲ. ತಕ್ಷಣ ಬನ್ನಿ.",Rajajinagar,main road,live wire,Electricity and streetlights,High
+"KR Puram bridge hatra transformer spark aagthide and burning smell barthide. Crowd nintidare but distance illa. Shops hatra ide, fire risk ide. Power cut maadi repair maadi please.",KR Puram,bridge,live wire,Electricity and streetlights,High
+"Indiranagar 100 feet road alli streetlights six days inda off ide. Women office inda night barthare, footpath use maadoke bhaya. Few lights flicker aagutte. Please restore this week.",Indiranagar,100 feet road,streetlight off,Electricity and streetlights,Medium
+"The new town main stretch alli one week inda streetlight illa. Night alli two bike accidents aagide. Speed breaker kanalla. Residents phone torch use maadthidare. Electrical wing nodbeku.",,,streetlight off,Electricity and streetlights,Medium
+"ಬನಶಂಕರಿ ಬಸ್ ಸ್ಟಾಪ್ ಹತ್ತಿರ ದೀಪ ಐದು ದಿನಗಳಿಂದ ಆಫ್ ಇದೆ. ರಾತ್ರಿ ರೂಟ್ ಬೋರ್ಡ್ ಓದಕ್ಕೆ ಆಗ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಬಲ್ಬ್ ಬದಲಾಯಿಸಿ.",Banashankari,bus stop,streetlight off,Electricity and streetlights,Medium
+"One streetlight on the service road flicker aagthide two days inda. Danger illa but house hatra blink aagi disturbance aagutte. Connection check maadidre sari aagutte.",,,flickering streetlight,Electricity and streetlights,Low
+"ಕಾರ್ಖಾನೆ ತ್ಯಾಜ್ಯ ರಸ್ತೆ ಬದಿ ಸುಡುತ್ತಿದ್ದಾರೆ. ರಾತ್ರಿ ಎಲ್ಲಾ ಹೊಗೆ. ಮಕ್ಕಳಿಗೆ ಕೆಮ್ಮು ಬರುತ್ತಿದೆ. ತಕ್ಷಣ ಪರಿಶೀಲಿಸಿ.",,,toxic waste dump,Garbage and sanitation,High
+"Sarjapur circle hatra dead animal biddide yesterday inda. Smell tumba ide. Dogs and crows gather aagide. School children aa road alli hogthare. Helpline ge two times call maadidvi. Today clear maadi.",Sarjapur,circle,toxic waste dump,Garbage and sanitation,High
+"ಕೋರಮಂಗಲ ಮಾರ್ಕೆಟ್ ನಲ್ಲಿ ನಾಲ್ಕು ದಿನಗಳಿಂದ ಕಸ ಎತ್ತಿಲ್ಲ. ಬಿನ್ ತುಂಬಿ ರಸ್ತೆಗೆ ಹರಿಯುತ್ತಿದೆ. ವ್ಯಾಪಾರಿಗಳಿಗೆ ತೊಂದರೆ. ಬೇಗ ಆಟೋ ಕಳುಹಿಸಿ.",Koramangala,market,uncollected garbage,Garbage and sanitation,Medium
+"The 2nd stage alli garbage auto one week inda barthilla. Bags corner alli pile aagide. Stray dogs night alli tear maadthive. Morning smell unbearable. Regular collection restore maadi.",,,uncollected garbage,Garbage and sanitation,Medium
+"ರಾಜಾಜಿನಗರ ಪಾರ್ಕ್ ಗೇಟ್ ಹತ್ತಿರ ಮೂರು ದಿನಗಳಿಂದ ಕಸ ಎತ್ತಿಲ್ಲ. ಬಿನ್ ತುಂಬಿ ರಸ್ತೆಗೆ ಬಂದಿದೆ. ದಯವಿಟ್ಟು ಆಟೋ ಕಳುಹಿಸಿ.",Rajajinagar,park gate,uncollected garbage,Garbage and sanitation,Medium
+"ಕಬ್ಬನ್ ಪಾರ್ಕ್ ವಾಕಿಂಗ್ ಟ್ರ್ಯಾಕ್ ಹತ್ತಿರ ಚಿಪ್ಸ್ ಪ್ಯಾಕೆಟ್ ಎಲ್ಲಾ ಬಿದ್ದಿದೆ. ಹೆಚ್ಚು ಬಿನ್ ಬೇಕು. ದಯವಿಟ್ಟು ಸ್ವಚ್ಛ ಮಾಡಿ.",Cubbon Park,,littering,Garbage and sanitation,Low
+"Jayanagar park gate hatra dry leaves and wrappers two days inda sweep aagilla. Small issue but messy. Leaves small drain block maadthive. Sweeper visit maadidre solve aagutte.",Jayanagar,park gate,littering,Garbage and sanitation,Low
+"ಸಿಗ್ನಲ್ ಬೆಳಗ್ಗೆಯಿಂದ ಕೆಲಸ ಮಾಡ್ತಿಲ್ಲ. ಪೊಲೀಸ್ ಇಲ್ಲ. ಎಲ್ಲಾ ಕಡೆ ವಾಹನ, ಜಾಮ್ ತುಂಬಾ. ತಕ್ಷಣ ನೋಡಿ.",,,broken signal,Traffic,High
+"Silk Board junction signal last night inda sari illa. Green to red jump aagutte, drivers confuse aagthare. Ambulance pass aagoke kashta. Major junction, traffic police immediately nodbeku.",Silk Board,junction,broken signal,Traffic,High
+"ಮರತ್ತಹಳ್ಳಿ ಬ್ರಿಡ್ಜ್ ಮೇಲೆ ಪ್ರತಿದಿನ ಸಂಜೆ ಜಾಮ್. ಕ್ಯಾಬ್ ನಡು ರಸ್ತೆಯಲ್ಲಿ ನಿಲ್ಲಿಸುತ್ತಾರೆ. ಹತ್ತು ನಿಮಿಷದ ಪ್ರಯಾಣ ನಲವತ್ತು ನಿಮಿಷ ಆಗಿದೆ. ಬೇಗ ನೋಡಿ.",Marathahalli,bridge,traffic congestion,Traffic,Medium
+"Morning alli five days inda jam aagutte. Signal timing wrong ide, few vehicles matra hogutte. Office ge late aagthide, pollution kuda jasti. Timing review maadi.",,,traffic congestion,Traffic,Medium
+"Whitefield ITPL road alli evening congestion tumba aagide one week inda. Cab pickup point road mele ide, lane block aagutte. Please shift the point or enforce no stopping.",Whitefield,ITPL,traffic congestion,Traffic,Medium
+"Hebbal flyover service road alli zebra crossing paint almost gone. Pedestrians cross randomly and vehicles do not slow down. Not a jam yet but unsafe. Fresh paint maadi.",Hebbal,flyover,faded zebra crossing,Traffic,Low
+"ಎಂಜಿ ರೋಡ್ ಮೆಟ್ರೋ ಹತ್ತಿರ ಜೀಬ್ರಾ ಕ್ರಾಸಿಂಗ್ ಮಾಸಿಹೋಗಿದೆ. ಜನ ಎಲ್ಲಾ ಕಡೆ ರಸ್ತೆ ದಾಟುತ್ತಾರೆ. ಬಣ್ಣ ಹಾಕಿ ದಯವಿಟ್ಟು.",MG Road,metro station,faded zebra crossing,Traffic,Low
+"ಲಾಲ್ಬಾಗ್ ವಾಕಿಂಗ್ ಟ್ರ್ಯಾಕ್ ಮೇಲೆ ದೊಡ್ಡ ಮರದ ಕೊಂಬೆ ಬಿದ್ದಿದೆ. ಹಿರಿಯರು ದಾಟಲು ಕಷ್ಟ. ದಯವಿಟ್ಟು ತಕ್ಷಣ ತೆಗೆಯಿರಿ.",Lalbagh,walking track,fallen tree branch,Parks,High
+"The children's play area hatra big branch low aagi hang aagide. Still biddilla but break aagbahudu. Parents kids na doora ittidare. Garden staff today remove maadi.",,,fallen tree branch,Parks,High
+"Banashankari park swing two weeks inda broken ide. Chain loose, one side hang aagide. Kids still use maadoke try maadthare. Repair maadi or remove maadi.",Banashankari,park,broken park equipment,Parks,Medium
+"Jayanagar park lights one week inda work aagilla. Six gante mela park dark aagutte. Morning walkers ge kuda kashta. Association ward office ge letter kottide, response illa.",Jayanagar,,broken park equipment,Parks,Medium
+"ವಿದ್ಯಾರಣ್ಯಪುರ ಪಾರ್ಕ್ ನಲ್ಲಿ ಹುಲ್ಲು ತುಂಬಾ ಬೆಳೆದಿದೆ. ನಡೆಯಲು ಕಷ್ಟ. ಹಾವು ಚೇಳು ಭಯ ಇದೆ. ದಯವಿಟ್ಟು ಕತ್ತರಿಸಿ.",Vidyaranyapura,park,overgrown grass,Parks,Low
+"Kaggadasapura park play area alli weeds tumba ide. Equipment fine but ground neglected. Garden team grass cut maadi this week, families park use maadthare.",Kaggadasapura,,overgrown grass,Parks,Low
+"ವಿಜಯನಗರ ಮಾರ್ಕೆಟ್ ಹತ್ತಿರ ನಾಯಿಗಳ ಗುಂಪು ಆಕ್ರಮಣ ಮಾಡುತ್ತಿದೆ. ನಿನ್ನೆ ಶಾಲಾ ಹುಡುಗಿ ಓಡಿ ಬಿದ್ದಳು. ತಕ್ಷಣ ನಿಯಂತ್ರಣ ತಂಡ ಕಳುಹಿಸಿ.",Vijayanagar,market,stray dog attack,Other,High
+"Night 11 gante mela construction noise one week inda. Drilling sound tumba ide. Children sleep aagthilla. Night work rules enforce maadi please.",,,noise nuisance,Other,Medium
+"ಹೆನ್ನೂರ್ ಬಸ್ ಸ್ಟಾಪ್ ಹತ್ತಿರ ಅಕ್ರಮ ಬ್ಯಾನರ್ ಕಟ್ಟಿದ್ದಾರೆ. ರಸ್ತೆ ಕಾಣುತ್ತಿಲ್ಲ. ಎರಡು ದಿನ ಇದೆ. ತೆಗೆದು ದಂಡ ಹಾಕಿ.",Hennur,bus stop,illegal flex banner,Other,Low
+"Domlur alli shop ondu evening two hours loud music haakuthide. Night alla but nearby residents ge annoying. Ward office warning kottare volume kammi maadthare.",Domlur,,noise nuisance,Other,Low
+"ಹಳೆಯ ಬ್ಯಾನರ್ ಒಂದು ಬಸ್ ಸ್ಟಾಪ್ ಹತ್ತಿರ ಇದೆ. ರಸ್ತೆ ನೋಡಲು ಕಷ್ಟ. ದಯವಿಟ್ಟು ತೆಗೆಯಿರಿ.",Hennur,bus stop,illegal flex banner,Other,Low
+"Kengeri signal hatra shop ondu evening loud music haakuthide. Night alla but nearby residents ge annoying. Warning kodi.",Kengeri,signal,noise nuisance,Other,Low

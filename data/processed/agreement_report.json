@@ -1,0 +1,29 @@
+{
+  "n_double_labelled": 200,
+  "simulated_placeholder": true,
+  "note": "Simulated dual annotations for pipeline verification; replace with human labeller columns.",
+  "cohen_kappa_department": 0.8571,
+  "cohen_kappa_urgency": 0.7975,
+  "n_total": 1000,
+  "synthetic_share": 1.0,
+  "splits": {
+    "train": 700,
+    "val": 150,
+    "test": 150
+  },
+  "department_counts": {
+    "Roads": 126,
+    "Water supply": 126,
+    "Drainage": 126,
+    "Electricity and streetlights": 126,
+    "Garbage and sanitation": 126,
+    "Traffic": 124,
+    "Parks": 123,
+    "Other": 123
+  },
+  "urgency_counts": {
+    "High": 334,
+    "Medium": 333,
+    "Low": 333
+  }
+}

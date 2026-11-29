@@ -1,0 +1,51 @@
+text_raw,location,landmark,issue_type,department,urgency
+"silk bord flyover hatra pot hole devru ide guru 🛵 bike hogtakke bhaya anna pls fix madi",Silk Board,flyover,deep pothole,Roads,High
+"road alli dodda gundi ide rain inda kaanthilla 😭 nanu ninne bike inda biddhe pls bega nodi",,,deep pothole,Roads,High
+"hennur bus stop hatra pothl 1 week inda ide anna auto full jerk aagutte 🚧 swalpa repair madi",Hennur,bus stop,pothole,Roads,Medium
+"footpath tiles ellaa loose ide guru walk madtra ettukond hogbeku 😩 4 days inda idhe",,,uneven road,Roads,Medium
+"rr nagar school hatra road swalpa uneven ide anna danger illa but cycle ge kashta 🚲 next round alli nodi",RR Nagar,school,uneven road,Roads,Low
+"side road alli chinna pothl ide guru paint hogide speed braker mele 😅 nodi swalpa",,,pothole,Roads,Low
+"pipe burst aagi road full neru anna 🚨 pressure kuda kammi aagide pls team kalsi bega",,,major pipe burst,Water supply,High
+"begur water tank hatra dirty neru tap alli barthide guru 🤢 smell kuda ide kids sick aagidare pls test madi",Begur,water tank,major pipe burst,Water supply,High
+"4 days inda neru illa anna tanker ge tumba duddu hogthide 😤 bega supply madi pls",,,no water,Water supply,Medium
+"kaggadasapura apartment alli watre pressure tumba kammi guru first floor ge neru sigthilla 5 days inda 😩",Kaggadasapura,apartment,no water,Water supply,Medium
+"water timing daily change anna some days midnight some days illa 😑 proper schedule madi",,,no water,Water supply,Medium
+"jayanagar park hatra small leak ide guru 2 days inda neru waste aagthide 💧 valve repair madi swalpa",Jayanagar,park,minor leak,Water supply,Low
+"hsr layout metro hatra manhol open ide anna 🚨 rain water inda kanthilla kids aa footpath use madthare pls cover madi",HSR Layout,metro station,open manhole,Drainage,High
+"main road alli dren block aagi water road mele ide guru 2 shops ge neru hogide 🚨 bega clean madi",,,blocked drain,Drainage,High
+"basavanagudi temple hatra gutter block aagi black water barthide anna 😷 smell tumba ide mosquito jasti pls truck kalsi",Basavanagudi,temple,blocked drain,Drainage,Medium
+"8th cross dren clean aagilla 10 days inda guru water release madidre ground floor ge hogutte 😤",,,blocked drain,Drainage,Medium
+"wilson garden junction hatra gutter cover loose ide anna vehicle hoguvaga sound barthide 🔧 danger illa but replace madi",Wilson Garden,junction,drain cleaning,Drainage,Low
+"5th phase alli drain mouth alli silt ide guru still overflow aagilla but rain bandre block aagutte 😅",,,drain cleaning,Drainage,Low
+"rajajinagar main road alli live wire hang aagide anna ⚡ auto stand hatra danger ide 2 hours inda yaaru illa pls banni",Rajajinagar,main road,live wire,Electricity and streetlights,High
+"kr puram bridge hatra transformer spark aagthide guru 🔥 burning smell barthide crowd nintidare pls power cut madi",KR Puram,bridge,live wire,Electricity and streetlights,High
+"indiranagar 100 feet road alli streelight 6 days inda off anna 🌑 women night hogakke bhaya pls restore madi",Indiranagar,100 feet road,streetlight off,Electricity and streetlights,Medium
+"new town alli one week inda street light illa guru 2 bike accident aagide 😨 phone torch inda nadthidare",,,streetlight off,Electricity and streetlights,Medium
+"banashankari bus stop hatra light 5 days inda off ide anna route board kanthilla 🙏 bulb change madi pls",Banashankari,bus stop,streetlight off,Electricity and streetlights,Medium
+"ondu streelight flicker aagthide guru 2 days inda 💡 danger illa but blink aagi disturbance aagutte",,,flickering streetlight,Electricity and streetlights,Low
+"factory waste road side sulthidare anna 🔥 night full smoke kids cough madthidare pls inspect madi",,,toxic waste dump,Garbage and sanitation,High
+"sarjapur circle hatra dead animal biddide guru 🤢 smell tumba ide dogs crows gather aagide pls today clear madi",Sarjapur,circle,toxic waste dump,Garbage and sanitation,High
+"koramangala market alli 4 days inda kasa collect aagilla anna bin overflow aagi footpath mele ide 😷 auto kalsi",Koramangala,market,uncollected garbage,Garbage and sanitation,Medium
+"2nd stage alli garbage auto 1 week inda barthilla guru bags pile aagide stray dogs tear madthive 😩",,,uncollected garbage,Garbage and sanitation,Medium
+"rajajinagar park gate hatra kasa 3 days inda collect aagilla anna bin overflow aagi smell barthide 🚧 auto kalsi",Rajajinagar,park gate,uncollected garbage,Garbage and sanitation,Medium
+"walking track hatra chips packet ellaa biddide guru 🗑️ extra bin beku pls clean madi",,,littering,Garbage and sanitation,Low
+"tin factory sgnl morning inda dead anna 🚨 police illa full jam two sides inda vehicles barthive pls nodi",Tin Factory,,broken signal,Traffic,High
+"silk bord junction sgnl sari illa guru green red jump aagutte drivers confuse 😵 ambulance pass aagoke kashta",Silk Board,junction,broken signal,Traffic,High
+"marathahalli bridge mele daily evening jam anna 🚗 cab nadi road alli niltare 10 min ride 40 min aagide",Marathahalli,bridge,traffic congestion,Traffic,Medium
+"main road morning alli 5 days inda jam guru sgnl timing wrong ide 😤 office ge late aagthide",,,traffic congestion,Traffic,Medium
+"mg road metro hatra zebra crossing paint hogide anna 🦓 jan ella kade road cross madthare pls paint madi",MG Road,metro station,faded zebra crossing,Traffic,Low
+"malleswaram 15th cross alli zebra crossing kanthilla guru school kids use madthare drivers miss madthare 😅",Malleswaram,,faded zebra crossing,Traffic,Low
+"lalbagh walking track mele big tree branch biddide anna 🌳 elderly dattoke kashta pls today remove madi",Lalbagh,walking track,fallen tree branch,Parks,High
+"cubbon park kids play area hatra branch low aagi hang aagide guru break aagbahudu 😨 parents doora ittidare",Cubbon Park,,fallen tree branch,Parks,High
+"banashankari park swing 2 weeks inda broken anna chain loose one side hang aagide 😩 repair madi pls",Banashankari,park,broken park equipment,Parks,Medium
+"jayanagar park lights 1 week inda work aagilla guru six gante mela dark aagutte 🌑 morning walkers ge kashta",Jayanagar,,broken park equipment,Parks,Medium
+"vidyaranyapura park alli grass tumba beldide anna walking path mele ide 🐍 snake bhaya ide cut madi pls",Vidyaranyapura,park,overgrown grass,Parks,Medium
+"kaggadasapura park play area alli weeds tumba ide guru equipment fine but ground neglected 😅 garden team nodi",Kaggadasapura,,overgrown grass,Parks,Low
+"hebbal park alli grass full beldide anna bench hatra kuda ide 🌿 swalpa trim madi this week",Hebbal,park,overgrown grass,Parks,Low
+"vijayanagar market hatra stray dogs group attack madthive anna 🐕 school girl ninne odi biddlu pls control team kalsi",Vijayanagar,market,stray dog attack,Other,High
+"indiranagar alli night 11 gante mela construction noise guru 1 week inda drilling sound 😤 kids sleep aagthilla",Indiranagar,,noise nuisance,Other,Medium
+"rajajinagar temple hatra loudspeaker night full volume anna 5 days inda 😑 students exam prep ge kashta pls control madi",Rajajinagar,temple,noise nuisance,Other,Medium
+"illegal flex bannr ondu hennur bus stop hatra kattidare guru road view block aagide 2 days inda 🚧 remove madi",Hennur,bus stop,illegal flex banner,Other,Low
+"kengeri signal hatra old political poster ellaa wall mele ide anna torn aagi flap aagthide 😅 clean madi",Kengeri,,illegal flex banner,Other,Low
+"domlur alli shop ondu evening 2 hours loud music haakuthide guru night alla but annoying 😒 warning kodi",Domlur,,noise nuisance,Other,Low
+"whitefield junction hatra banner ondu road side ide anna pole ge kattidare 🚩 remove madi swalpa",Whitefield,junction,illegal flex banner,Other,Low

@@ -1,0 +1,9 @@
+track,metric,template_test,varied_posts,drop,notes
+classical,Department accuracy,1.0000,0.7700,0.2300,train=train.csv (700 template posts); template=150; varied=300
+classical,Department macro-F1,1.0000,0.7729,0.2271,train=train.csv (700 template posts); template=150; varied=300
+classical,Urgency accuracy,1.0000,0.6500,0.3500,train=train.csv (700 template posts); template=150; varied=300
+classical,Urgency macro-F1,1.0000,0.6490,0.3510,train=train.csv (700 template posts); template=150; varied=300
+transformer,Department accuracy,0.9400,0.7433,0.1967,train=train.csv (700 template posts); template=150; varied=300
+transformer,Department macro-F1,0.9400,0.7507,0.1892,train=train.csv (700 template posts); template=150; varied=300
+transformer,Urgency accuracy,0.9200,0.5167,0.4033,train=train.csv (700 template posts); template=150; varied=300
+transformer,Urgency macro-F1,0.9209,0.5068,0.4142,train=train.csv (700 template posts); template=150; varied=300

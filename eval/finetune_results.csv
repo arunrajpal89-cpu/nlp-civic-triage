@@ -1,0 +1,5 @@
+model,target,eval_set,accuracy,macro_f1,n,notes
+bert-base-multilingual-cased,department,template test,1.0000,1.0000,150,"fine-tuned end-to-end, 3 epochs, best val macro-F1=0.9934, train=train_aug.csv"
+bert-base-multilingual-cased,department,real (LLM-labelled),0.5312,0.3928,160,"fine-tuned end-to-end, 3 epochs, best val macro-F1=0.9934, train=train_aug.csv"
+bert-base-multilingual-cased,urgency,template test,1.0000,1.0000,150,"fine-tuned end-to-end, 3 epochs, best val macro-F1=1.0, train=train_aug.csv"
+bert-base-multilingual-cased,urgency,real (LLM-labelled),0.5062,0.3812,160,"fine-tuned end-to-end, 3 epochs, best val macro-F1=1.0, train=train_aug.csv"
