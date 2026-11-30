@@ -137,7 +137,7 @@ ENGLISH_VOCAB: dict[str, int] = {
         "bench", "aggressive", "stray", "dogs", "dog", "attack", "construction",
         "debris", "loud", "noise", "menace", "flex", "banner", "remove",
         "old", "poster", "wall", "in", "on", "at", "near", "and", "for", "the",
-        "a", "is", "are", "from", "with", "since", "very", "fast", "asap",
+        "a", "is", "are", "from", "with", "since", "very", "fast", "asap", "throat"
     ]
 }
 
