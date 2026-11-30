@@ -3,22 +3,12 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
-models/
-checkpoints/
-*.pt
-*.pth
-*.bin
-*.safetensors
-data/raw/external/
 .DS_Store
 Thumbs.db
 
 # data/real/ (real Reddit posts + labels) is committed on purpose for course review; see README.
-data/real/*.xlsx
 
 # Office lock files
 ~$*
 
 # Real Reddit post TEXT (keep local; the repo is public). Metric tables/figures are fine to share.
-eval/predictions_real*.csv
-eval/failure_examples_real*.json
