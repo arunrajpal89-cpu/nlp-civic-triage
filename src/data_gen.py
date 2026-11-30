@@ -1,7 +1,7 @@
 """WS1 dataset generation, BIO tagging, agreement scoring, and stratified split.
 
 Generates ~1,000 realistic Kannada-English (Roman script) civic complaints from
-~160 hand-crafted seed templates across all 8 departments and 3 urgency levels.
+68 hand-crafted templates in 24 issue groups across all 8 departments and 3 urgency levels.
 All generated posts are labelled source='synthetic' and scrubbed via src/privacy.py.
 """
 

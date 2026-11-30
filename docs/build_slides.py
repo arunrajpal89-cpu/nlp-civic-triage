@@ -133,7 +133,7 @@ table(s, 0.5, 4.1, 12.3, [["Workstream", "Classical (Modules 1–4)", "Transform
 # 4 Data
 s = slide("Data", "Synthetic for training, real posts for an honest test")
 table(s, 0.5, 1.8, 12.3, [["Set", "Size", "Use"],
-      ["Template posts (160 templates × 44 places)", "1,000", "train 700 / val 150 / test 150"],
+      ["Template posts (68 templates × 44 places)", "1,000", "train 700 / val 150 / test 150"],
       ["Varied LLM posts (6 style batches)", "300", "added to training (leak-guarded)"],
       ["Real Reddit posts (r/bangalore, r/Bengaluru)", "160", "real-world test set"]], [6.3, 1.5, 4.5], 16)
 text(s, 0.5, 4.0, 12.3, 2.5, ["• PII scrubbed (handles, phones, emails); all synthetic data disclosed",

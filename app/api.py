@@ -109,10 +109,46 @@ def post_triage(req: TriageRequest) -> dict[str, Any]:
         for score, item in sims[:5]
         if score >= 0.35
     ]
-    if similar:
-        result["cluster_id"] = sims[0][1]["cluster_id"]
+    # triage() fills cluster_id with a placeholder 0. Join an existing issue group only under the same hard
+    # constraints the dedupe step uses: same department, and no two different known locations.
+    result["cluster_id"] = None
+    for score, item in sims:
+        if score < 0.35:
+            break
+        loc_a, loc_b = (result["location"] or "").lower(), (item["location"] or "").lower()
+        if item["department"] == result["department"] and (not loc_a or not loc_b or loc_a == loc_b):
+            result["cluster_id"] = item["cluster_id"]
+            break
 
-    return {**result, "similar_complaints": similar}
+    live_id = _add_live_complaint(state, result)
+    return {**result, "similar_complaints": similar, "live_post_id": live_id}
+
+
+def _add_live_complaint(state: dict[str, Any], result: dict[str, Any]) -> str | None:
+    """Store a routed post so the Map tab shows it (in memory only; cleared when the server restarts).
+
+    Posts the pipeline set aside as not civic or as discussion are not added: the map is a complaint worklist.
+    A post joins the issue group of its closest similar complaint, otherwise it starts a new group.
+    """
+    if result.get("civic_relevant") is False or result.get("civic_discussion"):
+        return None
+    rows: list[dict[str, Any]] = state["complaints"]
+    state["live_count"] = state.get("live_count", 0) + 1
+    post_id = f"LIVE-{state['live_count']:03d}"
+    cid = result.get("cluster_id")
+    if cid is None:
+        cid = max((int(r["cluster_id"]) for r in rows), default=-1) + 1
+        result["cluster_id"] = cid
+    loc_key = (result.get("location") or "").strip().lower()
+    lat, lon = state["coords"].get(loc_key, (None, None))
+    rows.insert(0, {   # newest first, so it also tops the table under the map
+        "post_id": post_id, "text_raw": result["text_raw"], "text_clean": result["text_clean"],
+        "department": result["department"], "urgency": result["urgency"],
+        "location": result["location"], "landmark": result["landmark"], "issue_type": result["issue_type"],
+        "status": result.get("status", "ok"), "gold_department": "", "gold_urgency": "", "gold_location": "",
+        "cluster_id": int(cid), "lat": lat, "lon": lon, "located": lat is not None, "live": True,
+    })
+    return post_id
 
 
 @app.get("/complaints")
@@ -156,6 +192,7 @@ def get_clusters(
                 "urgency": rep["urgency"],
                 "issue_type": rep["issue_type"],
                 "sample_text": rep["text_raw"],
+                "live": any(x.get("live") for x in items),
             }
         )
     clusters.sort(key=lambda c: (urg_rank.get(c["urgency"], 0), c["count"]), reverse=True)

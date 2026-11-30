@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint Journey Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical explainer shown to judges and teammates
+   IDEA a transit line map: the complaint is a train passing stations on two parallel lines (classical, transformer)
+   PICTURE the route map with a moving token, then each station's mechanism drawn large for both lines
+   COLOUR deep green #00463c field, white panels, lime #e6f5c8 for the classical line, coral #ff6f59 for the transformer line
+   TYPE Inter Tight 700/800 for titles, Inter for text, Noto Sans Kannada for Kannada script
+   LAYOUT laptop: header band with controls, route map full width, stage title, two lanes side by side; phone: lanes stack */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0d1714);--panel:light-dark(#ffffff,#16231f);--ink:light-dark(#10201b,#e8efe9);--soft:light-dark(#55665f,#a3b3ab);--line:light-dark(#d9e1dc,#2a3a34);--green:#00463c;--lime:#c9ec8f;--limeink:light-dark(#2f5b00,#c9ec8f);--coral:#ff6f59;--coralink:light-dark(#b23a26,#ff9a88);--hi:light-dark(#fff3b0,#4a4214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.kn{font-family:"Noto Sans Kannada",Inter,sans-serif}
+header{background:var(--green);color:#f1f7f3;padding:22px max(4vw,16px) 18px}
+h1{font:800 clamp(28px,4vw,44px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0 0 16px;color:#cfe3da;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #3d7d70;background:#0b5a4d;color:#f1f7f3;cursor:pointer}
+button:hover{background:#0f6b5c}
+button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+button[aria-pressed=true]{background:var(--lime);color:#123b00;border-color:var(--lime)}
+.ctl{margin-left:auto;display:flex;gap:6px;align-items:center}
+.ctl button{min-width:44px;padding:0 12px}
+.timer{height:4px;background:#0b5a4d;border-radius:2px;margin-top:14px;overflow:hidden}
+.timer i{display:block;height:100%;width:0;background:var(--lime)}
+.map{background:var(--panel);border-bottom:1px solid var(--line);padding:6px max(4vw,16px) 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft);padding-top:8px}
+.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.lc{background:#7fb43a}.lt{background:var(--coral)}
+.fig{position:relative;height:150px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 12px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.stage{padding:22px max(4vw,16px) 40px;max-width:1300px;margin:0 auto}
+.shead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:6px}
+.step{font:600 14px Inter;color:var(--soft);white-space:nowrap}
+h2{font:700 clamp(24px,3vw,34px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0}
+.why{margin:4px 0 18px;max-width:80ch;color:var(--soft)}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lane,.shared{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.shared{grid-column:1/-1}
+.lane h3,.shared h3{font:700 17px "Inter Tight",sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.c .dot{background:var(--lime);box-shadow:0 0 0 2px #7fb43a inset}
+.t .dot{background:var(--coral)}
+.s .dot{background:var(--green)}
+.how{font-size:15px;color:var(--soft);margin:0 0 12px}
+.text{font:500 17px/1.6 Inter;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.from{text-decoration:line-through;color:var(--coralink)}
+.to{background:var(--hi);border-radius:4px;padding:0 3px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:15px}
+.chip b{font:700 11px Inter;padding:1px 5px;border-radius:4px;letter-spacing:.02em}
+.en b{background:#dbeafe;color:#1e3a8a}.kn-t b{background:#fde2d8;color:#8a2c14}.ot b{background:#e5e7eb;color:#374151}
+.diff{outline:2px dashed var(--coral);outline-offset:1px}
+.tag{font:700 11px Inter;padding:1px 6px;border-radius:4px;background:#e5e7eb;color:#374151}
+.tag.B,.tag.I{background:#fde2d8;color:#8a2c14}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(7em,11em) minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:15px}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:14px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:7px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:7px;background:#8aa59a;transition:width .9s ease}
+.c .fill.top{background:#7fb43a}.t .fill.top{background:var(--coral)}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:15px}
+.kv dt{color:var(--soft)}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.verdict{display:inline-block;font:700 15px Inter;padding:4px 10px;border-radius:8px;margin-top:10px}
+.ok{background:#dcf5c4;color:#245000}.no{background:#ffe1da;color:#9a2a17}.mid{background:#fff1bf;color:#6b5200}
+.flip{display:flex;align-items:center;gap:10px;font:700 18px "Inter Tight";flex-wrap:wrap}
+.arrow{color:var(--soft)}
+.gauge{position:relative;height:30px;background:linear-gradient(90deg,#ffe1da 0 28%,#dcf5c4 28% 100%);border-radius:8px;margin:8px 0 4px}
+.gauge i{position:absolute;top:-4px;width:4px;height:38px;background:var(--ink);border-radius:2px;transition:left .9s ease}
+.gauge u{position:absolute;top:0;bottom:0;width:2px;background:#9a2a17;left:28%}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.final{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:6px}
+.final div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.final small{display:block;color:var(--soft);font-size:13px}
+.final strong{font:700 17px "Inter Tight";overflow-wrap:anywhere}
+.in{animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.foot{font-size:14px;color:var(--soft);margin-top:18px}
+@media(max-width:760px){.lanes{grid-template-columns:minmax(0,1fr)}.ctl{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.in{animation:none}.fill,.gauge i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>How one complaint travels through the system</h1>
+  <p class="sub">A stage-by-stage replay of real runs of our pipeline. Every value shown was produced by the shipped models, on both the classical and the transformer line.</p>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Sample">
+      <button id="s-pos" aria-pressed="true">Positive: pothole complaint</button>
+      <button id="s-neg" aria-pressed="false">Negative: civic opinion</button>
+    </div>
+    <div class="ctl">
+      <button id="prev" aria-label="Previous stage">&#9664;</button>
+      <button id="play" aria-label="Play or pause">Pause</button>
+      <button id="next" aria-label="Next stage">&#9654;</button>
+    </div>
+  </div>
+  <div class="timer"><i id="tick"></i></div>
+</header>
+<div class="map"><div class="legend"><span><i class="lc"></i>Classical line (top)</span><span><i class="lt"></i>Transformer line (bottom)</span><span>Click a station to jump to it</span></div><div class="fig" id="mapfig"><svg id="map" role="img" aria-label="Route map of pipeline stages"></svg></div></div>
+<main class="stage" id="stage" aria-live="polite"></main>
+<script>
+{
+const DATA = {"positive": {"input": "Silk Board hatra huge pothole, bikes skid aagthive, 3 days aaytu @BBMPCOMM call 9876543210", "privacy": "Silk Board hatra huge pothole, bikes skid aagthive, 3 days aaytu <USER> call <PHONE>", "translit": "Silk Board hatra huge pothole, bikes skid aagthive, 3 days aaytu <USER> call <PHONE>", "classical": {"lang_tags": [["Silk", "en"], ["Board", "en"], ["hatra", "kn"], ["huge", "en"], ["pothole", "en"], ["bikes", "en"], ["skid", "kn"], ["aagthive", "kn"], ["3", "other"], ["days", "en"], ["aaytu", "kn"], ["<USER>", "other"], ["call", "en"], ["<PHONE>", "other"]], "text_clean": "silk board near huge pothole bikes skid is happening 3 days happened <USER> call <PHONE>", "kannada": "silk board ಹತ್ತಿರ huge pothole bikes skid ಆಗುತ್ತಿದೆ 3 days ಆಯಿತು <USER> call <PHONE>", "extract": {"location": "Silk Board", "landmark": "", "issue_type": "pothole"}, "department": {"pred": "Roads", "probs": {"Drainage": 0.023, "Electricity and streetlights": 0.081, "Garbage and sanitation": 0.043, "Other": 0.034, "Parks": 0.029, "Roads": 0.65, "Traffic": 0.098, "Water supply": 0.043}, "top_words": [["pothole", 0.433], ["bikes", 0.089], ["huge pothole", 0.076], [" pot", 0.068], ["pot", 0.067], [" poth", 0.065]], "nonzero_features": 249, "n_features": 10521}, "urgency": {"pred": "Medium", "probs": {"High": 0.371, "Low": 0.111, "Medium": 0.518}, "top_words": [["days", 0.238], ["happened", 0.199], ["days happened", 0.161], ["happening days", 0.063], ["days", 0.037], ["days ", 0.037]], "nonzero_features": 249, "n_features": 10521}, "urgency_rule": {"before": "Medium", "after": "Medium", "safety": true, "disruption": true}, "final": {"department": "Roads", "urgency": "Medium", "location": "Silk Board", "landmark": "", "issue_type": "pothole", "status": "ok", "status_reason": "", "confidence": 0.6505, "civic_relevant": true, "civic_discussion": false, "civic_terms": ["pothole"]}, "similar": [], "cluster_id": 0}, "transformer": {"lang_tags": [["Silk", "en"], ["Board", "kn"], ["hatra", "kn"], ["huge", "kn"], ["pothole", "kn"], ["bikes", "kn"], ["skid", "kn"], ["aagthive", "kn"], ["3", "other"], ["days", "kn"], ["aaytu", "kn"], ["<USER>", "other"], ["call", "kn"], ["<PHONE>", "other"]], "text_clean": "silk board near huge pothole bikes skid is happening 3 days happened <USER> call <PHONE>", "kannada": "silk board ಹತ್ತಿರ huge pothole bikes skid ಆಗುತ್ತಿದೆ 3 days ಆಯಿತು <USER> call <PHONE>", "extract": {"location": "", "landmark": "", "issue_type": "Silk"}, "embedding_dim": 384, "embedding_head": [0.036, 0.1, 0.07, -0.003, -0.085, 0.011, 0.009, -0.012], "department": {"pred": "Roads", "probs": {"Drainage": 0.002, "Electricity and streetlights": 0.001, "Garbage and sanitation": 0.003, "Other": 0.0, "Parks": 0.002, "Roads": 0.983, "Traffic": 0.008, "Water supply": 0.001}}, "urgency": {"pred": "High", "probs": {"High": 0.517, "Low": 0.254, "Medium": 0.229}}, "bio": [["Silk", "B-ISSUE"], ["Board", "O"], ["hatra", "O"], ["huge", "O"], ["pothole,", "O"], ["bikes", "O"], ["skid", "O"], ["aagthive,", "O"], ["3", "O"], ["days", "O"], ["aaytu", "O"], ["<USER>", "O"], ["call", "O"], ["<PHONE>", "O"]], "urgency_rule": {"before": "High", "after": "High", "safety": true, "disruption": true}, "final": {"department": "Roads", "urgency": "High", "location": "", "landmark": "", "issue_type": "Silk", "status": "ok", "status_reason": "", "confidence": 0.6505, "civic_relevant": true, "civic_discussion": false, "civic_terms": ["pothole"]}, "similar": [["PS2_0001", "Roads", "Koramangala", 0.611, "Koramangala school hatra huge pothole ide bikes biddhogthave bega fix "], ["PS2_0721", "Roads", "Kudlu Gate", 0.365, "Tumba dangerous gundi near Kudlu Gate temple night alli kanalla 🚧"]], "cluster_id": 49}, "discussion": {"guarded": true, "p_complaint": 0.478, "threshold": 0.28}, "relevance_terms": ["pothole"], "validity": {"status": "ok", "status_reason": "", "confidence": 0.6505}}, "negative": {"input": "Bengaluru pothole fixing is an urban MGNREGA, sign this petition", "privacy": "Bengaluru pothole fixing is an urban MGNREGA, sign this petition", "translit": "Bengaluru pothole fixing is an urban MGNREGA, sign this petition", "classical": {"lang_tags": [["Bengaluru", "kn"], ["pothole", "en"], ["fixing", "en"], ["is", "en"], ["an", "other"], ["urban", "en"], ["MGNREGA", "kn"], ["sign", "en"], ["this", "en"], ["petition", "en"]], "text_clean": "bengaluru pothole fixing is an urban mgnrega sign this petition", "kannada": "bengaluru pothole fixing is an urban mgnrega sign this petition", "extract": {"location": "", "landmark": "", "issue_type": "pothole"}, "department": {"pred": "Roads", "probs": {"Drainage": 0.038, "Electricity and streetlights": 0.043, "Garbage and sanitation": 0.03, "Other": 0.066, "Parks": 0.03, "Roads": 0.706, "Traffic": 0.062, "Water supply": 0.026}, "top_words": [["pothole", 0.757], ["is an", 0.129], [" pot", 0.085], ["this", 0.085], ["is", 0.084], ["pot", 0.083]], "nonzero_features": 131, "n_features": 10521}, "urgency": {"pred": "High", "probs": {"High": 0.5, "Low": 0.295, "Medium": 0.205}, "top_words": [["pothole", 0.096], ["gn", 0.04], ["hol", 0.035], ["ole ", 0.034], ["ole", 0.033], ["hole ", 0.033]], "nonzero_features": 131, "n_features": 10521}, "urgency_rule": {"before": "High", "after": "Low", "safety": false, "disruption": false}, "final": {"department": "Other", "urgency": "Low", "location": "", "landmark": "", "issue_type": "pothole", "status": "ok", "status_reason": "", "confidence": 0.7055, "civic_relevant": true, "civic_discussion": true, "civic_terms": ["pothole"]}, "similar": [], "cluster_id": 0}, "transformer": {"lang_tags": [["Bengaluru", "en"], ["pothole", "en"], ["fixing", "en"], ["is", "en"], ["an", "en"], ["urban", "en"], ["MGNREGA", "en"], ["sign", "en"], ["this", "en"], ["petition", "en"]], "text_clean": "bengaluru pothole fixing is an urban mgnrega sign this petition", "kannada": "bengaluru pothole fixing is an urban mgnrega sign this petition", "extract": {"location": "", "landmark": "", "issue_type": ""}, "embedding_dim": 384, "embedding_head": [0.057, 0.099, 0.1, 0.013, -0.075, 0.038, 0.048, -0.062], "department": {"pred": "Roads", "probs": {"Drainage": 0.024, "Electricity and streetlights": 0.008, "Garbage and sanitation": 0.014, "Other": 0.027, "Parks": 0.006, "Roads": 0.897, "Traffic": 0.008, "Water supply": 0.015}}, "urgency": {"pred": "Low", "probs": {"High": 0.274, "Low": 0.625, "Medium": 0.101}}, "bio": [["Bengaluru", "O"], ["pothole", "O"], ["fixing", "O"], ["is", "O"], ["an", "O"], ["urban", "O"], ["MGNREGA,", "O"], ["sign", "O"], ["this", "O"], ["petition", "O"]], "urgency_rule": {"before": "Low", "after": "Low", "safety": false, "disruption": false}, "final": {"department": "Other", "urgency": "Low", "location": "", "landmark": "", "issue_type": "", "status": "ok", "status_reason": "", "confidence": 0.7055, "civic_relevant": true, "civic_discussion": true, "civic_terms": ["pothole"]}, "similar": [], "cluster_id": 0}, "discussion": {"guarded": false, "p_complaint": 0.217, "threshold": 0.28}, "relevance_terms": ["pothole"], "validity": {"status": "ok", "status_reason": "", "confidence": 0.7055}}};
+const DUR = 9000;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+let sample = 'positive', idx = 0, playing = true, start = 0, raf = 0;
+
+const chipClass = l => l === 'en' ? 'en' : l === 'kn' ? 'kn-t' : 'ot';
+const chips = (tags, other) => '<div class="chips">' + tags.map((p, i) =>
+  `<span class="chip ${chipClass(p[1])} ${other && other[i] && other[i][1] !== p[1] ? 'diff' : ''} in" style="animation-delay:${i * 70}ms">${esc(p[0])}<b>${esc(p[1])}</b></span>`).join('') + '</div>';
+const bars = (probs, n = 4) => {
+  const e = Object.entries(probs).sort((a, b) => b[1] - a[1]).slice(0, n);
+  return '<div class="rows">' + e.map(([k, v], i) => `<div class="row"><span>${esc(k)}</span><div class="track"><div class="fill ${i ? '' : 'top'}" data-w="${(v * 100).toFixed(1)}"></div></div><span>${(v * 100).toFixed(1)}%</span></div>`).join('') + '</div>';
+};
+const weights = (tw) => {
+  const m = Math.max(...tw.map(x => x[1]), 0.001);
+  return '<div class="rows">' + tw.map(([w, v], i) => `<div class="row"><span>"${esc(w)}"</span><div class="track"><div class="fill ${i ? '' : 'top'}" data-w="${(v / m * 100).toFixed(1)}"></div></div><span>+${v.toFixed(3)}</span></div>`).join('') + '</div>';
+};
+const kv = o => '<dl class="kv">' + Object.entries(o).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v === '' || v == null ? '<span style="color:var(--soft)">none</span>' : esc(v)}</dd>`).join('') + '</dl>';
+const lane = (cls, name, how, body) => `<section class="lane ${cls}"><h3><span class="dot"></span>${name}</h3><p class="how">${how}</p>${body}</section>`;
+const shared = (how, body, title = 'Both lines') => `<section class="shared s"><h3><span class="dot"></span>${title}</h3><p class="how">${how}</p>${body}</section>`;
+const markDiff = (a, b) => {
+  const A = a.split(/(\s+)/), B = b.split(/(\s+)/);
+  if (A.length !== B.length) return esc(b);
+  return B.map((w, i) => w === A[i] ? esc(w) : `<span class="from">${esc(A[i])}</span> <span class="to">${esc(w)}</span>`).join('');
+};
+
+const STAGES = [
+  {name: 'Input', short: 'Input', why: 'The post arrives from the dashboard (POST /triage) or from a row of the judges’ CSV (predict.py). Nothing has been changed yet.',
+   body: d => shared('Raw text exactly as the citizen wrote it.', `<div class="text in">${esc(d.input)}</div>`, 'Raw post')},
+  {name: 'Privacy scrub', short: 'Privacy', why: 'src/privacy.py runs before anything else, so no handle, phone number or email ever reaches a model, a log or the dashboard.',
+   body: d => shared('Three regular expressions: e-mails → &lt;EMAIL&gt;, @handles → &lt;USER&gt;, Indian phone numbers → &lt;PHONE&gt;.', `<div class="text in">${markDiff(d.input, d.privacy)}</div>` + (d.input === d.privacy ? '<p class="note">Nothing personal in this post, so the text is unchanged.</p>' : ''))},
+  {name: 'Kannada script → Roman', short: 'Script', why: 'src/normalise/kannada_translit.py turns Kannada script and Kannada digits into the Roman spelling people type, so script posts are read like Romanised ones.',
+   body: d => shared('Consonant + vowel-sign mapping, inherent “a”, virama, nasal before p/b/m → “m”, digits ೦–೯ → 0–9. Text with no Kannada characters passes through untouched.',
+     `<div class="text in">${esc(d.translit)}</div><p class="note">No Kannada script here, so nothing changes. For comparison: <span class="kn">ೳ ದಿನದಿಂದ ನೀರಿಲ್ಲ</span> becomes <b>3 dinadinda neerilla</b>.</p>`.replace('ೳ', '೩'))},
+  {name: 'Word-level language ID', short: 'Lang ID', why: 'Each word is tagged English (en), Kannada (kn) or other. Dashed outlines mark words where the two lines disagree.',
+   body: d => lane('c', 'Classical line', 'Order of checks: placeholder or symbol → other; Kannada slang lexicon (~70 words) → kn; ≤ 2 letters or no vowel → other; char n-gram model trained on 11k human-labelled CoLI-Kanglish words → en/kn.', chips(d.classical.lang_tags, d.transformer.lang_tags)) +
+     lane('t', 'Transformer line', 'MiniLM turns every word into a vector; a logistic-regression head (trained on the classical tags) picks en/kn. It over-predicts Kannada on this kind of text.', chips(d.transformer.lang_tags, d.classical.lang_tags))},
+  {name: 'Spelling, slang and script output', short: 'Normalise', why: 'Words longer than four letters are repaired by edit distance; Kannada slang is glossed into English so the classifier sees one language; a Kannada-script version is built for display.',
+   body: d => shared('Same on both lines. Romanised Kannada → English gloss (hatra → near, aaytu → happened, illa → no); short words are never “corrected”.',
+     `<dl class="kv"><dt>Cleaned for the model</dt><dd class="in">${esc(d.classical.text_clean)}</dd><dt>Kannada script view</dt><dd class="kn in" style="animation-delay:.3s">${esc(d.classical.kannada)}</dd></dl>`)},
+  {name: 'Extraction', short: 'Extract', why: 'Where is the problem, and what is it? Location feeds the map and duplicate grouping; issue type feeds the popup and duplicate grouping.',
+   body: d => lane('c', 'Classical line', 'Gazetteer of 44 Bengaluru places with spelling aliases → regex fallback “near X” / “X hatra|alli|pakka” → landmark word list → ordered issue phrases.', kv({Location: d.classical.extract.location, Landmark: d.classical.extract.landmark, 'Issue type': d.classical.extract.issue_type})) +
+     lane('t', 'Transformer line', 'BIO tagger: each token’s MiniLM vector → B-/I-/O tag for LOCATION, LANDMARK, ISSUE, then spans are joined.',
+       (Array.isArray(d.transformer.bio) ? '<div class="chips">' + d.transformer.bio.map((p, i) => `<span class="chip in" style="animation-delay:${i * 60}ms">${esc(p[0])} <span class="tag ${esc(p[1][0])}">${esc(p[1])}</span></span>`).join('') + '</div>' : '') +
+       kv({Location: d.transformer.extract.location, Landmark: d.transformer.extract.landmark, 'Issue type': d.transformer.extract.issue_type}) +
+       (d.transformer.extract.issue_type && d.transformer.extract.issue_type !== d.classical.extract.issue_type ? '<p class="note">An honest error: the weak tagger (span F1 0.13) marks the first word as the issue.</p>' : ''))},
+  {name: 'Turning text into features', short: 'Features', why: 'Models need numbers. The two lines represent the same cleaned text in completely different ways.',
+   body: d => lane('c', 'Classical line', `TF-IDF over word 1–2-grams and character 2–5-grams: ${d.classical.department.nonzero_features} of ${d.classical.department.n_features.toLocaleString()} features are non-zero for this post. Strongest pushes toward “${esc(d.classical.department.pred)}”:`, weights(d.classical.department.top_words)) +
+     lane('t', 'Transformer line', `MiniLM (all-MiniLM-L6-v2, pinned revision) reads the whole sentence and outputs one ${d.transformer.embedding_dim}-number meaning vector. First 8 values:`,
+       '<div class="rows">' + d.transformer.embedding_head.map((v, i) => `<div class="row"><span>dim ${i + 1}</span><div class="track"><div class="fill ${v >= 0 ? 'top' : ''}" data-w="${Math.min(100, Math.abs(v) * 800).toFixed(1)}"></div></div><span>${v.toFixed(3)}</span></div>`).join('') + '</div>')},
+  {name: 'Department decision', short: 'Department', why: 'Each line turns its features into a probability for each of the 8 departments; the top one is the prediction.',
+   body: d => lane('c', 'Classical line', 'Logistic regression on the TF-IDF features (selected on validation macro-F1).', bars(d.classical.department.probs)) +
+     lane('t', 'Transformer line', 'A small neural network (MLP, 128 hidden units) on the 384-number vector.', bars(d.transformer.department.probs))},
+  {name: 'Urgency + evidence rules', short: 'Urgency', why: 'The model guesses urgency, then src/classify/urgency_rules.py checks the text for evidence from the annotation guide: High needs a safety risk, Medium needs a disruption lasting days.',
+   body: d => ['classical', 'transformer'].map(k => {
+       const t = d[k], r = t.urgency_rule;
+       return lane(k[0], k === 'classical' ? 'Classical line' : 'Transformer line', `Model probabilities, then the evidence check (safety words: ${r.safety ? 'found' : 'none'}; disruption words: ${r.disruption ? 'found' : 'none'}).`,
+         bars(t.urgency.probs, 3) + `<div class="flip in" style="animation-delay:.6s;margin-top:12px"><span>${esc(r.before)}</span><span class="arrow">→ rules →</span><span class="verdict ${r.before === r.after ? 'ok' : 'mid'}" style="margin:0">${esc(r.after)}</span></div>` +
+         (r.before !== r.after ? '<p class="note">Downgraded: no evidence in the text supports the model’s guess.</p>' : '<p class="note">Kept: the text contains evidence for this level.</p>'));
+     }).join('')},
+  {name: 'Civic relevance check', short: 'Relevance', why: 'src/relevance.py asks: does the post mention any civic concept at all, in English, Romanised Kannada or Kannada script (lexicon from the Alar dictionary)? If not, it is routed to Other / Low.',
+   body: d => shared('Same on both lines. English civic vocabulary + Romanised Kannada words and stems (neeru/neer, kasa, gundi, charandi…) + Kannada-script stems.',
+     '<div class="chips">' + (d.relevance_terms.length ? d.relevance_terms.map((w, i) => `<span class="chip en in" style="animation-delay:${i * 90}ms">${esc(w)}<b>civic</b></span>`).join('') : '<span class="chip">no civic term</span>') + `</div><span class="verdict ${d.relevance_terms.length ? 'ok' : 'no'} in" style="animation-delay:.4s">${d.relevance_terms.length ? 'Civic topic: continue' : 'Not civic: Other / Low'}</span>`)},
+  {name: 'Complaint or discussion?', short: 'Discussion', why: 'Mentioning a pothole is not the same as reporting one. src/classify/discussion_filter.py separates complaints from opinions, news and petitions, and is built never to remove a real complaint.',
+   body: d => { const q = d.discussion, pc = Math.round(q.p_complaint * 100);
+     return shared(`Guard first: posts with safety, disruption or report wording (“my area”, “since”, “3 days”, “please fix”) are always kept. Otherwise a TF-IDF classifier trained on 238 real Reddit posts scores how complaint-like it is; below ${Math.round(q.threshold * 100)}% (a zero-loss threshold with a safety margin) it counts as discussion.`,
+       `<dl class="kv"><dt>Guard words found</dt><dd>${q.guarded ? 'yes, always kept' : 'no'}</dd><dt>Complaint score</dt><dd>${pc}%</dd></dl><div class="gauge" aria-hidden="true"><u></u><i data-left="${pc}"></i></div><p class="note">Red zone = discussion (below ${Math.round(q.threshold * 100)}%).</p>` +
+       `<span class="verdict ${q.guarded || q.p_complaint >= q.threshold ? 'ok' : 'no'} in" style="animation-delay:.8s">${q.guarded ? 'Guarded complaint: continue' : q.p_complaint >= q.threshold ? 'Complaint: continue' : 'Discussion: Other / Low'}</span>`); }},
+  {name: 'Validity gate', short: 'Validity', why: 'src/validity.py decides what the dashboard shows: ok, needs review, or rejected (gibberish). It never deletes a row in predict.py.',
+   body: d => { const v = d.validity;
+     return shared('Too short or symbols only → rejected; no known word → needs review; safety posts always ok; posts of six words or fewer with department confidence under 40% → needs review.',
+       kv({Status: v.status, Reason: v.status_reason || 'none', 'Department confidence': v.confidence == null ? 'not computed' : (v.confidence * 100).toFixed(1) + '%'}) + `<span class="verdict ${v.status === 'ok' ? 'ok' : v.status === 'rejected' ? 'no' : 'mid'} in">${esc(v.status)}</span>`); }},
+  {name: 'Duplicates and the map', short: 'Duplicates', why: 'The dashboard compares the post with existing complaints. Different departments or different locations can never merge; matching issue types add +0.15.',
+   body: d => ['classical', 'transformer'].map(k => { const t = d[k];
+       return lane(k[0], k === 'classical' ? 'Classical line' : 'Transformer line', k === 'classical' ? 'TF-IDF cosine similarity, constraints, connected components (threshold 0.30).' : 'Centred MiniLM cosine similarity, same constraints (threshold 0.45).',
+         t.similar.length ? '<div class="rows">' + t.similar.map(s => `<div class="row in"><span>${esc(s[0])} · ${esc(s[2])}</span><div class="track"><div class="fill top" data-w="${(s[3] * 100).toFixed(1)}"></div></div><span>${(s[3] * 100).toFixed(0)}%</span></div><p class="note" style="margin:0 0 6px">“${esc(s[4])}…”</p>`).join('') + '</div>'
+           : `<p class="note">No similar complaint above the cut-off${t.final.department === 'Other' ? ' (routed to Other, so it is not grouped with civic reports)' : ''}.</p>`);
+     }).join('')},
+  {name: 'Final output', short: 'Output', why: 'What the dashboard shows and what predict.py writes. predict.py then applies the safety net (live wire, open manhole, fire, electrocution → High) and maps labels to the judges’ names from config/labels.json.',
+   body: d => ['classical', 'transformer'].map(k => { const f = d[k].final;
+       return lane(k[0], k === 'classical' ? 'Classical line (shipped default)' : 'Transformer line', 'Everything the earlier stations decided, in one record.',
+         '<div class="final">' + [['Department', f.department], ['Urgency', f.urgency], ['Location', f.location || 'none'], ['Issue type', f.issue_type || 'none'], ['Status', f.status], ['Discussion?', f.civic_discussion ? 'yes' : 'no']].map(([a, b], i) => `<div class="in" style="animation-delay:${i * 80}ms"><small>${a}</small><strong>${esc(b)}</strong></div>`).join('') + '</div>');
+     }).join('')}
+];
+
+const map = document.getElementById('map');
+const drawMap = () => {
+  const W = map.clientWidth, H = map.clientHeight, n = STAGES.length, padL = 24, padR = 24;
+  const x = i => padL + i * (W - padL - padR) / (n - 1);
+  const yc = 46, yt = 92, narrow = W < 700;
+  let s = `<line x1="${x(0)}" y1="${yc}" x2="${x(n - 1)}" y2="${yc}" stroke="#7fb43a" stroke-width="8" stroke-linecap="round"/>`;
+  s += `<line x1="${x(0)}" y1="${yt}" x2="${x(n - 1)}" y2="${yt}" stroke="#ff6f59" stroke-width="8" stroke-linecap="round"/>`;
+  STAGES.forEach((st, i) => {
+    const on = i === idx, past = i < idx;
+    [yc, yt].forEach(y => { s += `<circle cx="${x(i)}" cy="${y}" r="${on ? 11 : 8}" fill="${on ? '#00463c' : past ? 'var(--ink)' : 'var(--panel)'}" stroke="var(--ink)" stroke-width="2.5" style="cursor:pointer" data-i="${i}"/>`; });
+    if (!narrow || on) s += `<text x="${x(i)}" y="${narrow ? 146 : (i % 2 ? 146 : 22 + (i === 0 ? 0 : 0))}" text-anchor="middle" style="${on ? 'fill:var(--ink)' : ''}" data-i="${i}">${esc(narrow ? `${i + 1}. ${st.short}` : st.short)}</text>`;
+  });
+  s += `<rect x="${x(idx) - 15}" y="${(yc + yt) / 2 - 9}" width="30" height="18" rx="9" fill="#00463c"/>`;
+  map.innerHTML = s;
+};
+const mapObs = new ResizeObserver(drawMap);
+mapObs.observe(map);
+map.addEventListener('click', e => { const i = e.target.getAttribute('data-i'); if (i != null) go(+i); });
+
+const stage = document.getElementById('stage');
+const render = () => {
+  const st = STAGES[idx], d = DATA[sample];
+  stage.innerHTML = `<div class="shead"><span class="step">Stage ${idx + 1} of ${STAGES.length}</span><h2>${esc(st.name)}</h2></div><p class="why">${esc(st.why)}</p><div class="lanes">${st.body(d)}</div>` +
+    (idx === STAGES.length - 1 ? `<p class="foot">Replay of real runs (classical and transformer tracks, shipped models). Use the buttons, the stations on the map or the arrow keys; space plays or pauses.</p>` : '');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    stage.querySelectorAll('.fill[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
+    stage.querySelectorAll('.gauge i[data-left]').forEach(el => { el.style.left = `calc(${el.dataset.left}% - 2px)`; });
+  }));
+  drawMap();
+  start = performance.now();
+};
+const go = i => { idx = (i + STAGES.length) % STAGES.length; render(); };
+const loop = now => {
+  const t = Math.min(1, (now - start) / DUR);
+  document.getElementById('tick').style.width = (playing ? t * 100 : 0) + '%';
+  if (playing && t >= 1) { if (idx < STAGES.length - 1) go(idx + 1); else { playing = false; setPlay(); } }
+  raf = requestAnimationFrame(loop);
+};
+const setPlay = () => { document.getElementById('play').textContent = playing ? 'Pause' : 'Play'; start = performance.now(); };
+const pick = s => { sample = s; document.getElementById('s-pos').setAttribute('aria-pressed', s === 'positive'); document.getElementById('s-neg').setAttribute('aria-pressed', s === 'negative'); playing = true; setPlay(); go(0); };
+document.getElementById('s-pos').addEventListener('click', () => pick('positive'));
+document.getElementById('s-neg').addEventListener('click', () => pick('negative'));
+document.getElementById('prev').addEventListener('click', () => go(idx - 1));
+document.getElementById('next').addEventListener('click', () => go(idx + 1));
+document.getElementById('play').addEventListener('click', () => { if (!playing && idx === STAGES.length - 1) go(0); playing = !playing; setPlay(); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.key === 'ArrowRight') go(idx + 1); else if (e.key === 'ArrowLeft') go(idx - 1);
+  else if (e.key === ' ') { e.preventDefault(); playing = !playing; setPlay(); }
+});
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { playing = false; setPlay(); }
+render();
+raf = requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

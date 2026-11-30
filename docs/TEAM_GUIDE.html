@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workstream Team Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a reference document for five team members to learn and defend their workstream
+   IDEA a transit-authority staff handbook: one coloured line per workstream, stations = components
+   PICTURE the five-line route diagram at the top showing how the workstreams hand data to each other
+   COLOUR deep green #00463c header field, white text panels, one colour per workstream line
+   TYPE Inter Tight 800 for headings, Inter for body
+   LAYOUT laptop: header with the route diagram, sticky section links, one calm column per section; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--panel:light-dark(#f4f7f5,#17221e);--ink:light-dark(#12201b,#e8efe9);--soft:light-dark(#53645d,#a6b6ae);--line:light-dark(#dde5e0,#2a3a34);--green:#00463c;--w1:#2563eb;--w2:#9333ea;--w3:#d97706;--w4:#dc2626;--w5:#059669}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--green);color:#eef6f1;padding:28px max(5vw,16px) 22px}
+h1{font:800 clamp(30px,4.2vw,46px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:75ch;color:#cfe3da}
+.route{margin-top:18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.route a{display:block;color:#fff;text-decoration:none;border-radius:12px;padding:12px 14px;min-height:44px}
+.route a strong{display:block;font:700 17px "Inter Tight"}
+.route a span{font-size:14px;opacity:.9}
+.route a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:6px 18px;flex-wrap:wrap}
+nav a{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;padding:6px 0}
+nav a:hover{text-decoration:underline}
+main{max-width:980px;margin:0 auto;padding:10px max(4vw,16px) 60px}
+section.ws{border-top:6px solid var(--c);padding-top:18px;margin-top:40px}
+h2{font:800 clamp(26px,3.2vw,36px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h3{font:700 21px/1.2 "Inter Tight",sans-serif;margin:26px 0 8px}
+h4{font:700 17px/1.3 Inter;margin:18px 0 6px}
+.lead{font-size:18px;color:var(--soft);margin:0 0 14px}
+.owner{display:inline-block;background:var(--panel);border-left:5px solid var(--c);border-radius:8px;padding:8px 12px;margin:6px 0 4px;font-size:15px}
+.comp{background:var(--panel);border-radius:12px;padding:14px 16px;margin:12px 0}
+.comp h4{margin-top:0;color:var(--c)}
+.comp dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:8px 0 0}
+.comp dt{font-weight:600;color:var(--soft)}
+.comp dd{margin:0}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--line) 55%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pitch{border:2px solid var(--c);border-radius:12px;padding:12px 16px;margin:14px 0}
+.qa dt{font-weight:600;margin-top:10px}
+.qa dd{margin:2px 0 0;color:var(--soft)}
+ol,ul{padding-left:1.3em}
+li{margin:3px 0}
+.foot{color:var(--soft);font-size:14px;margin-top:40px}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.comp dl{grid-template-columns:minmax(0,1fr)}.comp dt{margin-top:6px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media print{:root{color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav{display:none}body{font-size:12.5px}header{padding:18px 20px}main{max-width:none;padding:0 6px}section.ws{margin-top:22px;break-before:page}section#shared{break-before:auto}.comp dl{grid-template-columns:max-content minmax(0,1fr)!important}.comp dt{margin-top:0!important}.comp dt,.comp dd,.pitch,tr,.qa dt,.qa dd,li{break-inside:avoid}.comp h4{break-after:avoid}.route{grid-template-columns:repeat(5,minmax(0,1fr))!important}h3,h4{break-after:avoid}@page{size:A4;margin:14mm 12mm}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Workstream team guide: how every part was built and why</h1>
+  <p>PS2 code-mixed civic complaint triage. One section per workstream, in the order data flows: each component with how it was built, how it works, what it is for, how it was measured, what was tried and dropped, and the questions judges are likely to ask.</p>
+  <div class="route">
+    <a href="#data" style="background:var(--w1)"><strong>1 · Data</strong><span>builds every dataset</span></a>
+    <a href="#normalisation" style="background:var(--w2)"><strong>2 · Normalisation</strong><span>cleans and tags words</span></a>
+    <a href="#extraction" style="background:var(--w3)"><strong>3 · Extraction</strong><span>where and what</span></a>
+    <a href="#classification" style="background:var(--w4)"><strong>4 · Classification</strong><span>department and urgency</span></a>
+    <a href="#dashboard" style="background:var(--w5)"><strong>5 · Dashboard</strong><span>duplicates, map, predict.py</span></a>
+  </div>
+</header>
+<nav class="scroll" aria-label="Sections"><a href="#shared">Shared basics</a><a href="#data">Data</a><a href="#normalisation">Normalisation</a><a href="#extraction">Extraction</a><a href="#classification">Classification</a><a href="#dashboard">Dashboard</a><a href="#numbers">Headline numbers</a></nav>
+<main>
+
+<section id="shared" class="ws" style="--c:var(--green)">
+  <h2>Shared basics everyone must know</h2>
+  <ul>
+    <li><b>The task:</b> read a Bengaluru civic complaint written in Kannada–English (Romanised or Kannada script), route it to one of 8 departments, give it an urgency, find its place and issue, and group duplicates.</li>
+    <li><b>Departments:</b> Roads · Water supply · Drainage · Electricity and streetlights · Garbage and sanitation · Traffic · Parks · Other. <b>Urgency:</b> High (safety risk or many people) · Medium (service down more than 2 days) · Low (minor, or not a complaint).</li>
+    <li><b>Two tracks for every task</b> (hackathon rule): a <b>classical</b> method (Modules 1–4: lexicons, regex, TF-IDF, logistic regression) and a <b>transformer</b> method (Module 5: MiniLM embeddings; mBERT fine-tuned as an experiment). The classical track is the shipped default.</li>
+    <li><b>One orchestrator:</b> <code>src/pipeline.py</code> → <code>triage(text, track)</code> runs: privacy → normalise → extract → classify → urgency rules → relevance → discussion filter → validity.</li>
+    <li><b>Honesty rules (AGENTS.md):</b> never train or tune on a test set; every reported number comes from a script; synthetic data is labelled as synthetic.</li>
+    <li><b>Seed 42 everywhere</b>; library versions and the MiniLM model revision are pinned; <code>python -m src.setup_models</code> rebuilds every model so a fresh clone gives identical outputs.</li>
+  </ul>
+</section>
+
+<section id="data" class="ws" style="--c:var(--w1)">
+  <h2>Workstream 1 — Data</h2>
+  <p class="lead">Every other workstream is only as good as its data. This stream built the training data, the test sets, the gold labels for the other streams, and the honesty checks.</p>
+  <p class="owner"><b>Owner must be able to explain:</b> why the data is synthetic, how leakage was prevented, why the real test set exists, and why the kappa is not reported.</p>
+
+  <h3>Why the data had to be built</h3>
+  <p>No public Kannada–English civic-complaint dataset exists (we searched: LinCE and GLUECoS have no Kannada–English; DravidianCodeMix and KanHope are movie and hope-speech comments). So we generated labelled synthetic data for training, and collected real posts for honest testing.</p>
+
+  <div class="comp"><h4>1. Annotation guide</h4><dl>
+    <dt>What</dt><dd><code>data/annotation_guide.md</code>: definitions of the 8 departments and 3 urgency levels with examples, plus tie-break rules.</dd>
+    <dt>Why</dt><dd>Everyone labels the same way; the urgency rules in WS4 are taken directly from it.</dd>
+    <dt>Key rules</dt><dd>Root cause wins (tree on a power line → Electricity); two issues → the more dangerous; sarcasm labelled by the real issue.</dd></dl></div>
+
+  <div class="comp"><h4>2. Template generator</h4><dl>
+    <dt>File</dt><dd><code>src/data_gen.py</code>, run by <code>python -m src.data_prep</code></dd>
+    <dt>How built</dt><dd>24 issue groups (department + urgency + issue), each with Kanglish sentence templates — <b>68 template strings</b> in total — with slots for a locality (44 places) and a landmark.</dd>
+    <dt>How it works</dt><dd>Post <i>n</i> takes group <i>n</i> mod 24, a random template and place; noise is injected: each word with known spelling variants is swapped 35% of the time (<i>neeru/neru</i>), 12% of posts are lower-cased, an emoji is appended; some posts get fake contact details that the privacy scrub then masks.</dd>
+    <dt>Output</dt><dd>1,000 posts, balanced (~125 per department, one third per urgency).</dd>
+    <dt>Weakness</dt><dd>Too regular: all 150 template test posts are ≥ 80% similar to a training post once place names are masked → 1.0 scores are inflated (proved by <code>src/eval_shift.py</code>).</dd></dl></div>
+
+  <div class="comp"><h4>3. Privacy scrub</h4><dl>
+    <dt>File</dt><dd><code>src/privacy.py</code> (tested by <code>tests/test_privacy.py</code>)</dd>
+    <dt>How it works</dt><dd>Three regexes run in order: e-mails → <code>&lt;EMAIL&gt;</code>, @handles (2–30 chars) → <code>&lt;USER&gt;</code>, Indian phone numbers (optional +91, 10 digits starting 6–9, with spaces/dashes) → <code>&lt;PHONE&gt;</code>.</dd>
+    <dt>Use</dt><dd>Applied to every dataset before storage and to every live post before any model sees it.</dd></dl></div>
+
+  <div class="comp"><h4>4. Gold sets for other streams</h4><dl>
+    <dt>BIO tags (WS3)</dt><dd>200 posts tagged <code>B-/I-LOCATION</code>, <code>LANDMARK</code>, <code>ISSUE</code>, built from the known slot positions → <code>data/processed/bio_tagged.jsonl</code>.</dd>
+    <dt>LID set (WS2)</dt><dd>100 posts, 1,121 words tagged en/kn/other → <code>lid_eval_100.jsonl</code>. Originally generated by the classical tagger itself (circular), so all 284 word types were reviewed and 62 wrong tags corrected; human-labelled CoLI data is now the main LID benchmark.</dd>
+    <dt>Splits</dt><dd>Stratified 70/15/15, seed 42 → <code>train.csv</code> 700 · <code>val.csv</code> 150 · <code>test.csv</code> 150.</dd>
+    <dt>Kappa</dt><dd>The generator simulates two annotators on 200 posts (marked <code>simulated_placeholder: true</code>) — <b>not reported</b> as a result.</dd></dl></div>
+
+  <div class="comp"><h4>5. Varied training posts (augmentation)</h4><dl>
+    <dt>Files</dt><dd><code>data/augment/aug_b1..b7.csv</code>, merged by <code>src/merge_augment.py</code></dd>
+    <dt>How built</dt><dd>336 LLM-written posts in 7 deliberate styles: short rants, long descriptive posts, Kannada script, typos/emoji, multi-issue and sarcasm, non-complaints, and Kannada digits/number words (<i>eradu, mooru dina</i>, ೩ ದಿನ).</dd>
+    <dt>Leak guard</dt><dd>Drops duplicates and anything ≥ 90% similar to a validation, test or real-test post (0 dropped). Tagged <code>source=synthetic_llm</code>.</dd>
+    <dt>Output</dt><dd><code>data/splits/train_aug.csv</code> — 1,036 rows, the training file the shipped models use.</dd>
+    <dt>Why</dt><dd>Breaks template regularity: template-trained models scored only 0.77 (department) and 0.65 (urgency) on these varied posts.</dd></dl></div>
+
+  <div class="comp"><h4>6. Real Reddit data</h4><dl>
+    <dt>Collection</dt><dd>3,196 posts from r/bangalore and r/Bengaluru (2023+) via the public Arctic Shift archive; <code>src/fetch_comments.py</code> added ~4,900 reply comments (no usernames stored, PII scrubbed, test threads excluded, ~1 request per 2.5 s).</dd>
+    <dt>Selection</dt><dd><code>src/build_label_sheet.py</code>: title + body if ≤ 60 words else title; ranked by complaint-likeness; 15% off-topic kept on purpose. <code>src/build_real_sets.py</code>: <b>thread-disjoint</b> split so a post and its replies never sit in both test and training.</dd>
+    <dt>Result</dt><dd>300-post real test set (<code>test_real_llm.csv</code>) and 300 real training posts (silver set for the discussion filter). 55% of real posts are non-complaints; only 13 of the first 160 are code-mixed.</dd>
+    <dt>Labels</dt><dd>LLM labels (disclosed). <code>src/label_tools.py</code> builds an Excel sheet with dropdowns for human labels → real kappa; <code>src/check_real.py</code> validates columns, labels and PII.</dd></dl></div>
+
+  <div class="comp"><h4>7. External resources</h4><dl>
+    <dt>CoLI-Kanglish</dt><dd>ICON 2022 shared task, ~19k human-labelled Roman-script Kannada/English words (MIT mirror) → trains and tests WS2 language ID.</dd>
+    <dt>Alar dictionary</dt><dd>V. Krishna's open Kannada–English dictionary (ODbL) → 37 verified Kannada civic words with Romanised spellings (WS4 relevance). Automatic extraction was tried first and dropped: definitions were too descriptive and noisy.</dd>
+    <dt>Gazetteer</dt><dd>44 Bengaluru localities with lat/lon and spelling aliases → WS3 and the map.</dd></dl></div>
+
+  <div class="pitch"><b>2-minute pitch:</b> No Kannada–English civic dataset exists, so we generated 1,000 template posts with realistic noise, then proved they were too easy (template overlap gives 1.0). We added 336 varied posts with a leak guard, and built a 300-post real Reddit test set, thread-disjoint and PII-scrubbed, so every headline number comes from real citizen posts. We also brought in human-labelled CoLI words and the Alar dictionary.</div>
+  <h4>Likely questions</h4>
+  <dl class="qa">
+    <dt>Isn't synthetic data cheating?</dt><dd>It's disclosed and used only for training; we evaluate on 300 real posts and show the gap (1.00 on templates vs ~0.69 real).</dd>
+    <dt>How did you avoid leakage?</dt><dd>Fixed seed splits, a ≥ 90% similarity guard on augmentation, and a thread-disjoint real split.</dd>
+    <dt>Who labelled the real posts?</dt><dd>An LLM, disclosed; the human labelling tool is ready and would give real kappa.</dd>
+    <dt>Why is kappa simulated?</dt><dd>It came from the generator; we do not report it as a result.</dd>
+  </dl>
+</section>
+
+<section id="normalisation" class="ws" style="--c:var(--w2)">
+  <h2>Workstream 2 — Normalisation</h2>
+  <p class="lead">Turns messy code-mixed text into one clean form the classifier understands, and tags every word's language.</p>
+  <p class="owner"><b>Owner must be able to explain:</b> the order of the language-ID checks, why the CoLI model replaced the heuristic, and how Kannada script is handled.</p>
+
+  <div class="comp"><h4>1. Kannada script → Roman transliterator</h4><dl>
+    <dt>File</dt><dd><code>src/normalise/kannada_translit.py</code> (<code>to_roman</code>)</dd>
+    <dt>How built</dt><dd>Hand-written Unicode tables: vowels, vowel signs, consonants (with nukta forms), virama, anusvara, visarga, and Kannada digits ೦–೯.</dd>
+    <dt>How it works</dt><dd>Consonant + vowel sign → syllable; a bare consonant gets the inherent "a"; virama removes it; the nasal becomes "m" before p/b/m (ತುಂಬಾ → tumbaa); digits → 0–9. Text without Kannada characters is returned unchanged.</dd>
+    <dt>Why</dt><dd>The original normaliser silently dropped Kannada-script words, so <span>೩ ದಿನದಿಂದ ನೀರಿಲ್ಲ</span> became Other / Low. Now it becomes "3 dinadinda neerilla" → Water supply / Medium.</dd></dl></div>
+
+  <div class="comp"><h4>2. Tokens, placeholders and punctuation</h4><dl>
+    <dt>How it works</dt><dd>Split on spaces; <code>&lt;USER&gt;/&lt;PHONE&gt;/&lt;EMAIL&gt;</code> are kept and tagged other; leading/trailing punctuation is stripped; symbol-only tokens (emoji) are tagged other.</dd></dl></div>
+
+  <div class="comp"><h4>3. Spelling repair</h4><dl>
+    <dt>How built</dt><dd>A frequency dictionary of 241 English civic words plus the Kannada slang words (key words such as <i>pothole, neeru, hatra</i> weighted higher).</dd>
+    <dt>How it works</dt><dd>A word longer than 4 letters that isn't known is replaced by the closest known word within edit distance 2, highest frequency first (<i>pothol</i> → pothole). Words of 4 letters or fewer are never changed — this fixed a real bug where "call" became "wall".</dd></dl></div>
+
+  <div class="comp"><h4>4. Word-level language ID (the core of this stream)</h4><dl>
+    <dt>File</dt><dd><code>identify_word_lang</code> in <code>src/normalise/classical.py</code></dd>
+    <dt>Order of checks</dt><dd><ol><li>No letters, or a placeholder → <b>other</b></li><li>In the Kannada slang lexicon (64 words: <i>hatra, illa, neeru, aaytu, gundi…</i>) → <b>kn</b></li><li>≤ 2 letters or no vowel (<i>jj, xyz, hmm</i>) → <b>other</b></li><li><b>Char n-gram model trained on human-labelled CoLI-Kanglish</b> → en/kn</li><li>Fallback if the model file is missing: English vocabulary → en, else char-trigram likelihood (Kannada vs English) </li></ol></dd>
+    <dt>The CoLI model</dt><dd>TF-IDF over character 1–5-grams + logistic regression (C=4), trained on 10,995 en/kn words → <code>models/lid_coli.pkl</code> (built by <code>src/eval_coli.py</code>).</dd>
+    <dt>Why it replaced the heuristic</dt><dd>On 4,007 human-labelled test words the original heuristic scored <b>0.601</b>; the trained model scores <b>0.939</b>. Our own synthetic answer key had flattered the heuristic (0.905).</dd>
+    <dt>Known errors</dt><dd>Unknown short English words can be tagged kn (<i>skid</i>); place names follow Kannada spelling patterns.</dd></dl></div>
+
+  <div class="comp"><h4>5. Slang gloss and script view</h4><dl>
+    <dt>How it works</dt><dd>Each slang word maps to an English gloss and a Kannada spelling: <i>hatra</i> → "near" / ಹತ್ತಿರ, <i>aaytu</i> → "happened" / ಆಯಿತು, <i>illa</i> → "no" / ಇಲ್ಲ.</dd>
+    <dt>Outputs</dt><dd><code>text_clean</code> (one language, fed to the classifier), <code>lang_tags</code> (shown on the dashboard), <code>kannada_translit</code> (Kannada-script view on the dashboard).</dd></dl></div>
+
+  <div class="comp"><h4>6. Transformer track</h4><dl>
+    <dt>File</dt><dd><code>src/normalise/transformer.py</code></dd>
+    <dt>How it works</dt><dd>Same steps 1–3 and 5; for language ID each word is turned into a MiniLM token vector (pure NumPy backend) and a logistic-regression head predicts en/kn. The head is trained on the classical tagger's tags (silver labels), so it inherits its errors; if the head file is missing it falls back to the classical tagger.</dd>
+    <dt>Result</dt><dd>0.451 on CoLI (it over-predicts Kannada) and 0.658 on our LID set — a clear win for the classical track.</dd></dl></div>
+
+  <h4>Metrics</h4>
+  <div class="scroll"><table><thead><tr><th>Benchmark</th><th>Classical</th><th>Transformer</th></tr></thead><tbody>
+    <tr><td>CoLI-Kanglish, 4,007 human-labelled words</td><td class="n">0.939</td><td class="n">0.451</td></tr>
+    <tr><td>Original heuristic on the same words</td><td class="n">0.601</td><td class="n">—</td></tr>
+    <tr><td>Our 100-post LID set (1,121 words)</td><td class="n">0.924</td><td class="n">0.658</td></tr>
+  </tbody></table></div>
+  <div class="pitch"><b>2-minute pitch:</b> Kanglish has no fixed spelling, so we normalise in layers: Kannada script is transliterated, slang is glossed into English for the classifier, and each word gets a language tag. Measured on human-labelled CoLI-Kanglish data, our first heuristic was only 60% right, so we trained a character n-gram model on the human labels and reached 94%, while the MiniLM tagger reached 45%.</div>
+  <h4>Likely questions</h4>
+  <dl class="qa">
+    <dt>Why do character n-grams work?</dt><dd>Spellings vary (hatra/hatira/htra) but share sub-word pieces; character n-grams capture them, whole-word models don't.</dd>
+    <dt>Why is the transformer worse?</dt><dd>MiniLM is English-only and its head learns from silver tags, so it can't beat the tagger that taught it.</dd>
+    <dt>What about Kannada script?</dt><dd>Transliterated first; digits become 0–9; tests guard it.</dd>
+  </dl>
+</section>
+
+<section id="extraction" class="ws" style="--c:var(--w3)">
+  <h2>Workstream 3 — Extraction</h2>
+  <p class="lead">Finds where the problem is and what it is. These fields put complaints on the map and decide which reports are duplicates.</p>
+  <p class="owner"><b>Owner must be able to explain:</b> the gazetteer and fallback order, how BIO tagging works, and why the classical extractor wins.</p>
+
+  <div class="comp"><h4>1. Gazetteer lookup (location)</h4><dl>
+    <dt>File</dt><dd><code>data/gazetteer.csv</code> + <code>src/extract/classical.py</code></dd>
+    <dt>How built</dt><dd>44 Bengaluru localities with latitude, longitude and spelling aliases (<i>silk board | silkboard | silk brd</i>).</dd>
+    <dt>How it works</dt><dd>Lower-cased text is searched for every alias as a whole word; the first match gives the canonical name.</dd></dl></div>
+  <div class="comp"><h4>2. Regex fallback (location)</h4><dl>
+    <dt>How it works</dt><dd>If the gazetteer finds nothing: "near &lt;Capitalised Words&gt;" or "&lt;Capitalised Words&gt; hatra/alli/pakka" → location (e.g. "near Hosa Road"). Such places have no coordinates, so they are not drawn on the map.</dd></dl></div>
+  <div class="comp"><h4>3. Landmark patterns</h4><dl>
+    <dt>How it works</dt><dd>A regex list: bus stop, flyover, metro station, signal, circle, cross, main road, temple, school, hospital, market, bridge, underpass, park gate, junction, water tank.</dd></dl></div>
+  <div class="comp"><h4>4. Issue phrase matcher</h4><dl>
+    <dt>How built</dt><dd>61 ordered phrase → canonical-issue pairs, specific phrases first (<i>manhole lid broken</i> → open manhole, before <i>manhole</i>).</dd>
+    <dt>How it works</dt><dd>The first phrase found in the text gives the issue type.</dd></dl></div>
+  <div class="comp"><h4>5. Transformer track: BIO tagger</h4><dl>
+    <dt>File</dt><dd><code>src/extract/transformer.py</code> (model <code>models/ner_transformer.pkl</code>)</dd>
+    <dt>How built</dt><dd>Each token's MiniLM vector → logistic regression predicting B-/I-/O tags for LOCATION, LANDMARK, ISSUE; trained on the 200 BIO-tagged posts.</dd>
+    <dt>How it works</dt><dd>Tag every token, then join consecutive B/I tokens into spans. Falls back to the classical extractor if the model file is missing.</dd>
+    <dt>Weakness</dt><dd>Too little training data: it often tags the wrong word (e.g. "Silk" as the issue).</dd></dl></div>
+  <h4>Where the outputs go</h4>
+  <ul><li><b>location</b> → map coordinates; duplicate grouping (different locations never merge)</li><li><b>issue_type</b> → duplicate grouping (+0.15 similarity when equal); map popups</li><li><b>landmark</b> → dashboard display</li></ul>
+  <h4>Metrics (BIO-tagged split)</h4>
+  <div class="scroll"><table><thead><tr><th>Track</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+    <tr><td>Classical</td><td class="n">0.674</td><td class="n">0.750</td><td class="n">0.710</td></tr>
+    <tr><td>Transformer</td><td class="n">0.250</td><td class="n">0.089</td><td class="n">0.131</td></tr>
+  </tbody></table></div>
+  <div class="pitch"><b>2-minute pitch:</b> Place names in Bengaluru are a closed set with known spellings, so a gazetteer with aliases plus a regex fallback beats a learned tagger trained on only 200 examples: F1 0.71 against 0.13. Locations feed the map and stop unrelated complaints from being merged; issue types help group true duplicates.</div>
+  <h4>Likely questions</h4>
+  <dl class="qa">
+    <dt>What if a place isn't in the gazetteer?</dt><dd>The regex fallback still extracts it, but it can't be mapped; expanding the gazetteer is the next step.</dd>
+    <dt>Why is the transformer so weak?</dt><dd>200 training posts and an English model; a gazetteer encodes exactly the knowledge needed.</dd>
+  </dl>
+</section>
+
+<section id="classification" class="ws" style="--c:var(--w4)">
+  <h2>Workstream 4 — Classification and the decision layer</h2>
+  <p class="lead">Decides the department and urgency, then checks that decision against evidence, and refuses to route posts that are not complaints.</p>
+  <p class="owner"><b>Owner must be able to explain:</b> both models, why the urgency rules exist, why label-shift was dropped, and how complaints are protected from the filters.</p>
+
+  <div class="comp"><h4>1. Classical classifier (shipped)</h4><dl>
+    <dt>File</dt><dd><code>src/classify/classical.py</code>, trained by <code>src/classify/train_eval.py</code></dd>
+    <dt>Features</dt><dd>Word 1–2-gram TF-IDF (min_df 2, sublinear) + character 2–5-gram TF-IDF on <code>text_clean</code> — about 10,500 features.</dd>
+    <dt>Model</dt><dd>Four candidates (logistic regression C=1 and C=3, LinearSVC C=0.5 and C=1, all class-balanced), the best on validation macro-F1 is kept — logistic regression C=1 for both department and urgency.</dd>
+    <dt>Training data</dt><dd><code>train_aug.csv</code>, 1,036 rows.</dd></dl></div>
+  <div class="comp"><h4>2. Transformer classifier</h4><dl>
+    <dt>File</dt><dd><code>src/classify/transformer.py</code></dd>
+    <dt>How it works</dt><dd>MiniLM (all-MiniLM-L6-v2, pinned revision) turns the cleaned text into one 384-number sentence vector; an MLP (128 hidden units, early stopping) predicts department and urgency.</dd>
+    <dt>mBERT experiment</dt><dd><code>src/classify/finetune.py</code> fine-tuned multilingual BERT end-to-end on CPU: 1.00 on templates but 0.53 (department) and 0.51 (urgency) on real posts — it memorises templates, so it is not shipped.</dd></dl></div>
+  <div class="comp"><h4>3. Urgency evidence rules</h4><dl>
+    <dt>File</dt><dd><code>src/classify/urgency_rules.py</code></dd>
+    <dt>Why</dt><dd>Training data is balanced (one third High) but real posts are mostly Low; both models predicted High about four times too often (real urgency accuracy 0.46).</dd>
+    <dt>How it works</dt><dd>High is kept only if the text has safety evidence (live wire, manhole, fell, flood, accident, sparking, <i>bidd…</i>, gridlock, sewage mix, urgent…); Medium only with disruption evidence (no water, power cut, since, <i>n</i> days, <i>dina, vaara, tingal</i>, fused <i>…illa</i>). Otherwise it is downgraded. It never upgrades.</dd>
+    <dt>Result</dt><dd>Real urgency 0.46 → 0.65 / 0.67 with template accuracy almost unchanged. Gaps were found on validation data only, never the test sets.</dd></dl></div>
+  <div class="comp"><h4>4. Label-shift correction (tried, dropped)</h4><dl>
+    <dt>What</dt><dd><code>src/classify/prior_shift.py</code>: EM (Saerens et al. 2002) estimates real class priors from 2,713 unlabelled real posts and reweights predictions.</dd>
+    <dt>Why dropped</dt><dd>Miscalibrated probabilities made EM collapse towards "Other"; even dampened, classical department accuracy fell 0.66 → 0.49. Kept off (<code>PRIOR_SHIFT=1</code> enables it for the ablation).</dd></dl></div>
+  <div class="comp"><h4>5. Civic relevance check</h4><dl>
+    <dt>File</dt><dd><code>src/relevance.py</code></dd>
+    <dt>How it works</dt><dd>A post is civic if it contains any civic term: the English list plus extra vocabulary (gutter, zebra crossing, speed breaker…), Romanised Kannada words and stems (<i>neeru/neer, kasa, gundi, charandi</i>), or Kannada-script stems from the Alar lexicon — or safety evidence. Stems match fused words (ನೀರಿಲ್ಲ → ನೀರ); English look-alikes are excluded (<i>male</i>, Kannada for rain).</dd>
+    <dt>Effect</dt><dd>No civic term → Other / Low. Catches off-topic posts (pets, food, politics).</dd></dl></div>
+  <div class="comp"><h4>6. Complaint-vs-discussion filter</h4><dl>
+    <dt>File</dt><dd><code>src/classify/discussion_filter.py</code> (shipped copy in <code>data/shipped_models/</code>)</dd>
+    <dt>How built</dt><dd>TF-IDF (word + char) + class-balanced logistic regression trained on 238 real posts that mention civic topics (92 complaints, 146 discussions).</dd>
+    <dt>Protection</dt><dd>Threshold = the largest value that removed <b>zero</b> complaints in 5-fold cross-validation, minus a 0.05 margin (0.28); hard guards keep any post with safety, disruption or report wording (my area, since, 3 days, please fix, complained, 1533…).</dd>
+    <dt>Effect</dt><dd>Opinions, news and petitions that mention civic topics → Other / Low.</dd></dl></div>
+  <div class="comp"><h4>7. Validity gate</h4><dl>
+    <dt>File</dt><dd><code>src/validity.py</code></dd>
+    <dt>How it works</dt><dd>(1) fewer than 4 letters, mostly symbols, or 1–2 distinct letters → <b>rejected</b>; (2) no known word → <b>needs review</b>; safety posts always <b>ok</b>; (3) posts of 6 words or fewer with department confidence below 0.40 → <b>needs review</b>.</dd>
+    <dt>Use</dt><dd>Status banner on the dashboard; in predict.py rejected rows become Other / Low (never dropped).</dd></dl></div>
+
+  <h4>Metrics</h4>
+  <div class="scroll"><table><thead><tr><th>Measurement</th><th>Classical</th><th>Transformer</th></tr></thead><tbody>
+    <tr><td>Template test, department / urgency macro-F1</td><td class="n">1.000 / 0.987</td><td class="n">0.966 / 0.960</td></tr>
+    <tr><td>Real posts (300), department, full pipeline</td><td class="n">0.690</td><td class="n">0.667</td></tr>
+    <tr><td>Real posts (300), urgency, full pipeline</td><td class="n">0.677</td><td class="n">0.690</td></tr>
+    <tr><td>Real urgency without evidence rules</td><td class="n">0.46</td><td class="n">0.46</td></tr>
+    <tr><td>Real complaints removed by relevance + discussion filter</td><td class="n">1 / 135</td><td class="n">1 / 135</td></tr>
+    <tr><td>Template-trained, department on varied posts</td><td class="n">0.77</td><td class="n">0.74</td></tr>
+  </tbody></table></div>
+  <div class="pitch"><b>2-minute pitch:</b> TF-IDF with character n-grams and logistic regression is our best router; MiniLM is close on real civic posts, and fine-tuned mBERT memorises templates. On real posts the models over-predicted High, so evidence rules from our annotation guide lifted urgency from 0.46 to 0.65. Over half of real posts aren't complaints, so a civic-word check and a cautious complaint-vs-discussion classifier set them aside, raising department accuracy from 0.64 to 0.69 while removing only one real complaint in 135.</div>
+  <h4>Likely questions</h4>
+  <dl class="qa">
+    <dt>Why does classical beat transformer?</dt><dd>Small data, strong keywords, Romanised Kannada unseen by an English model; character n-grams handle spelling variants.</dd>
+    <dt>Aren't rules a hack?</dt><dd>They encode the guide's own definitions and were checked on validation only; learning urgency from human-labelled real posts is the next step.</dd>
+    <dt>Can the filters delete real complaints?</dt><dd>Designed not to: zero-loss threshold plus margin, hard guards; measured 0 lost on synthetic sets and 1 of 135 on real posts.</dd>
+    <dt>What still fails?</dt><dd>Opinions written like reports, root-cause cases (drain overflow causing a jam → Traffic), and short real complaints the classifier calls Other.</dd>
+  </dl>
+</section>
+
+<section id="dashboard" class="ws" style="--c:var(--w5)">
+  <h2>Workstream 5 — Duplicates, dashboard and batch prediction</h2>
+  <p class="lead">Turns individual predictions into something staff can act on, and produces the file judges score.</p>
+  <p class="owner"><b>Owner must be able to explain:</b> how duplicates are grouped, what each endpoint and tab does, and why predict.py never crashes.</p>
+
+  <div class="comp"><h4>1. Duplicate grouping</h4><dl>
+    <dt>Files</dt><dd><code>src/dedupe/classical.py</code>, <code>transformer.py</code>; tuned by <code>src/dedupe/eval_dedupe.py</code></dd>
+    <dt>How it works</dt><dd>Similarity matrix (TF-IDF cosine, or MiniLM cosine after centring — unrelated posts otherwise score about 0.78) → set to 0 if departments differ or both locations exist and differ → +0.15 if issue types match → connected components above the threshold give <code>cluster_id</code>.</dd>
+    <dt>How tuned</dt><dd>Thresholds (0.30 classical, 0.45 transformer) chosen on training data using predicted metadata, measured once on 300 held-out posts with 27 true pairs.</dd>
+    <dt>Result</dt><dd>Pairwise F1 0.23 → <b>0.667</b> classical and 0.001 → <b>0.583</b> transformer.</dd></dl></div>
+  <div class="comp"><h4>2. FastAPI backend</h4><dl>
+    <dt>File</dt><dd><code>app/api.py</code>, served by uvicorn on port 8000</dd>
+    <dt>Endpoints</dt><dd><code>POST /triage</code> — runs the pipeline on one post, skips duplicate search for rejected posts, returns up to 5 similar complaints · <code>GET /complaints</code> — held-out posts with model predictions (gold kept as <code>gold_*</code>) and coordinates · <code>GET /clusters</code> — grouped by cluster, sorted by urgency then size · <code>GET /results</code> — real-post results first, then synthetic tables.</dd></dl></div>
+  <div class="comp"><h4>3. Front end</h4><dl>
+    <dt>Files</dt><dd><code>app/static/index.html</code>, <code>app.js</code>, <code>styles.css</code> (plain JS + Leaflet, no build step)</dd>
+    <dt>Tabs</dt><dd><b>Triage</b> — type a post, see department, urgency, location, language tags, Kannada view, similar complaints, and a banner for rejected / needs-review · <b>Map &amp; clusters</b> — one bubble per locality (size = complaints, colour = most urgent), rich popup listing every issue group, unlocated items listed but not plotted · <b>Model results</b> — the evaluation tables.</dd>
+    <dt>Safety</dt><dd>All user text is HTML-escaped before display.</dd></dl></div>
+  <div class="comp"><h4>4. Batch prediction for the hidden test</h4><dl>
+    <dt>File</dt><dd><code>predict.py</code> + <code>config/labels.json</code></dd>
+    <dt>Steps</dt><dd><ol><li>Read CSV/TSV in UTF-8, UTF-8-BOM or cp1252; detect the text and id columns automatically</li><li>Each row through <code>triage()</code> in its own error handler → failures become Other / Low</li><li>Rejected (gibberish) → Other / Low; no row is ever dropped</li><li>Duplicate clustering (falls back safely)</li><li><b>Safety net:</b> live wire, open manhole, fire, electrocution → High</li><li>Label mapping to the judges' names and column order from <code>config/labels.json</code></li><li>Write <code>post_id, department, urgency, location, issue_type, cluster_id</code></li></ol></dd></dl></div>
+  <div class="comp"><h4>5. Launch, setup and tests</h4><dl>
+    <dt>start_project.bat</dt><dd>Checks Python (warns if not 3.14), installs exact <code>requirements.txt</code> if libraries are missing, runs <code>src/setup_models.py</code> if any model is missing (about 30 minutes, once), starts the server and opens the browser.</dd>
+    <dt>setup_models</dt><dd>Builds, in order: CoLI LID → transformer LID head → transformer BIO tagger → both classifiers → discussion filter (or the shipped copy). Verified: a fresh clone gives byte-identical predictions.</dd>
+    <dt>Tests</dt><dd>22 tests in <code>tests/</code>: privacy, API, predict robustness (odd columns, bad rows, safety net, label mapping), validity, Kannada script, relevance.</dd></dl></div>
+  <div class="pitch"><b>2-minute pitch:</b> Staff need a worklist, not raw predictions. We group duplicates with similarity plus hard constraints, which lifted F1 from 0.23 to 0.67, and show them as one bubble per locality, coloured by the most urgent complaint. predict.py is built for an unknown file: it detects columns, never crashes or drops a row, forces life-safety posts to High, and maps labels to the judges' format from a config file.</div>
+  <h4>Likely questions</h4>
+  <dl class="qa">
+    <dt>What if the judges' labels differ from ours?</dt><dd>Edit <code>config/labels.json</code>; no code change.</dd>
+    <dt>Is the map showing gold labels?</dt><dd>No — model predictions; gold labels are kept separately for comparison.</dd>
+    <dt>What if the Wi-Fi fails?</dt><dd>Map tiles need internet; the demo video is the backup, and predict.py works offline once models are built.</dd>
+  </dl>
+</section>
+
+<section id="numbers" class="ws" style="--c:var(--green)">
+  <h2>Headline numbers (all from scripts in the repo)</h2>
+  <div class="scroll"><table><thead><tr><th>What</th><th>Classical</th><th>Transformer</th><th>Script</th></tr></thead><tbody>
+    <tr><td>Real posts: department</td><td class="n">0.690</td><td class="n">0.667</td><td><code>src.eval_relevance</code></td></tr>
+    <tr><td>Real posts: urgency</td><td class="n">0.677</td><td class="n">0.690</td><td><code>src.eval_relevance</code></td></tr>
+    <tr><td>Language ID on human labels (CoLI)</td><td class="n">0.939</td><td class="n">0.451</td><td><code>src.eval_coli</code></td></tr>
+    <tr><td>Extraction span F1</td><td class="n">0.710</td><td class="n">0.131</td><td><code>eval.evaluate</code></td></tr>
+    <tr><td>Duplicate grouping F1</td><td class="n">0.667</td><td class="n">0.583</td><td><code>src.dedupe.eval_dedupe</code></td></tr>
+    <tr><td>Template test department macro-F1</td><td class="n">1.000</td><td class="n">0.966</td><td><code>eval.evaluate</code></td></tr>
+  </tbody></table></div>
+  <p class="foot">Real-post labels are LLM labels pending human verification. Full detail: README.md, docs/WORKFLOW.md and the animated walkthrough.</p>
+</section>
+</main>
+</body>
+</html>

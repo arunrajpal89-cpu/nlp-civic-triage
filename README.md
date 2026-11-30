@@ -52,7 +52,7 @@ MiniLM revision keep everything else identical).
 
 | Set | Size | Source | Use |
 | :--- | ---: | :--- | :--- |
-| Template posts | 1,000 | `src/data_gen.py` — ~160 hand-written Kannada–English templates × 44 localities | train 700 / val 150 / test 150 |
+| Template posts | 1,000 | `src/data_gen.py` — 68 hand-written Kannada–English templates in 24 issue groups × 44 localities | train 700 / val 150 / test 150 |
 | Varied LLM posts | 300 | `data/augment/aug_b1..b6.csv` — 6 style batches (short rants, long posts, Kannada script, typos/emoji, multi-issue/sarcasm, non-complaints) | added to training → `train_aug.csv` (1,000 rows) |
 | Real Reddit posts | 300 test + 300 training | r/bangalore + r/Bengaluru via the public Arctic Shift archive (2023+), short posts and comments, PII scrubbed | **real-world test set** and discussion-filter training (`data/real/`) |
 | Gazetteer | 44 places | `data/gazetteer.csv` | extraction + map |
