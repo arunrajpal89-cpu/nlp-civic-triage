@@ -259,3 +259,67 @@ textarea {
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .mp-more { text-align: center; font-size: 0.75rem; color: #7a8596; padding: 2px 0 4px; }
 .mp-foot { font-size: 0.7rem; color: #7a8596; padding: 6px 14px 9px; border-top: 1px solid #eef1f5; }
+
+
+/* ---------- Reply, Priority Hierarchy, and Admin Review ---------- */
+.rule2-options { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0 4px; font-size: 0.84rem; color: var(--muted); }
+.rule2-options label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.reply-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.style-pill {
+  font-size: 0.76rem; font-weight: 600; color: var(--accent);
+  background: #edf3fa; border: 1px solid #c5d6ea; border-radius: 999px; padding: 3px 10px;
+}
+.reply-box {
+  margin: 0; padding: 14px 16px; background: var(--surface-subtle);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 0.94rem; line-height: 1.55; color: var(--text);
+}
+
+.hierarchy-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.hier-pill {
+  font-size: 0.78rem; padding: 4px 10px; border-radius: var(--radius);
+  background: var(--surface-subtle); border: 1px solid var(--border); color: var(--text);
+}
+.hier-pill b { color: var(--accent); margin-right: 3px; }
+
+.issue-hierarchy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.issue-sublist { margin: 8px 0 0; padding-left: 16px; font-size: 0.78rem; color: var(--muted); }
+.issue-sublist li { margin-bottom: 3px; }
+
+.admin-review-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.review-item {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 14px; background: var(--surface-subtle);
+}
+.review-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.review-text { margin: 0 0 8px; font-size: 0.88rem; }
+.review-cands { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.review-actions select { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+
+/* ---------- Locality Hotspots & Issue Blocks ---------- */
+.hotspot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.hotspot-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.hotspot-item.hotspot-high { border-top-color: var(--high); }
+.hotspot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hotspot-item strong { font-size: 0.96rem; color: var(--text); }
+.hotspot-item span { font-size: 0.84rem; color: var(--text); }
+.hotspot-item small { font-size: 0.78rem; color: var(--muted); }

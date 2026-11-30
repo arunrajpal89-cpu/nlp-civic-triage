@@ -133,7 +133,8 @@ def apply_safety_net(texts: list[str], out_rows: list[dict[str, object]]) -> int
 
 
 def predict_file(input_path: str, output_path: str, track: str = "classical",
-                 text_col: str | None = None, id_col: str | None = None) -> int:
+                 text_col: str | None = None, id_col: str | None = None,
+                 with_reply: bool = False) -> int:
     """Run triage + duplicate clustering on an input CSV and write predictions."""
     set_seed()
     rows = read_rows_robust(input_path)
@@ -181,6 +182,21 @@ def predict_file(input_path: str, output_path: str, track: str = "classical",
     # ---- SAFETY NET: final override, right before writing ----
     overridden = apply_safety_net(texts, out_rows)
     final_rows, final_cols = apply_label_config(out_rows, load_label_config())
+    if with_reply:
+        from src.reply import classical as cls_reply
+        from src.reply import transformer as trn_reply
+
+        rep_mod = trn_reply if track == "transformer" else cls_reply
+        for text, raw_row, out_row in zip(texts, records, final_rows):
+            try:
+                triage_res = triage(text, track=track, post_id=str(raw_row["post_id"]))
+                triage_res["department"] = raw_row["department"]
+                triage_res["urgency"] = out_row.get("urgency", raw_row["urgency"])
+                out_row["reply"] = rep_mod.reply(text, triage_res, post_id=str(raw_row["post_id"]))["reply"]
+            except Exception:
+                out_row["reply"] = ""
+        if "reply" not in final_cols:
+            final_cols = [*final_cols, "reply"]
     write_csv_rows(output_path, final_rows, final_cols)
 
     matched = sum(bool(SAFETY_RE.search(t)) for t in texts)
@@ -196,10 +212,11 @@ def main() -> None:
     parser.add_argument("--track", choices=["classical", "transformer"], default="classical")
     parser.add_argument("--text-col", help="Name of the text column (auto-detected if omitted)")
     parser.add_argument("--id-col", help="Name of the id column (auto-detected if omitted)")
+    parser.add_argument("--with-reply", action="store_true", help="Append a drafted citizen reply column")
     args = parser.parse_args()
 
     n = predict_file(args.input, args.output, track=args.track,
-                     text_col=args.text_col, id_col=args.id_col)
+                     text_col=args.text_col, id_col=args.id_col, with_reply=args.with_reply)
     print(f"Wrote {n} predictions ({args.track} track) to {args.output}")
 
 

@@ -22,7 +22,13 @@ def relevance_enabled() -> bool:
     return os.environ.get("RELEVANCE", "1") != "0"
 
 
-def triage(text: str, track: str = "classical", cluster_id: int = 0) -> dict[str, Any]:
+def reply_enabled() -> bool:
+    import os
+
+    return os.environ.get("REPLY", "0") == "1"
+
+
+def triage(text: str, track: str = "classical", cluster_id: int = 0, post_id: str = "") -> dict[str, Any]:
     """Run privacy scrub -> normalise -> extract -> classify on a single post."""
     scrubbed = scrub_pii(text)
     if track == "transformer":
@@ -46,7 +52,7 @@ def triage(text: str, track: str = "classical", cluster_id: int = 0) -> dict[str
     if discussion:
         clf = {**clf, "department": "Other", "urgency": "Low"}
 
-    return {
+    result: dict[str, Any] = {
         "civic_relevant": relevant,
         "civic_discussion": bool(discussion),
         "civic_terms": terms,
@@ -62,3 +68,12 @@ def triage(text: str, track: str = "classical", cluster_id: int = 0) -> dict[str
         "cluster_id": cluster_id,
         **check_validity(scrubbed),   # status / status_reason / confidence
     }
+    if reply_enabled():
+        from src.reply import classical as cls_reply
+        from src.reply import transformer as trn_reply
+
+        rep_mod = trn_reply if track == "transformer" else cls_reply
+        rep = rep_mod.reply(scrubbed, result, post_id=post_id)
+        result["reply"] = rep["reply"]
+        result["reply_style"] = rep["reply_style"]
+    return result

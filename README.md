@@ -151,9 +151,18 @@ text ─► privacy scrub ─► normalise (word LID, spelling, Roman→Kannada)
 | Civic relevance (both) | No civic term in English / Romanised Kannada / Kannada script → Other / Low (`src/relevance.py`; Kannada lexicon from the Alar dictionary, ODbL) | |
 | Discussion filter (both) | Complaint-vs-discussion TF-IDF + LR on real posts; zero-loss threshold + hard guards (`src/classify/discussion_filter.py`) | |
 
-**Dashboard** (`app/`): FastAPI backend + plain HTML/JS + Leaflet. Tabs: Triage (live), Map & Clusters
-(**model predictions**, one bubble per locality sized by complaints and coloured by the most urgent one; unlocated complaints not plotted), Model Results (real-post results first).
-Endpoints: `POST /triage`, `GET /complaints`, `GET /clusters`, `GET /results`.
+**Dashboard** (`app/`): FastAPI backend + plain HTML/JS + Leaflet. Tabs: Triage (live, with Suggested Reply + Department Model Score + Rule 1/2 Priority), Map & Clusters (dynamic gazetteer/departments, Admin Review Queue for score < 0.50 or unresolved locations via spell-check + BERT, Priority Hierarchy & Complaint-Type Groups), Model Results (real-post results first).
+Endpoints: `POST /triage`, `GET /complaints`, `GET /clusters`, `GET /results`, `GET /gazetteer`, `GET /departments`, `GET /priority-hierarchy`, `GET /admin-review`, `POST /complaints/{post_id}/resolve`.
+
+---
+
+## Citizen Reply Drafting (Stretch Goal) & Priority Extensions
+- **Style detection & templates (`src/reply/style.py`, `src/reply/classical.py`):** Measures Kannada word share, Das & Gambäck (2014) CMI, and script (`Roman` vs `Kannada`) to sort posts into 4 styles (`mostly_english`, `mixed_kanglish`, `mostly_kannada`, `kannada_script`), selects a template deterministically via `sha256(post_id)`, preserves the citizen's spelling (e.g. `neeru` vs `neer`), adds BBMP helpline `1533` on `High`-urgency safety issues, and handles `rejected`, `needs_review`, and `discussion` / non-civic posts.
+- **Transformer track (`src/reply/transformer.py`):** Retrieves the closest style exemplar template using `NumpyBertEncoder` (`all-MiniLM-L6-v2`) with script-matching constraints and fills all slots strictly from pipeline outputs (zero free generation / hallucination).
+- **Measured (`python -m src.eval_reply` → `eval/reply_results.csv`):**
+  - `val.csv` (150 posts; no Kannada-script posts → `kannada_script_match_rate = N/A`): Classical `kn_share_gap = 0.1065`, `cmi_gap = 9.91`, `style_match_rate = 0.9667`, `fact_exact_rate = 1.0`, `other_place_rate = 0.0`; Transformer `kn_share_gap = 0.4189`, `cmi_gap = 33.74`, `style_match_rate = 0.1867`, `fact_exact_rate = 1.0`, `other_place_rate = 0.0` (English MiniLM clusters by topic rather than Romanised Kannada share).
+  - `data/real/test_real_llm.csv` (300 real posts): Classical `kn_share_gap = 0.0985`, `cmi_gap = 7.49`, `style_match_rate = 0.9667`, `fact_exact_rate = 1.0`, `other_place_rate = 0.0`, `kannada_script_match_rate = 1.0`; Transformer `kn_share_gap = 0.2462`, `cmi_gap = 11.97`, `style_match_rate = 0.69`, `fact_exact_rate = 1.0`, `other_place_rate = 0.0`, `kannada_script_match_rate = 1.0`.
+- **Not yet measured:** Human ratings (`natural 1-5`, `same mix yes/no`, `correct facts yes/no`) on the 30-post blank review sheet `eval/reply_review.xlsx` have not been filled in yet.
 
 ---
 

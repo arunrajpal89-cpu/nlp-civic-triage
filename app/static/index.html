@@ -16,7 +16,7 @@
         </svg>
         <div>
           <h1>Bengaluru Civic Triage</h1>
-          <p class="subtitle">Kannada-English complaint routing &amp; cluster console</p>
+          <p class="subtitle">Kannada-English complaint routing, reply drafting &amp; cluster console</p>
         </div>
       </div>
       <nav class="tabs" role="tablist" aria-label="Dashboard views">
@@ -37,9 +37,10 @@
         </div>
         <div class="samples">
           <span class="samples-label">Examples:</span>
-          <button type="button" class="sample-btn" data-text="Silk Board hatra huge pothole 3 days aaytu bikes biddhogthave">Silk Board pothole</button>
-          <button type="button" class="sample-btn" data-text="HSR Layout bus stop hatra manhole open ide tumba danger">HSR open manhole</button>
-          <button type="button" class="sample-btn" data-text="Whitefield alli 5 days inda neeru barthilla @BWSSB call 9876543210">Whitefield water + PII</button>
+          <button type="button" class="sample-btn" data-text="Silk Board hatra huge pothole bikes skid aagthive">Silk Board pothole</button>
+          <button type="button" class="sample-btn" data-text="No water in Whitefield for 3 days">Whitefield water</button>
+          <button type="button" class="sample-btn" data-text="ನಮ್ಮ ಏರಿಯಾದಲ್ಲಿ ೩ ದಿನದಿಂದ ನೀರಿಲ್ಲ">Kannada script</button>
+          <button type="button" class="sample-btn" data-text="jj">Invalid ("jj")</button>
         </div>
         <label for="complaint-input" class="sr-only">Complaint text</label>
         <textarea id="complaint-input" rows="3" placeholder="Enter or paste a Kannada-English complaint (e.g. Silk Board hatra pothole 3 days aaytu)..."></textarea>
@@ -54,12 +55,26 @@
       </div>
 
       <div id="validity-banner" class="validity-banner hidden" role="status"></div>
+
+      <div id="reply-card" class="card hidden">
+        <div class="card-header">
+          <h3>Suggested Reply</h3>
+          <div class="reply-meta">
+            <span id="reply-style-badge" class="style-pill">-</span>
+            <button id="copy-reply-btn" type="button" class="sample-btn">Copy Reply</button>
+          </div>
+        </div>
+        <p id="out-reply" class="reply-box"></p>
+      </div>
+
       <div id="triage-output" class="triage-grid hidden">
         <div class="card">
           <h3>Routing &amp; Extracted Fields</h3>
           <dl class="kv-grid">
             <div><dt>Department</dt><dd id="out-dept">-</dd></div>
+            <div><dt>Dept Model Score</dt><dd id="out-dept-score">-</dd></div>
             <div><dt>Urgency</dt><dd><span id="out-urg" class="badge">-</span></dd></div>
+            <div><dt>Effective Priority</dt><dd id="out-priority">-</dd></div>
             <div><dt>Location</dt><dd id="out-loc">-</dd></div>
             <div><dt>Landmark</dt><dd id="out-lm">-</dd></div>
             <div><dt>Issue Type</dt><dd id="out-issue">-</dd></div>
@@ -91,7 +106,7 @@
       </div>
     </section>
 
-    <!-- VIEW 2: MAP -->
+    <!-- VIEW 2: MAP & CLUSTERS (dynamically populated, no hardcoded options) -->
     <section id="view-map" class="view" role="tabpanel">
       <div class="card">
         <div class="filter-bar">
@@ -99,23 +114,12 @@
             <label for="filter-dept">Department</label>
             <select id="filter-dept">
               <option value="">All Departments</option>
-              <option>Roads</option>
-              <option>Water supply</option>
-              <option>Drainage</option>
-              <option>Electricity and streetlights</option>
-              <option>Garbage and sanitation</option>
-              <option>Traffic</option>
-              <option>Parks</option>
-              <option>Other</option>
             </select>
           </div>
           <div class="filter-group">
             <label for="filter-urg">Urgency</label>
             <select id="filter-urg">
               <option value="">All Urgencies</option>
-              <option>High</option>
-              <option>Medium</option>
-              <option>Low</option>
             </select>
           </div>
           <div class="legend" aria-label="Urgency legend">
@@ -128,6 +132,32 @@
         <div id="map-container"></div>
       </div>
 
+      <div id="admin-review-card" class="card">
+        <div class="card-header">
+          <h3>Admin Review Queue (Held Before Map Marking)</h3>
+          <span class="count-pill"><span id="admin-review-count">0</span> pending</span>
+        </div>
+        <p class="hint">Complaints with department model score &lt; 0.50 or insufficient location signal require admin confirmation before map plotting. Nearest areas are suggested via spell-check + BERT similarity.</p>
+        <div id="admin-review-list" class="admin-review-list"></div>
+      </div>
+
+      <div id="priority-hierarchy-card" class="card">
+        <div class="card-header">
+          <h3>Priority Hierarchy &amp; Complaint-Type Groups</h3>
+          <span class="hint">Rule 1: Livelihood/survival department rank · Rule 2: Escalated if unresolved/&gt;30d + severe or cascading</span>
+        </div>
+        <div id="dept-hierarchy-bar" class="hierarchy-bar"></div>
+        <div id="issue-hierarchy-list" class="issue-hierarchy-grid"></div>
+      </div>
+
+      <div id="hotspot-card" class="card">
+        <div class="card-header">
+          <h3>Locality Hotspots</h3>
+          <span class="hint">Dynamically aggregated from gazetteer localities</span>
+        </div>
+        <div id="hotspot-summary" class="hotspot-grid"></div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <h3>Complaint Queue</h3>
@@ -136,7 +166,7 @@
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>ID</th><th>Cluster</th><th>Location</th><th>Department</th><th>Urgency</th><th>Issue</th><th>Complaint</th></tr>
+              <tr><th>ID</th><th>Cluster</th><th>Location</th><th>Department</th><th>Score</th><th>Priority</th><th>Issue</th><th>Complaint</th></tr>
             </thead>
             <tbody id="map-table-body"></tbody>
           </table>
