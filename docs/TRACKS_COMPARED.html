@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classical vs Transformer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a scorecard for a hackathon audience: what each track is, where each wins, and why
+   IDEA a head-to-head match report between two methods
+   PICTURE one paired bar chart of every measured score, blue classical vs orange transformer
+   COLOUR deep green header, blue #2a78d6 classical, orange #eb6834 transformer (validated pair)
+   TYPE Inter Tight 800 headings, Inter body
+   LAYOUT laptop: two-column method cards, full-width chart, trade-off table; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fcfcfb,#1a1a19);--panel:light-dark(#f2f4f2,#232522);--ink:light-dark(#0b0b0b,#f0efec);--soft:light-dark(#52514e,#c3c2b7);--line:light-dark(#dedfdb,#3a3b37);--grid:light-dark(#ebebe8,#2c2d2a);--green:#00463c;--c:light-dark(#2a78d6,#3987e5);--t:light-dark(#eb6834,#d95926)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--green);color:#eef6f1;padding:28px max(5vw,16px) 24px}
+h1{font:800 clamp(30px,4.4vw,48px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:78ch;color:#cfe3da;font-size:17px}
+main{max-width:1060px;margin:0 auto;padding:8px max(4vw,16px) 60px}
+h2{font:800 clamp(24px,3vw,32px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.015em;margin:44px 0 6px}
+h3{font:700 19px/1.25 "Inter Tight",sans-serif;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 16px;max-width:80ch}
+.key{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.vbox{background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px}
+.vbox b{display:block;font:800 30px/1 "Inter Tight",sans-serif;margin-bottom:6px;color:#fff}
+.vbox span{font-size:15px;color:#d8e8e0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:var(--panel);border-radius:14px;padding:16px 18px;border-top:6px solid var(--k)}
+.card ol{margin:6px 0 0;padding-left:1.25em}.card li{margin:5px 0}
+.card .tag{font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+code{font:13.5px/1.4 ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+/* chart */
+.chartwrap{background:var(--panel);border-radius:14px;padding:16px 18px 10px;position:relative}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:10px}
+.toolbar .legend{display:flex;gap:16px;flex-wrap:wrap}
+.toggle{margin-left:auto;display:flex;gap:4px;background:var(--bg);border-radius:9px;padding:3px}
+.toggle button{border:0;background:transparent;color:var(--ink);font:600 14px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:7px;cursor:pointer;min-height:36px}
+.toggle button[aria-pressed=true]{background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.group{margin:0 0 4px;font:700 13px Inter,system-ui,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;padding-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:12px;align-items:center;padding:5px 0}
+.row .lbl{font-size:14.5px;line-height:1.3}
+.row .lbl small{display:block;color:var(--soft);font-size:12.5px}
+.bars{position:relative;display:grid;gap:2px}
+.bars::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 20%);pointer-events:none}
+.bar{position:relative;height:16px;display:flex;align-items:center}
+.bar i{display:block;height:100%;border-radius:0 4px 4px 0}
+.bar.c i{background:var(--c)}.bar.t i{background:var(--t)}
+.bar em{font-style:normal;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink);padding-left:6px;white-space:nowrap}
+.bar.win em{font-weight:700}
+.row:hover .lbl{text-decoration:underline}
+.axis{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:12px;font-size:12px;color:var(--soft);margin-top:4px}
+.axis div:last-child{display:flex;justify-content:space-between}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.15);max-width:300px;display:none;z-index:4}
+.tip b{display:block;margin-bottom:3px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.win{font-weight:700}
+.note{font-size:13.5px;color:var(--soft);margin:10px 0 0}
+/* example */
+.ex{background:var(--panel);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.post{font:600 16px/1.4 ui-monospace,Consolas,monospace;background:var(--bg);border-radius:8px;padding:10px 12px;margin:6px 0 12px;overflow-wrap:anywhere}
+.tok{display:inline-block;padding:1px 6px;border-radius:5px;margin:2px 2px 2px 0;font:13px ui-monospace,Consolas,monospace;border:1px solid var(--line)}
+.tok.kn{background:color-mix(in srgb,var(--t) 22%,transparent)}
+.tok.en{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.tok.bad{outline:2px solid #d03b3b;outline-offset:-1px}
+.mini dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:6px 0 0;font-size:14.5px}
+.mini dt{color:var(--soft);font-weight:600}.mini dd{margin:0}
+.gap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gapc{background:var(--panel);border-radius:14px;padding:14px 16px}
+.gapc .big{font:800 34px/1 "Inter Tight",sans-serif;margin:6px 0 4px}
+.drop{height:10px;border-radius:5px;background:var(--grid);position:relative;margin:10px 0 4px}
+.drop i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.drop b{position:absolute;top:-3px;width:3px;height:16px;background:var(--ink);border-radius:2px}
+.wins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.wins ul{margin:6px 0 0;padding-left:1.2em}.wins li{margin:5px 0}
+.say{border:2px solid var(--green);border-radius:14px;padding:14px 18px;margin-top:16px}
+:root:where([data-dark]) .say{border-color:#2f8f78}
+@media(max-width:820px){.two,.wins,.gap,.verdict{grid-template-columns:minmax(0,1fr)}.row,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}.toggle{margin-left:0}}
+@media print{:root{color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:12.5px}.toggle{display:none}.card,.ex,.gapc,.chartwrap .row,tr,.say{break-inside:avoid}h2{break-after:avoid}.two,.wins,.gap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gap{grid-template-columns:repeat(3,minmax(0,1fr))}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Classical vs Transformer: same task, two different ways of reading a post</h1>
+  <p>The hackathon asks for both tracks on every task so we can compare their trade-offs — they are not meant to agree. Every number below comes from a script in the repository; speed was measured on our laptop CPU.</p>
+  <div class="verdict">
+    <div class="vbox"><b>10 of 11</b><span>scores won by classical (the shipped default)</span></div>
+    <div class="vbox"><b>0.690 vs 0.667</b><span>department on 300 real posts — close; transformer wins real urgency 0.690 vs 0.677</span></div>
+    <div class="vbox"><b>7.6 vs 221 ms</b><span>per post on CPU — classical is about 29× faster</span></div>
+  </div>
+</header>
+<main>
+
+<h2>1 · How each track reads a post</h2>
+<p class="sub">Both tracks share the same privacy scrub, transliteration, spelling repair, urgency rules and filters. They differ in how text becomes numbers and what learns from those numbers.</p>
+<div class="two">
+  <div class="card" style="--k:var(--c)">
+    <span class="tag">Classical · course Modules 1–4</span>
+    <h3><span class="key"><span class="sw" style="background:var(--c)"></span>Count words and word-pieces</span></h3>
+    <ol>
+      <li><b>Lexicons and rules:</b> 64 Kannada slang words, 241 English words, 44-place gazetteer, 61 issue phrases.</li>
+      <li><b>Language ID:</b> character 1–5-gram model trained on 10,995 human-labelled CoLI words.</li>
+      <li><b>Features:</b> TF-IDF over word 1–2-grams + character 2–5-grams → <b>10,521 numbers per post, mostly zero</b> (a typical post uses ~130–250).</li>
+      <li><b>Learner:</b> logistic regression (C=1, class-balanced), chosen from 4 candidates on validation.</li>
+      <li><b>Extraction:</b> gazetteer lookup + regex.</li>
+    </ol>
+    <p class="note">Each feature is a readable word or word-piece, so we can show exactly why a decision was made.</p>
+  </div>
+  <div class="card" style="--k:var(--t)">
+    <span class="tag">Transformer · course Module 5</span>
+    <h3><span class="key"><span class="sw" style="background:var(--t)"></span>Embed meaning with a pretrained model</span></h3>
+    <ol>
+      <li><b>Encoder:</b> MiniLM (all-MiniLM-L6-v2, 6 layers, 88 MB, pretrained on English sentence pairs, revision pinned).</li>
+      <li><b>Language ID:</b> MiniLM token vectors → logistic-regression head (trained on the classical tagger's silver tags).</li>
+      <li><b>Features:</b> one <b>384-number dense sentence vector</b>; every number is used, none is readable on its own.</li>
+      <li><b>Learner:</b> small neural network (MLP, 128 hidden units, early stopping).</li>
+      <li><b>Extraction:</b> per-token BIO tagger trained on 200 tagged posts.</li>
+    </ol>
+    <p class="note">Captures meaning beyond exact words, but needs much more data — and MiniLM never saw Romanised Kannada.</p>
+  </div>
+</div>
+
+<h2>2 · Every score, side by side</h2>
+<p class="sub">All scores are on a 0–1 scale (higher is better). Bold value = the winner for that measurement. Hover a row for what it measures.</p>
+<div class="chartwrap" id="chart">
+  <div class="toolbar">
+    <div class="legend"><span class="key"><span class="sw" style="background:var(--c)"></span>Classical</span><span class="key"><span class="sw" style="background:var(--t)"></span>Transformer</span></div>
+    <div class="toggle" role="group" aria-label="View"><button aria-pressed="true" data-v="chart">Chart</button><button aria-pressed="false" data-v="table">Table</button></div>
+  </div>
+  <div id="rows"></div>
+  <div class="axis" id="axis"><div></div><div><span>0</span><span>0.2</span><span>0.4</span><span>0.6</span><span>0.8</span><span>1.0</span></div></div>
+  <div class="scroll" id="tbl" hidden></div>
+  <div class="tip" id="tip" role="status"></div>
+</div>
+<p class="note">Real-post labels are LLM labels pending human verification. "Full pipeline" includes the civic-relevance check and the complaint-vs-discussion filter; "models + rules" is before those filters.</p>
+
+<h2>3 · Same post, both tracks</h2>
+<div class="ex">
+  <h3>A real-style complaint</h3>
+  <div class="post">Silk Board hatra huge pothole, bikes skid aagthive, 3 days aaytu @BBMPCOMM call 9876543210</div>
+  <div class="two">
+    <div class="mini"><span class="key"><span class="sw" style="background:var(--c)"></span>Classical</span>
+      <div style="margin-top:8px">
+        <span class="tok en">Silk</span><span class="tok en">Board</span><span class="tok kn">hatra</span><span class="tok en">huge</span><span class="tok en">pothole</span><span class="tok en">bikes</span><span class="tok kn bad">skid</span><span class="tok kn">aagthive</span><span class="tok">3</span><span class="tok en">days</span><span class="tok kn">aaytu</span><span class="tok">&lt;USER&gt;</span><span class="tok en">call</span><span class="tok">&lt;PHONE&gt;</span>
+      </div>
+      <dl><dt>Language tags</dt><dd>13 of 14 right (only <i>skid</i> wrong)</dd>
+      <dt>Department</dt><dd>Roads, 65% confident. Top evidence: <code>pothole</code>, <code>bikes</code>, <code>huge pothole</code>, <code>pot</code></dd>
+      <dt>Urgency</dt><dd>Medium (model) → kept: "3 days" is disruption evidence</dd>
+      <dt>Extraction</dt><dd>location <b>Silk Board</b> · issue <b>pothole</b> ✓</dd></dl>
+    </div>
+    <div class="mini"><span class="key"><span class="sw" style="background:var(--t)"></span>Transformer</span>
+      <div style="margin-top:8px">
+        <span class="tok en">Silk</span><span class="tok kn bad">Board</span><span class="tok kn">hatra</span><span class="tok kn bad">huge</span><span class="tok kn bad">pothole</span><span class="tok kn bad">bikes</span><span class="tok kn bad">skid</span><span class="tok kn">aagthive</span><span class="tok">3</span><span class="tok kn bad">days</span><span class="tok kn">aaytu</span><span class="tok">&lt;USER&gt;</span><span class="tok kn bad">call</span><span class="tok">&lt;PHONE&gt;</span>
+      </div>
+      <dl><dt>Language tags</dt><dd>7 of 14 right — over-predicts Kannada</dd>
+      <dt>Department</dt><dd>Roads, 98% confident (no per-word explanation available)</dd>
+      <dt>Urgency</dt><dd>High (model) → kept: "skid" counts as safety evidence</dd>
+      <dt>Extraction</dt><dd>tags <b>"Silk"</b> as the issue; no location ✗</dd></dl>
+    </div>
+  </div>
+  <p class="note">Legend for the word chips: <span class="tok en">English</span> <span class="tok kn">Kannada</span> <span class="tok">other</span> <span class="tok kn bad">wrong tag</span>. Both tracks route this post to Roads; the transformer fails on the word-level tasks.</p>
+</div>
+<div class="ex">
+  <h3>An opinion that mentions a civic topic</h3>
+  <div class="post">Bengaluru pothole fixing is an urban MGNREGA, sign this petition</div>
+  <div class="mini"><dl>
+    <dt>Both models alone</dt><dd>Roads (classical 71%, transformer 90%) — the word <i>pothole</i> dominates both</dd>
+    <dt>Shared filter</dt><dd>complaint-vs-discussion classifier: not a complaint → <b>Other / Low</b> on both tracks</dd>
+  </dl></div>
+  <p class="note">Neither track understands "is this a complaint?" on its own — the shared decision layer does that job for both.</p>
+</div>
+
+<h2>4 · Who generalises better? Template score vs real-post score</h2>
+<p class="sub">Department accuracy on clean template posts (track start) vs 300 real Reddit posts (marker). The bigger the drop, the more the model memorised templates.</p>
+<div class="gap" id="gaps"></div>
+
+<h2>5 · Trade-offs beyond accuracy</h2>
+<div class="scroll"><table>
+<thead><tr><th>Property</th><th><span class="key"><span class="sw" style="background:var(--c)"></span>Classical</span></th><th><span class="key"><span class="sw" style="background:var(--t)"></span>Transformer</span></th><th>Better</th></tr></thead>
+<tbody>
+<tr><td>Speed per post (laptop CPU, full pipeline, 60 posts)</td><td class="n">7.6 ms</td><td class="n">221 ms</td><td>Classical, ~29×</td></tr>
+<tr><td>Download needed</td><td>none</td><td>MiniLM 88 MB (mBERT experiment: 685 MB)</td><td>Classical</td></tr>
+<tr><td>Trained model files</td><td>1.3 MB classifier + 1.4 MB language ID</td><td>1.2 MB heads + the 88 MB encoder</td><td>Classical</td></tr>
+<tr><td>Explainability</td><td>shows the words behind each decision</td><td>384 unreadable numbers</td><td>Classical</td></tr>
+<tr><td>Data needed</td><td>works with ~1,000 posts</td><td>needs far more; 200 tagged posts were too few for extraction</td><td>Classical</td></tr>
+<tr><td>Romanised Kannada</td><td>character n-grams handle spelling variants</td><td>English-only pretraining; unseen words</td><td>Classical</td></tr>
+<tr><td>Meaning beyond keywords</td><td>misses paraphrases with new words</td><td>understands similar meaning in new words</td><td>Transformer</td></tr>
+<tr><td>Real-post urgency</td><td class="n">0.677</td><td class="n">0.690</td><td>Transformer</td></tr>
+<tr><td>Confidence calibration</td><td>moderate (65% on the example)</td><td>over-confident (98%, 90% on the opinion)</td><td>Classical</td></tr>
+</tbody></table></div>
+
+<h2>6 · When each one wins, and why</h2>
+<div class="wins">
+  <div class="card" style="--k:var(--c)"><h3>Classical wins when…</h3><ul>
+    <li>the task is about <b>spelling patterns</b> — language ID 0.939 vs 0.451</li>
+    <li>the answer is a <b>closed list</b> — places from a gazetteer, extraction 0.710 vs 0.131</li>
+    <li><b>keywords decide</b> the label — department on templates 1.000 vs 0.966</li>
+    <li><b>data is small</b> and speed matters</li>
+  </ul></div>
+  <div class="card" style="--k:var(--t)"><h3>Transformer competes when…</h3><ul>
+    <li>the post is <b>real, varied English-heavy text</b> — real department 0.667 vs 0.690</li>
+    <li><b>meaning matters more than exact words</b> — real urgency 0.690 vs 0.677, models-only urgency 0.667 vs 0.650</li>
+    <li>it loses where it lacks <b>Kannada knowledge</b> and <b>training data</b></li>
+  </ul></div>
+</div>
+<div class="say"><b>What we say to the judges:</b> "Classical is our default: more accurate on 10 of 11 measurements, 29× faster, and explainable. The transformer is close on real department and better on real urgency, so meaning helps — but MiniLM never saw Kannada and our labelled data is small. Fine-tuned mBERT proves the risk: 1.00 on templates, 0.53 on real posts. Next step: a Kannada-aware model such as MuRIL or IndicBERT, trained on human-labelled real posts."</div>
+</main>
+<script>
+const D=[
+ {g:"Word level",l:"Language ID — human-labelled CoLI",s:"4,007 words · accuracy",c:.939,t:.451,d:"Per-word en/kn tags vs human labels from the ICON 2022 CoLI-Kanglish task."},
+ {g:"Word level",l:"Language ID — our 100-post set",s:"1,121 words · accuracy",c:.924,t:.658,d:"Our own reviewed answer key of 100 code-mixed posts."},
+ {g:"Word level",l:"Extraction (place, landmark, issue)",s:"span F1",c:.710,t:.131,d:"Exact-match spans on the BIO-tagged split: gazetteer + regex vs MiniLM BIO tagger."},
+ {g:"Templates (in-distribution)",l:"Department",s:"macro-F1 · 150 posts",c:1.0,t:.966,d:"Template test set — inflated by template overlap with training."},
+ {g:"Templates (in-distribution)",l:"Urgency",s:"macro-F1 · 150 posts",c:.987,t:.960,d:"Template test set with evidence rules."},
+ {g:"Varied posts (template-trained)",l:"Department",s:"accuracy · 336 varied posts",c:.77,t:.74,d:"Shift experiment: models trained on templates only, tested on LLM-written varied posts."},
+ {g:"Varied posts (template-trained)",l:"Urgency",s:"accuracy · 336 varied posts",c:.65,t:.52,d:"Same shift experiment for urgency."},
+ {g:"Real Reddit posts (300)",l:"Department — full pipeline",s:"accuracy",c:.690,t:.667,d:"Models + urgency rules + civic relevance + discussion filter."},
+ {g:"Real Reddit posts (300)",l:"Urgency — full pipeline",s:"accuracy",c:.677,t:.690,d:"Transformer wins: its urgency guesses agree better with real labels."},
+ {g:"Real Reddit posts (300)",l:"Department — models + rules only",s:"accuracy",c:.640,t:.590,d:"Before the relevance and discussion filters."},
+ {g:"Grouping",l:"Duplicate grouping",s:"pairwise F1 · 27 true pairs",c:.667,t:.583,d:"TF-IDF cosine vs centred MiniLM cosine, with location and department constraints."}
+];
+const rows=document.getElementById('rows'),tip=document.getElementById('tip'),wrap=document.getElementById('chart');
+let g0="";
+D.forEach(r=>{
+ if(r.g!==g0){g0=r.g;const h=document.createElement('div');h.className='group';h.textContent=r.g;rows.appendChild(h);}
+ const cw=r.c>r.t,tw=r.t>r.c,el=document.createElement('div');el.className='row';el.tabIndex=0;
+ el.innerHTML=`<div class="lbl">${r.l}<small>${r.s}</small></div><div class="bars">
+ <div class="bar c ${cw?'win':''}"><i style="width:${r.c*100}%"></i><em>${r.c.toFixed(3)}</em></div>
+ <div class="bar t ${tw?'win':''}"><i style="width:${r.t*100}%"></i><em>${r.t.toFixed(3)}</em></div></div>`;
+ const show=e=>{const b=wrap.getBoundingClientRect(),q=el.getBoundingClientRect();
+  tip.innerHTML=`<b>${r.l}</b>${r.d}<br><span style="color:var(--c)">■</span> Classical ${r.c.toFixed(3)} · <span style="color:var(--t)">■</span> Transformer ${r.t.toFixed(3)}<br>Gap ${(r.c-r.t>=0?'+':'')}${(r.c-r.t).toFixed(3)} → ${cw?'classical':tw?'transformer':'tie'}`;
+  tip.style.display='block';const x=e&&e.clientX?e.clientX-b.left+14:q.left-b.left+40;
+  tip.style.left=Math.min(x,b.width-310)+'px';tip.style.top=(q.bottom-b.top+4)+'px';};
+ el.addEventListener('mousemove',show);el.addEventListener('focus',show);
+ el.addEventListener('mouseleave',()=>tip.style.display='none');el.addEventListener('blur',()=>tip.style.display='none');
+ rows.appendChild(el);
+});
+document.getElementById('tbl').innerHTML='<table><thead><tr><th>Group</th><th>Measurement</th><th>Classical</th><th>Transformer</th><th>Winner</th></tr></thead><tbody>'+
+ D.map(r=>`<tr><td>${r.g}</td><td>${r.l} <small>(${r.s})</small></td><td class="n ${r.c>r.t?'win':''}">${r.c.toFixed(3)}</td><td class="n ${r.t>r.c?'win':''}">${r.t.toFixed(3)}</td><td>${r.c>r.t?'Classical':r.t>r.c?'Transformer':'Tie'}</td></tr>`).join('')+'</tbody></table>';
+document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const t=b.dataset.v==='table';document.getElementById('tbl').hidden=!t;rows.hidden=t;document.getElementById('axis').hidden=t;});
+const G=[{n:"Classical (TF-IDF + LR)",k:"var(--c)",a:1.0,b:.690},{n:"Transformer (MiniLM + MLP)",k:"var(--t)",a:.966,b:.667},{n:"Fine-tuned mBERT (not shipped)",k:"#8a8986",a:1.0,b:.531}];
+document.getElementById('gaps').innerHTML=G.map(x=>`<div class="gapc"><span class="key"><span class="sw" style="background:${x.k}"></span>${x.n}</span>
+<div class="big">${x.a.toFixed(2)} → ${x.b.toFixed(2)}</div><div class="drop"><i style="width:${x.a*100}%;background:color-mix(in srgb,${x.k} 35%,transparent)"></i><i style="width:${x.b*100}%;background:${x.k}"></i></div>
+<span style="font-size:14px;color:var(--soft)">drop of ${((x.a-x.b)*100).toFixed(0)} points from templates to real posts</span></div>`).join('');
+</script>
+</body>
+</html>

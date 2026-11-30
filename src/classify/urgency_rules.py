@@ -22,6 +22,8 @@ from __future__ import annotations
 import os
 import re
 
+from src.normalise.kannada_translit import to_roman
+
 SAFETY = re.compile(
     r"live\s*wire|exposed\s*(?:wire|cable)|hanging\s*wire|dangling|sparking|spark|short\s*circuit|"
     r"electrocut|shock|transformer\s*(?:fire|burst|blast)|fire|smoke|manhole\s*(?:open|lid)|open\s*manhole|"
@@ -41,7 +43,9 @@ DISRUPTION = re.compile(
     r"current\s*illa|neeru\s*illa|water\s*illa|not\s*working|not\s*collected|uncollected|not\s*cleared|"
     r"overflow|clogged|block(?:ed|age)?|leak|burst|stagnant|stink|smell|since|for\s*\d+\s*(?:day|week|month)|"
     r"\d+\s*(?:day|week|month)s?|days|weeks|months|daily|every\s*day|frequent|again|still|recurring|"
-    r"inda|aaytu|aagide|madilla|madthilla|ಇಲ್ಲ",
+    r"inda|aaytu|aagide|madilla|madthilla|ಇಲ್ಲ|"
+    # Kannada time words and fused negation (also reached via transliteration: ೩ ದಿನ -> "3 dina")
+    r"dina|divasa|vaara|tingal|illa\b",
     re.IGNORECASE)
 
 
@@ -52,6 +56,7 @@ def enabled() -> bool:
 def constrain(text: str, urgency: str) -> str:
     if not enabled():
         return urgency
+    text = f"{text} {to_roman(text)}"          # match Kannada script via its Roman form too
     safety, disruption = bool(SAFETY.search(text)), bool(DISRUPTION.search(text))
     if urgency == "High" and not safety:
         return "Medium" if disruption else "Low"

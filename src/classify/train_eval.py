@@ -78,8 +78,9 @@ def run_train_eval(small: bool = False, train_file: str = "train.csv") -> dict[s
     set_seed()
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
-    train_rows = read_csv_rows(SPLITS_DIR / train_file)
-    print(f"Training on {train_file}: {len(train_rows)} rows")
+    path = SPLITS_DIR / train_file          # absolute paths are kept as-is by pathlib
+    train_rows = read_csv_rows(path)
+    print(f"Training on {path.name}: {len(train_rows)} rows")
     val_rows = read_csv_rows(SPLITS_DIR / "val.csv")
     test_rows = read_csv_rows(SPLITS_DIR / "test.csv")
 
@@ -146,7 +147,8 @@ def run_train_eval(small: bool = False, train_file: str = "train.csv") -> dict[s
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--small", action="store_true")
-    parser.add_argument("--train-file", default="train.csv",
-                        help="File in data/splits/ to train on, e.g. train_aug.csv")
+    parser.add_argument("--train-file", default=None,
+                        help="File in data/splits/ (or absolute path); default: src/config.py:default_train_file()")
     args = parser.parse_args()
-    run_train_eval(small=args.small, train_file=args.train_file)
+    from src.config import default_train_file
+    run_train_eval(small=args.small, train_file=args.train_file or str(default_train_file()))

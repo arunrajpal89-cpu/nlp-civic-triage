@@ -16,6 +16,7 @@ from typing import Any
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
+from src.normalise.kannada_translit import to_roman
 from src.config import MODELS_DIR, SEED, set_seed
 from src.normalise.classical import KANNADA_SLANG, correct_spelling, identify_word_lang
 
@@ -99,6 +100,7 @@ def _load_head() -> LogisticRegression | None:
 
 def normalise(text: str) -> dict[str, object]:
     """Normalise code-mixed text using Transformer token-level LID + transliteration."""
+    text = to_roman(text)  # Kannada script / digits -> Roman (see kannada_translit.py)
     raw_tokens = text.strip().split()
     if not raw_tokens:
         return {"text_clean": "", "lang_tags": [], "kannada_translit": ""}

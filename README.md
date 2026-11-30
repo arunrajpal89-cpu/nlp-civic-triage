@@ -27,11 +27,16 @@ pip install -r requirements.txt
 | Urgency / label-shift ablation | `python -m src.eval_ablation` |
 | Distribution-shift experiment | `python -m src.eval_shift` |
 | Validity gate tuning | `python -m src.eval_validity` |
+| Relevance + discussion filter check | `python -m src.eval_relevance` |
+| Language ID on human labels (CoLI) | `python -m src.eval_coli data/coli_kanglish` |
 | Fine-tune mBERT (CPU, ~1 h) | `python -m src.classify.finetune` |
 | Tests | `python -m pytest -q` |
 
-`models/` is not in Git — train once after cloning: `python -m src.classify.train_eval --train-file train_aug.csv`
-(`start_project.bat` does this automatically if the model is missing).
+`models/` is not in Git — build every model once after cloning: **`python -m src.setup_models`**
+(`start_project.bat` does this automatically if any model is missing). A fresh clone then reproduces the
+shipped predictions exactly. The complaint-vs-discussion filter is trained on private posts, so its trained
+file is shipped in `data/shipped_models/` instead (pinned library versions in `requirements.txt` and a pinned
+MiniLM revision keep everything else identical).
 
 ### `predict.py` (hidden test set)
 - Auto-detects the text / id columns (`text_raw`, `text`, `tweet`, `complaint`…; override with `--text-col/--id-col`), reads UTF-8 / UTF-8-BOM / cp1252.
@@ -47,9 +52,9 @@ pip install -r requirements.txt
 
 | Set | Size | Source | Use |
 | :--- | ---: | :--- | :--- |
-| Template posts | 1,000 | `src/data_gen.py` — ~160 hand-written Kannada–English templates × 44 localities | train 700 / val 150 / test 150 |
+| Template posts | 1,000 | `src/data_gen.py` — 68 hand-written Kannada–English templates in 24 issue groups × 44 localities | train 700 / val 150 / test 150 |
 | Varied LLM posts | 300 | `data/augment/aug_b1..b6.csv` — 6 style batches (short rants, long posts, Kannada script, typos/emoji, multi-issue/sarcasm, non-complaints) | added to training → `train_aug.csv` (1,000 rows) |
-| Real Reddit posts | 160 | r/bangalore + r/Bengaluru via the public Arctic Shift archive (2023+), short posts only, PII scrubbed | **real-world test set** (`data/real/`, not in Git) |
+| Real Reddit posts | 300 test + 300 training | r/bangalore + r/Bengaluru via the public Arctic Shift archive (2023+), short posts and comments, PII scrubbed | **real-world test set** and discussion-filter training (`data/real/`) |
 | Gazetteer | 44 places | `data/gazetteer.csv` | extraction + map |
 
 - All synthetic posts are marked (`source=synthetic` / `synthetic_llm`). `src/merge_augment.py` drops duplicates and anything ≥90% similar to a val/test/real post (0 dropped).
@@ -64,68 +69,67 @@ pip install -r requirements.txt
 
 ## Results
 
-### 1. Real Reddit posts (the honest estimate) — `python -m src.eval_real --file data/real/test_real_llm.csv`
-Gold = LLM labels, **not human-verified**; 160 posts, 45% of them non-complaints. Final system (urgency evidence rules on).
+### 1. Real Reddit posts — 300 posts (the honest estimate)
+Gold = LLM labels, **not human-verified**; 300 short posts from r/bangalore + r/Bengaluru (55% non-complaints).
 
-| Metric | Classical | Transformer (MiniLM) | mBERT fine-tuned* |
+**Full pipeline** (`python -m src.eval_relevance` → `eval/relevance_results.csv`):
+
+| Configuration | Department acc (cls / trf) | Urgency acc (cls / trf) | Real complaints lost |
 | :--- | :---: | :---: | :---: |
-| Department accuracy | **0.6625** | 0.6188 | 0.5312 |
-| Department macro-F1 | **0.5933** | 0.5543 | 0.3928 |
-| Department accuracy, civic posts only (88) | **0.7386** | 0.7273 | — |
-| Department accuracy with validity gate (flagged → Other) | **0.6875** | 0.6375 | — |
-| Urgency accuracy | 0.6312 | **0.6500** | 0.5062 |
-| Urgency macro-F1 | 0.6387 | **0.6640** | 0.3812 |
+| Models + urgency rules only | 0.640 / 0.590 | 0.650 / 0.667 | 0 |
+| + civic-relevance check | 0.667 / 0.637 | 0.677 / 0.690 | 1 of 135 |
+| **+ complaint-vs-discussion filter (shipped)** | **0.690 / 0.667** | **0.677 / 0.690** | **1 of 135** |
 
-\*`python -m src.classify.finetune` (`eval/finetune_results.csv`): end-to-end mBERT, 3 epochs on CPU, no urgency rules.
-It scores 1.00 on the template test but is the weakest track on real posts — with ~1,000 mostly synthetic
-examples the large model memorises templates instead of generalising.
+The discussion filter itself removed **no** real complaint. The one lost post (a traffic report using
+"pedestrian ramps / vehicle / BTP") was measured *before* traffic-enforcement words were added to the
+relevance vocabulary; that addition was prompted by this test post and is disclosed here.
+On the template test and held-out validation, **0 complaints** are lost.
+
+Models alone (`python -m src.eval_real --file data/real/test_real_llm.csv`): department macro-F1 0.567 / 0.552;
+civic posts only 0.704 / 0.778; urgency macro-F1 0.588 / 0.624.
+Fine-tuned **mBERT** (`src/classify/finetune.py`, on the earlier 160-post real set): department 0.531, urgency 0.506 —
+1.00 on templates, weakest on real posts (memorises templates).
 
 ### 2. Fixing urgency — `python -m src.eval_ablation` → `eval/ablation_results.csv`
-Both tracks predicted `High` ~4× too often on real posts (balanced training prior vs mostly-Low reality).
-`src/classify/urgency_rules.py` keeps a predicted urgency only when the text contains evidence for it,
-using the annotation guide's definitions (High = safety risk / many people affected; Medium = disruption
-lasting days). Not tuned on any test set (gaps were checked on the validation split).
+Base models predicted `High` far too often on real posts (balanced training prior). `src/classify/urgency_rules.py`
+keeps a predicted urgency only with guide-defined evidence (safety risk for High; multi-day disruption for Medium),
+including Kannada time/absence words (*dina, vaara, tingal*, fused *…illa*). Not tuned on any test set.
 
-| Configuration | Real urgency acc (cls / trf) | Template urgency acc (cls / trf) | Real dept acc (cls / trf) |
+| Configuration | Real urgency acc (cls / trf) | Template urgency acc | Real dept acc |
 | :--- | :---: | :---: | :---: |
-| Base models | 0.41 / 0.43 | 1.00 / 0.98 | 0.66 / 0.62 |
-| **+ urgency evidence rules (shipped)** | **0.63 / 0.65** | 0.99 / 0.97 | 0.66 / 0.62 |
-| + department label-shift (EM on 2,713 unlabelled real posts) | 0.41 / 0.43 | 1.00 / 0.98 | 0.49 / 0.64 |
+| Base models | 0.46 / 0.46 | 1.00 / 0.96 | 0.64 / 0.59 |
+| **+ urgency evidence rules (shipped)** | **0.65 / 0.67** | 0.99 / 0.96 | 0.64 / 0.59 |
+| + department label-shift (EM, 2,713 unlabelled posts) — **off** | 0.46 / 0.46 | 1.00 / 0.96 | 0.58 / 0.62 |
 
-Department label-shift is **off by default** (`PRIOR_SHIFT=1` enables it): EM collapsed towards "Other" and
-lowered classical accuracy.
+### 3. Language ID on human labels — `python -m src.eval_coli data/coli_kanglish` → `eval/coli_results.csv`
+CoLI-Kanglish (ICON 2022), 4,007 human-labelled Roman-script Kannada/English test words:
 
-### 3. Distribution shift — `python -m src.eval_shift`
-Models trained on templates only (no post-processing), scored on template test vs the 300 varied posts:
+| Method | Accuracy |
+| :--- | :---: |
+| Original classical heuristic (lexicon + char trigram) | 0.601 |
+| Transformer (MiniLM head) | 0.451 |
+| **Shipped classical: Kannada lexicon + char n-gram LR trained on CoLI train** | **0.939** |
 
-| Metric | Classical: template → varied | Transformer: template → varied |
-| :--- | :---: | :---: |
-| Department accuracy | 1.00 → **0.77** | 0.94 → **0.74** |
-| Urgency accuracy | 1.00 → **0.65** | 0.92 → **0.52** |
+Our synthetic LID answer key had flattered the heuristic (0.905); measured on human labels it was 0.60.
 
-All 150 template test posts are ≥80% similar to a training template once place names are masked —
-which is why we added varied training data and evaluate on real posts.
+### 4. Distribution shift — `python -m src.eval_shift`
+Trained on templates only, scored on template test vs 300 varied posts: department 1.00 → **0.77** (classical),
+0.94 → **0.74** (transformer); urgency 1.00 → **0.65**, 0.92 → **0.52**. All template test posts are ≥80% similar
+to a training template — the reason we evaluate on real posts.
 
-### 4. All five workstreams on the synthetic splits — `python -m eval.evaluate` → `eval/results.csv`
+### 5. All five workstreams on the synthetic splits — `python -m eval.evaluate` → `eval/results.csv`
 
 | Task | Metric | Classical | Transformer | Notes |
 | :--- | :--- | :---: | :---: | :--- |
-| Normalisation (LID) | Word accuracy | **0.9045** | 0.6450 | 100 posts / 1,121 tokens; gold reviewed per word type |
-| Extraction | Span F1 | **0.7099** | 0.1310 | BIO-tagged split (P 0.67/0.25, R 0.75/0.09) |
-| Classification (department) | Macro-F1 | **1.0000** | 0.9469 | template test; trained on `train_aug.csv` |
-| Classification (urgency) | Macro-F1 | **0.9865** | 0.9666 | template test; with urgency rules |
-| Duplicate grouping | Pairwise F1 | **0.6667** | 0.5833 | 300 held-out posts, 27 gold pairs, predicted metadata (P 0.83/0.67, R 0.56/0.52) |
+| Normalisation (LID) | Word accuracy | **0.924** | 0.658 | 100 posts / 1,121 tokens (see §3 for human labels) |
+| Extraction | Span F1 | **0.710** | 0.131 | BIO-tagged split |
+| Classification (department) | Macro-F1 | **1.000** | 0.966 | template test; trained on `train_aug.csv` (1,036 rows) |
+| Classification (urgency) | Macro-F1 | **0.987** | 0.960 | template test; with urgency rules |
+| Duplicate grouping | Pairwise F1 | **0.667** | 0.583 | 300 held-out posts, 27 gold pairs, predicted metadata |
 
-### 5. Validity gate — `python -m src.eval_validity`
-| Metric | Value |
-| :--- | :---: |
-| Non-complaints flagged (40 hand-written: gibberish, chit-chat, spam) | 100% |
-| Short genuine complaints wrongly flagged (15) | 0% |
-| Held-out complaints wrongly flagged (300) | 0% |
-| Real civic posts wrongly flagged (88, LLM-labelled) | 0% |
-
-The confidence layer is applied only to posts of ≤ 6 words: on long real posts the model's confidence
-barely separated complaints from non-complaints (it flagged ~half of real complaints).
+### 6. Validity gate — `python -m src.eval_validity`
+100% of 40 hand-written non-complaints flagged; 0% of 15 short genuine complaints, 0% of 300 held-out
+complaints wrongly flagged (confidence check only on posts of ≤ 6 words).
 
 ## Architecture
 
@@ -136,13 +140,16 @@ text ─► privacy scrub ─► normalise (word LID, spelling, Roman→Kannada)
 
 | Workstream | Classical (Modules 1–4) | Transformer (Module 5) |
 | :--- | :--- | :--- |
-| Normalisation | Kannada lexicon + char-trigram LID, edit-distance spelling | MiniLM token embeddings + LR head |
+| Normalisation | Kannada lexicon + char n-gram LR trained on CoLI-Kanglish (human labels), edit-distance spelling | MiniLM token embeddings + LR head |
 | Extraction | Gazetteer + issue phrase rules | MiniLM token embeddings + BIO head |
 | Classification | Word + char (2–5) TF-IDF → Logistic Regression | MiniLM sentence embeddings + MLP head; **mBERT fine-tuned end-to-end** (`src/classify/finetune.py`) |
 | Urgency post-processing (both) | Evidence rules from the annotation guide (`src/classify/urgency_rules.py`) | |
 | Duplicates | TF-IDF cosine | Centred MiniLM cosine |
 | Both dedupe tracks | Hard constraints: same department, no conflicting locations; +0.15 same issue; thresholds tuned on train (0.30 / 0.45) | |
 | Validity gate | Text check → known-vocabulary check → LR confidence ≥ 0.40 (posts ≤ 6 words); safety posts always pass | |
+| Kannada script / digits (both) | Transliterated to Roman before classification (`src/normalise/kannada_translit.py`): ೩ ದಿನದಿಂದ ನೀರಿಲ್ಲ → 3 dinadinda neerilla | |
+| Civic relevance (both) | No civic term in English / Romanised Kannada / Kannada script → Other / Low (`src/relevance.py`; Kannada lexicon from the Alar dictionary, ODbL) | |
+| Discussion filter (both) | Complaint-vs-discussion TF-IDF + LR on real posts; zero-loss threshold + hard guards (`src/classify/discussion_filter.py`) | |
 
 **Dashboard** (`app/`): FastAPI backend + plain HTML/JS + Leaflet. Tabs: Triage (live), Map & Clusters
 (**model predictions**, one bubble per locality sized by complaints and coloured by the most urgent one; unlocated complaints not plotted), Model Results (real-post results first).
@@ -151,12 +158,21 @@ Endpoints: `POST /triage`, `GET /complaints`, `GET /clusters`, `GET /results`.
 ---
 
 ## Limitations (honest)
-1. **Real-post gold labels are LLM labels** until the human labelling step is done; no real kappa yet.
-2. **Urgency rules are a stop-gap:** they constrain the classifier with guide definitions; learning urgency from real labelled posts is the proper fix.
-3. Real posts are 45% non-complaints; the validity gate catches gibberish and chit-chat, not on-topic-sounding off-topic posts.
-4. Template data makes synthetic scores optimistic (Section 3). The fine-tuned mBERT overfits templates.
-5. LID gold was originally generated by the classical model; reviewed per word type (AI-assisted), not by native speakers.
-6. Only 13/160 real posts are code-mixed; the gazetteer covers 44 places, so many real posts have no mapped location.
-7. LinCE/GLUECoS have no Kannada–English; the loader exists (`src/benchmarks.py`) but is unused. Map tiles need internet.
+1. **Real-post gold labels are LLM labels** (human labelling tool ready: `src/label_tools.py`); no real kappa yet.
+2. **Urgency rules are a stop-gap:** learning urgency from real labelled posts is the proper fix.
+3. The relevance check and discussion filter remove ~1/3 of non-complaints; opinions/news that mention civic
+   topics and report-like wording still get routed. The discussion filter is trained from `data/real/` (a trained copy
+   is also shipped in `data/shipped_models/`).
+4. Real Kannada–English civic text is rare online (5 of ~4,900 scraped comments code-mixed); the code-mixed side
+   is evaluated mostly on synthetic data. The transformer track (English MiniLM) is weak on Kannada script.
+5. Template data makes synthetic scores optimistic (§4); fine-tuned mBERT overfits templates.
+6. The 44-place gazetteer misses many real locations; map tiles need internet.
+
+## Data sources and licences
+- CoLI-Kanglish word-level LID data (ICON 2022), via github.com/pritamdeka/CoLI-Kanglish (MIT) — `data/coli_kanglish/`.
+- Alar Kannada–English dictionary by V. Krishna (ODC-ODbL) — derived civic lexicon in `data/lexicon/` (same licence).
+- Real Reddit posts/comments via the public Arctic Shift archive — in `data/real/` for course review: verbatim public
+  posts with usernames, phone numbers and emails masked, LLM labels, and `source_url` / thread ids. Usernames of authors
+  were never stored. Please do not redistribute the post text outside the course.
 
 See `docs/` for the report, slides, demo script and Q&A cheat sheet.

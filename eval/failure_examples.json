@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "classical_department": [],
   "classical_urgency": [
@@ -96,4 +97,92 @@
       "pred": "Low"
     }
   ]
+=======
+{
+  "classical_department": [],
+  "classical_urgency": [
+    {
+      "post_id": "PS2_0685",
+      "text_raw": "Call <PHONE> Dead animal road mele ide Yelahanka main road hatra bega clear maadi",
+      "true": "High",
+      "pred": "Low"
+    },
+    {
+      "post_id": "PS2_0469",
+      "text_raw": "<USER> Dead animal road mele ide Kengeri underpass hatra bega clear maadi 💧",
+      "true": "High",
+      "pred": "Low"
+    }
+  ],
+  "transformer_department": [
+    {
+      "post_id": "PS2_0746",
+      "text_raw": "ulsoor road tar ellavu hogide 4 days inda dust barthide 💧",
+      "true": "Roads",
+      "pred": "Garbage and sanitation"
+    },
+    {
+      "post_id": "PS2_0099",
+      "text_raw": "Yeshwanthpur signal hatra road swalpa uneven ide repair maadi",
+      "true": "Roads",
+      "pred": "Traffic"
+    },
+    {
+      "post_id": "PS2_0450",
+      "text_raw": "No parking board biddogide Whitefield near",
+      "true": "Traffic",
+      "pred": "Parks"
+    },
+    {
+      "post_id": "PS2_0821",
+      "text_raw": "JP Nagar park gate side alli 5 days inda water barthilla please help 🙏",
+      "true": "Water supply",
+      "pred": "Parks"
+    },
+    {
+      "post_id": "PS2_0794",
+      "text_raw": "Hebbal road tar ellavu hogide 3 days inda dust barthide ⚠️",
+      "true": "Roads",
+      "pred": "Garbage and sanitation"
+    }
+  ],
+  "transformer_urgency": [
+    {
+      "post_id": "PS2_0796",
+      "text_raw": "mail <EMAIL> Whole Peenya area alli 5 days inda neeru illa tumba kashta aagide",
+      "true": "High",
+      "pred": "Medium"
+    },
+    {
+      "post_id": "PS2_0076",
+      "text_raw": "Whole JP Nagar area alli 3 days inda neeru illa tumba kashta aagide",
+      "true": "High",
+      "pred": "Medium"
+    },
+    {
+      "post_id": "PS2_0565",
+      "text_raw": "mail <EMAIL> Tin Factory bus stop hatra huge garbage pile road block aagide full stink 🚧",
+      "true": "High",
+      "pred": "Low"
+    },
+    {
+      "post_id": "PS2_0685",
+      "text_raw": "Call <PHONE> Dead animal road mele ide Yelahanka main road hatra bega clear maadi",
+      "true": "High",
+      "pred": "Low"
+    },
+    {
+      "post_id": "PS2_0469",
+      "text_raw": "<USER> Dead animal road mele ide Kengeri underpass hatra bega clear maadi 💧",
+      "true": "High",
+      "pred": "Low"
+    },
+    {
+      "post_id": "PS2_0860",
+      "text_raw": "Park fountain leak aagthide BTM Layout alli 1 week inda",
+      "true": "Medium",
+      "pred": "Low"
+    }
+  ]
+>>>>>>> refs/remotes/origin/main
 }

@@ -1,0 +1,44 @@
+kannada,romanised,concept,department_hint,alar_id
+ರಸ್ತೆ,raste,road,Roads,verified
+ಬೀದಿ,bidi|beedi,street,Roads,verified
+ದಾರಿ,dari|daari,road,Roads,verified
+ಗುಂಡಿ,gundi,pit,Roads,verified
+ಹಳ್ಳ,halla,pit,Roads,verified
+ಸೇತುವೆ,setuve|seetuve,bridge,Roads,verified
+ಕಾಲುದಾರಿ,kalu|kaalu,footpath,Roads,verified
+ಡಾಂಬರು,dambaru|daambaru,tar,Roads,verified
+ನೀರು,niru|neeru,water,Water supply,verified
+ನಲ್ಲಿ,nalli,tap,Water supply,verified
+ಕೊಳವೆ,kolave,pipe,Water supply,verified
+ತೊಟ್ಟಿ,totti,tank,Water supply,verified
+ಚರಂಡಿ,charandi|carandi,drain,Drainage,verified
+ಮೋರಿ,moori,drain,Drainage,verified
+ಕೊಳಚೆ,kolache|kolace,sewage,Drainage,verified
+ಪ್ರವಾಹ,pravaha|pravaaha,flood,Drainage,verified
+ಕೆಸರು,kesaru,mud,Drainage,verified
+ಮಳೆ,,rain,Drainage,verified
+ಕಸ,kasa,garbage,Garbage and sanitation,verified
+ಕೊಳಕು,kolaku,dirt,Garbage and sanitation,verified
+ಗಬ್ಬು,gabbu,stench,Garbage and sanitation,verified
+ದುರ್ವಾಸನೆ,durvasane|durvaasane,stench,Garbage and sanitation,verified
+ತಿಪ್ಪೆ,tippe,dump,Garbage and sanitation,verified
+ಧೂಳು,dhulu|dhoolu,dust,Garbage and sanitation,verified
+ವಿದ್ಯುತ್ತು,vidyuttu,electricity,Electricity and streetlights,verified
+ದೀಪ,dipa|deepa,lamp,Electricity and streetlights,verified
+ತಂತಿ,tanti,wire,Electricity and streetlights,verified
+ಕಂಬ,kamba,pole,Electricity and streetlights,verified
+ಮರ,mara,tree,Parks,verified
+ಕೊಂಬೆ,kombe,branch,Parks,verified
+ಉದ್ಯಾನ,udyana|udyaana,park,Parks,verified
+ಸಂಚಾರ,sanchara|sanchaara|sancara|sancaara,traffic,Traffic,verified
+ವಾಹನ,vahana|vaahana,vehicle,Traffic,verified
+ಅಪಘಾತ,apaghata|apaghaata,accident,Traffic,verified
+ಸೊಳ್ಳೆ,solle,mosquito,Other,verified
+ನಾಯಿ,nayi|naayi,dog,Other,verified
+ಅಪಾಯ,apaya|apaaya,danger,Other,verified
+ಕರೆಂಟ್,current|karent,electricity,Electricity and streetlights,manual
+ಟ್ರಾಫಿಕ್,traffic|trafic,traffic,Traffic,manual
+ಸಿಗ್ನಲ್,signal|signel,signal,Traffic,manual
+ಪಾರ್ಕ್,park,park,Parks,manual
+ಫುಟ್‌ಪಾತ್,footpath|futpath,footpath,Roads,manual
+ಮ್ಯಾನ್‌ಹೋಲ್,manhole,manhole,Drainage,manual

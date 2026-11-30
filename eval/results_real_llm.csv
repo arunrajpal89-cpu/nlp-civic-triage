@@ -1,7 +1,7 @@
 task,metric,classical,transformer,notes
-Classification (Department) - REAL (LLM-labelled),Accuracy,0.6625,0.6188,160 real Reddit posts; gold = LLM labels (not human-verified)
-Classification (Department) - REAL (LLM-labelled),Macro-F1,0.5933,0.5543,160 real Reddit posts; gold = LLM labels (not human-verified)
-Classification (Department) - REAL (LLM-labelled),Accuracy on civic posts only,0.7386,0.7273,160 real Reddit posts; gold = LLM labels (not human-verified)
-Classification (Department) - REAL (LLM-labelled),Accuracy with validity gate,0.6875,0.6375,160 real Reddit posts; gold = LLM labels (not human-verified)
-Classification (Urgency) - REAL (LLM-labelled),Accuracy,0.6312,0.6500,160 real Reddit posts; gold = LLM labels (not human-verified)
-Classification (Urgency) - REAL (LLM-labelled),Macro-F1,0.6387,0.6640,160 real Reddit posts; gold = LLM labels (not human-verified)
+Classification (Department) - REAL (LLM-labelled),Accuracy,0.6400,0.5900,300 real Reddit posts; gold = LLM labels (not human-verified)
+Classification (Department) - REAL (LLM-labelled),Macro-F1,0.5671,0.5517,300 real Reddit posts; gold = LLM labels (not human-verified)
+Classification (Department) - REAL (LLM-labelled),Accuracy on civic posts only,0.7037,0.7778,300 real Reddit posts; gold = LLM labels (not human-verified)
+Classification (Department) - REAL (LLM-labelled),Accuracy with validity gate,0.6533,0.6000,300 real Reddit posts; gold = LLM labels (not human-verified)
+Classification (Urgency) - REAL (LLM-labelled),Accuracy,0.6500,0.6667,300 real Reddit posts; gold = LLM labels (not human-verified)
+Classification (Urgency) - REAL (LLM-labelled),Macro-F1,0.5882,0.6243,300 real Reddit posts; gold = LLM labels (not human-verified)

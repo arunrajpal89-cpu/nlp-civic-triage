@@ -1,0 +1,4 @@
+method,accuracy,macro_f1,n
+classical heuristic (lexicon + char-trigram),0.6009,0.4912,4007
+transformer (MiniLM head),0.4512,0.3110,4007
+classical shipped: lexicon + char n-gram LR (CoLI train),0.9391,0.9383,4007

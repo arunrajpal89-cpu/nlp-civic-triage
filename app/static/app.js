@@ -77,7 +77,6 @@ document.getElementById("triage-submit").addEventListener("click", async () => {
     document.getElementById("out-loc").textContent = data.location || "(none)";
     document.getElementById("out-lm").textContent = data.landmark || "(none)";
     document.getElementById("out-issue").textContent = data.issue_type || "(none)";
-    renderExplanation(data.explanation);
     document.getElementById("out-cluster").textContent = data.cluster_id == null ? "-" : `#${data.cluster_id}`;
 
     document.getElementById("out-raw").textContent = data.text_raw;
@@ -136,33 +135,35 @@ const DEPT_COLORS = {
   "Traffic": "#7e3f8f", "Parks": "#2f6b3a", "Other": "#6b7280",
 };
 
-// Rich popup for one locality: header tinted by the most urgent issue, urgency breakdown,
-// then one card per issue group (urgency stripe, department, issue, duplicate count, sample text).
+// Popup for one locality: a light header (place, totals), then one section per urgency level
+// ("High: 2", "Medium: 1"), each listing its issue-group cards (department, duplicate count, issue, sample).
 function buildPlacePopup(p, top) {
-  const byUrg = { High: 0, Medium: 0, Low: 0 };
-  p.clusters.forEach((c) => { byUrg[c.urgency] = (byUrg[c.urgency] || 0) + c.count; });
-  const chips = ["High", "Medium", "Low"].filter((u) => byUrg[u])
-    .map((u) => `<span class="mp-chip mp-chip-${u}">${byUrg[u]} ${u}</span>`).join("");
-  const cards = p.clusters.slice(0, 8).map((c) => {
-    const dept = esc(c.department);
-    const dot = DEPT_COLORS[c.department] || "#6b7280";
-    return `<li class="mp-card mp-card-${esc(c.urgency)}">` +
-      `<div class="mp-card-top"><span class="mp-urg mp-urg-${esc(c.urgency)}">${esc(c.urgency)}</span>` +
-      `<span class="mp-dept"><i style="background:${dot}"></i>${dept}</span>` +
-      (c.count > 1 ? `<span class="mp-dup" title="duplicate reports grouped">×${c.count} reports</span>` : "") +
-      `</div>` +
-      (c.issue_type ? `<div class="mp-issue">${esc(c.issue_type)}</div>` : "") +
-      `<p class="mp-text">“${esc(c.sample_text)}”</p></li>`;
+  const order = ["High", "Medium", "Low"];
+  const shown = p.clusters.slice(0, 10);
+  const sections = order.map((u) => {
+    const groups = shown.filter((c) => c.urgency === u);
+    if (!groups.length) return "";
+    const n = p.clusters.filter((c) => c.urgency === u).reduce((s, c) => s + c.count, 0);
+    const cards = groups.map((c) => {
+      const dot = DEPT_COLORS[c.department] || "#6b7280";
+      return `<li class="mp-card">` +
+        `<div class="mp-card-top"><span class="mp-dept"><i style="background:${dot}"></i>${esc(c.department)}</span>` +
+        (c.live ? `<span class="mp-new" title="routed live this session">NEW</span>` : "") +
+        `<span class="mp-dup${c.count > 1 ? " mp-dup-many" : ""}" title="reports grouped as the same issue">×${c.count} report${c.count > 1 ? "s" : ""}</span></div>` +
+        `<p class="mp-text">${esc(c.sample_text)}</p>` +
+        (c.issue_type ? `<span class="mp-issue">${esc(c.issue_type)}</span>` : "") +
+        `</li>`;
+    }).join("");
+    return `<li class="mp-sec"><span class="mp-chip mp-chip-${u}"><b></b>${u}: ${n}</span><ul>${cards}</ul></li>`;
   }).join("");
-  const more = p.clusters.length > 8 ? `<li class="mp-more">+ ${p.clusters.length - 8} more issue groups</li>` : "";
+  const more = p.clusters.length > shown.length ? `<p class="mp-more">+ ${p.clusters.length - shown.length} more issue groups</p>` : "";
   return `<div class="mp">` +
-    `<div class="mp-head mp-head-${esc(top)}">` +
+    `<div class="mp-head">` +
     `<div class="mp-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${esc(p.location)}</div>` +
-    `<div class="mp-sub">${p.total} complaint${p.total > 1 ? "s" : ""} · ${p.clusters.length} issue group${p.clusters.length > 1 ? "s" : ""}</div>` +
+    `<div class="mp-sub">${p.total} complaint${p.total > 1 ? "s" : ""} · ${p.clusters.length} issue group${p.clusters.length > 1 ? "s" : ""} · most urgent: <b class="mp-top-${esc(top)}">${esc(top)}</b></div>` +
     `</div>` +
-    `<div class="mp-chips">${chips}</div>` +
-    `<ul class="mp-list">${cards}${more}</ul>` +
-    `<div class="mp-foot">Model predictions · most urgent first</div>` +
+    `<ul class="mp-list">${sections}</ul>${more}` +
+    `<div class="mp-foot">Model predictions, not verified labels</div>` +
     `</div>`;
 }
 
@@ -213,8 +214,10 @@ async function loadMapData() {
   });
 
   const dupTotal = clusters.filter((c) => c.count > 1).length;
+  const liveTotal = complaints.filter((r) => r.live).length;
   document.getElementById("map-summary").textContent =
-    `${complaints.length} complaints · ${places.size} places on the map · ${clusters.length} issue groups ` +
+    `${complaints.length} complaints` + (liveTotal ? ` (${liveTotal} routed live this session)` : "") + " · " +
+    `${places.size} places on the map · ${clusters.length} issue groups ` +
     `(${dupTotal} with duplicate reports)` +
     (unlocated.length ? ` · ${unlocated.length} without a known location (not plotted)` : "") +
     " · bubble size = number of complaints, colour = most urgent complaint there";
@@ -225,7 +228,7 @@ async function loadMapData() {
   complaints.slice(0, 60).forEach((r) => {
     const tr = document.createElement("tr");
     tr.innerHTML =
-      `<td class="mono">${esc(r.post_id)}</td>` +
+      `<td class="mono">${r.live ? "<b>" + esc(r.post_id) + "</b>" : esc(r.post_id)}</td>` +
       `<td class="mono">#${esc(r.cluster_id)}</td>` +
       `<td>${esc(r.location || "-")}</td>` +
       `<td>${esc(r.department)}</td>` +

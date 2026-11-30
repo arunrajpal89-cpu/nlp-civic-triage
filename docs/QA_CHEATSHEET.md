@@ -46,3 +46,19 @@ Short, honest answers. Every number is from a repo script (command in brackets).
 - *"Your accuracy is 1.0 — isn't that suspicious?"* Yes, and we show why (template overlap) and report real-post numbers instead.
 - *"Are the real labels human?"* Not yet — LLM labels, clearly marked; the human labelling tool is ready.
 - *"What would you do with more time?"* Human labels + kappa, learn urgency from real labelled posts, relevance classifier, more real code-mixed data, bigger gazetteer.
+
+## New since the first version
+- **Real test set?** 300 short Reddit posts (r/bangalore, r/Bengaluru, public archive), thread-disjoint, PII-scrubbed, LLM-labelled.
+- **Full-pipeline real accuracy?** Department 0.69 (classical) / 0.67 (transformer); urgency 0.68 / 0.69 (`python -m src.eval_relevance`).
+- **How do you avoid routing chatter?** (1) civic-relevance check: no civic word in English, Romanised Kannada or Kannada
+  script → Other; (2) complaint-vs-discussion classifier trained on real posts. Real department +5 to +8 points.
+- **Do you lose real complaints?** Designed not to: zero-loss threshold chosen by cross-validation, then made stricter;
+  hard guards (safety words, durations, "no water", "my area", *illa*) always keep a post. Measured: 0 lost on template
+  and validation sets, 1 of 135 on real posts (a traffic report; vocabulary since extended, disclosed).
+- **Language ID on human data?** CoLI-Kanglish (ICON 2022, 4,007 words): original heuristic 0.60 → shipped char n-gram
+  model 0.94. Our synthetic answer key had overstated the heuristic (0.905).
+- **Kannada script / Kannada digits?** Transliterated to Roman before classification (೩ → 3, ನೀರಿಲ್ಲ → neerilla).
+  The transformer track (English MiniLM) is still weak on Kannada — demo with Classical.
+- **Where does the Kannada civic vocabulary come from?** 43 words: 37 verified in the open Alar Kannada–English
+  dictionary (ODbL) with Romanised spellings generated from its phonetic field; English look-alikes ("male" = rain) removed
+  using CoLI's English-tagged words.

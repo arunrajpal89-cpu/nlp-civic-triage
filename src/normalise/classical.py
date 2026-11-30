@@ -6,6 +6,8 @@ import math
 import re
 from collections import Counter
 
+from src.normalise.kannada_translit import to_roman
+
 KANNADA_SLANG: dict[str, tuple[str, str]] = {
         # Kannada number words: (numeric representation, Kannada script)
     "ondu": ("1", "ಒಂದು"),
@@ -213,6 +215,28 @@ def correct_spelling(word: str) -> str:
     return best_word
 
 
+_LID_MODEL: object | None = None
+_LID_TRIED = False
+
+
+def _lid_model():
+    """Lazy-load models/lid_coli.pkl (built by src/eval_coli.py); None if absent."""
+    global _LID_MODEL, _LID_TRIED
+    if not _LID_TRIED:
+        _LID_TRIED = True
+        try:
+            import pickle
+            from pathlib import Path
+
+            path = Path(__file__).resolve().parents[2] / "models" / "lid_coli.pkl"
+            if path.exists():
+                with open(path, "rb") as f:
+                    _LID_MODEL = pickle.load(f)
+        except Exception:
+            _LID_MODEL = None
+    return _LID_MODEL
+
+
 def identify_word_lang(word: str) -> str:
     """Identify word language ('en', 'kn', or 'other') using lexicons + char 3-gram fallback."""
     if not re.search(r"[A-Za-z]", word):
@@ -231,6 +255,11 @@ def identify_word_lang(word: str) -> str:
     if len(lw) <= 2 or not re.search(r"[aeiou]", lw):
         return "other"
 
+    # Trained char n-gram LID (human-labelled CoLI-Kanglish words), if available: 0.94 vs 0.60 accuracy
+    # for the lexicon/trigram heuristic on human-labelled test words (python -m src.eval_coli).
+    model = _lid_model()
+    if model is not None:
+        return str(model.predict([lw])[0])
     # Character 3-gram log-likelihood fallback
     grams = _char_ngrams(lw, 3)
     kn_ll = sum(math.log((_KN_NGRAMS[g] + 0.5) / _KN_TOTAL) for g in grams)
@@ -240,7 +269,8 @@ def identify_word_lang(word: str) -> str:
 
 def normalise(text: str) -> dict[str, object]:
     """Normalise code-mixed text with word-level LID, spell fix, and slang/translit."""
-    raw_tokens = text.strip().split()
+    # Kannada script / digits -> Roman first; previously Kannada-script tokens were silently dropped.
+    raw_tokens = to_roman(text).strip().split()
     lang_tags: list[tuple[str, str]] = []
     clean_tokens: list[str] = []
     kn_script_tokens: list[str] = []
